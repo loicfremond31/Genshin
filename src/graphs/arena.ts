@@ -19,6 +19,7 @@ import {
   BUILTIN,
   enemyPrefabGuid,
   MAX_PLAYERS,
+  SCOREBOARD,
   GRAPH,
   HISTORY_SIZE,
   INSTANT_WINDOW,
@@ -60,6 +61,11 @@ const SPAWN_X = SPAWN_POS.map((p) => p[0])
 const SPAWN_Z = SPAWN_POS.map((p) => p[2])
 const TICKS_PER_S = 1000 / TICK_MS
 const ENERGY_FULL = 1000
+const SB_PREFAB = SCOREBOARD.guid
+const SB_X = SCOREBOARD.pos[0]
+const SB_Y = SCOREBOARD.pos[1]
+const SB_Z = SCOREBOARD.pos[2]
+const SB_LEVEL = BigInt(SCOREBOARD.level)
 const CD_MS = BigInt(COUNTDOWN_S * 1000)
 const TICK = BigInt(TICK_MS)
 const WIN = BigInt(INSTANT_WINDOW)
@@ -76,7 +82,8 @@ const C = {
   showLast: BigInt(CMD.showLast),
   showPrev: BigInt(CMD.showPrev),
   compare: BigInt(CMD.compare),
-  clearHistory: BigInt(CMD.clearHistory)
+  clearHistory: BigInt(CMD.clearHistory),
+  replayScores: BigInt(CMD.replayScores)
 }
 
 // ------------------------------------------------------------------ helpers serveur
@@ -103,6 +110,17 @@ function gstsServerPFloat(p: entity, name: string) {
 function gstsServerPlayerNo(p: entity) {
   const n = gsts.f.getPlayerIdByPlayerGuid(gsts.f.queryGuidByEntity(p))
   return n
+}
+
+/** Affiche `value` en chiffre de dégâts sur le tableau des scores, puis le soigne d'autant. */
+function gstsServerPopup(value: number, crit: boolean) {
+  const sb = gsts.f.getNodeGraphVariable('tableau').asType('entity')
+  if (value >= 1 && gsts.f.queryIfEntityIsOnTheField(sb)) {
+    if (crit) gsts.f.hpLoss(sb, value, false, false, false, E.DamagePopUpType.CritHitPopUp)
+    else gsts.f.hpLoss(sb, value, false, false, false, E.DamagePopUpType.NormalPopUp)
+    gsts.f.recoverHpDirectly(sb, sb, value, true, 0, 0, list('str', []))
+  }
+  return 0n
 }
 
 function gstsServerSetEnergy(p: entity, value: number) {
@@ -185,11 +203,22 @@ g.server({
     h_mode: list('int', []),
     h_team: list('int', []),
     cmp_a: 0.0,
-    cmp_b: 0.0
+    cmp_b: 0.0,
+    tableau: entity(0),
+    pas: 0n,
+    fin_duo: 0.0,
+    fin_j1: 0.0,
+    fin_j2: 0.0,
+    fin_j3: 0.0,
+    fin_j4: 0.0,
+    fin_total: 0.0
   }
 })
   .on('whenEntityIsCreated', (_evt, f) => {
     f.printString('DPS Arena Duo : arène prête.')
+    // tableau des scores : créature alliée qui affiche les DPS en chiffres de dégâts
+    const sb = f.createPrefab(SB_PREFAB, f.create3dVector(SB_X, SB_Y, SB_Z), f.create3dVector(0, 90, 0), entity(0), true, SB_LEVEL, list('int', []))
+    f.set('tableau', sb)
     setInterval(() => {
       gstsServerTick()
     }, TICK_MS)
@@ -340,6 +369,13 @@ function gstsServerFinish() {
   while (gsts.f.getListLength(gsts.f.getNodeGraphVariable('h_team').asType('int_list')) > HIST_TEAM) {
     gsts.f.removeValueFromList(gsts.f.getNodeGraphVariable('h_team').asType('int_list'), 0n)
   }
+  gsts.f.set('fin_duo', duo)
+  gsts.f.set('fin_j1', j1)
+  gsts.f.set('fin_j2', j2)
+  gsts.f.set('fin_j3', j3)
+  gsts.f.set('fin_j4', j4)
+  gsts.f.set('fin_total', total)
+  gsts.f.set('pas', 1n)
   gsts.f.printString('DPS Arena Duo : test terminé et enregistré dans l’historique.')
   return 0n
 }
@@ -384,6 +420,7 @@ function gstsServerCommands() {
   else if (cmd === C.showLast) gstsServerShowHistory(1n)
   else if (cmd === C.showPrev) gstsServerShowHistory(2n)
   else if (cmd === C.compare) gstsServerShowHistory(3n)
+  else if (cmd === C.replayScores) gsts.f.set('pas', 1n)
   else if (cmd === C.clearHistory) {
     for (const n of ['h_duo', 'h_j1', 'h_j2', 'h_j3', 'h_j4', 'h_total', 'h_duree', 'h_max']) gsts.f.set(n, list('float', []))
     for (const n of ['h_no', 'h_cfg', 'h_mode', 'h_team']) gsts.f.set(n, list('int', []))
@@ -490,6 +527,25 @@ function gstsServerTick() {
     gsts.f.setCustomVariable(p, 'hud_cmp_a', Math.round(cmpA), false)
     gsts.f.setCustomVariable(p, 'hud_cmp_b', Math.round(cmpB), false)
     gsts.f.setCustomVariable(p, 'hud_cmp_ecart', ecart, false)
+  }
+
+  // ---- tableau des scores (chiffres de dégâts, lisibles sans niveau d'artisan)
+  if (sample) {
+    const pas = gsts.f.getNodeGraphVariable('pas').asType('int')
+    if (pas > 0n) {
+      // séquence de fin : DPS équipe (critique) · J1 · J2 · J3 · J4 · dégâts totaux (critique)
+      if (pas === 1n) gstsServerPopup(gsts.f.getNodeGraphVariable('fin_duo').asType('float'), true)
+      else if (pas === 2n) gstsServerPopup(gsts.f.getNodeGraphVariable('fin_j1').asType('float'), false)
+      else if (pas === 3n) gstsServerPopup(gsts.f.getNodeGraphVariable('fin_j2').asType('float'), false)
+      else if (pas === 4n) gstsServerPopup(gsts.f.getNodeGraphVariable('fin_j3').asType('float'), false)
+      else if (pas === 5n) gstsServerPopup(gsts.f.getNodeGraphVariable('fin_j4').asType('float'), false)
+      else if (pas === 6n) gstsServerPopup(gsts.f.getNodeGraphVariable('fin_total').asType('float'), true)
+      if (pas >= 6n) gsts.f.set('pas', 0n)
+      else gsts.f.set('pas', pas + 1n)
+    } else if (etat === 2n) {
+      // pendant le test : DPS de l'équipe chaque seconde
+      gstsServerPopup(total / t, false)
+    }
   }
 
   // ---- ennemis : régénération (la cible immortelle est soignée à chaque coup par le graphe Ennemi)

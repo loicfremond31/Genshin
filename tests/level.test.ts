@@ -166,3 +166,17 @@ test('chaque terminal a un objet distinct (identification sans texte) et figure 
   const { gil, report } = buildLevel(VENDOR)
   report.terminals.forEach((guid, i) => assert.equal(getInt(gil.entity(guid), 8), TERMINALS[i].marker!.prefab))
 })
+
+test('factions : monstres sur la faction par défaut, tableau des scores allié et sans graphe', async () => {
+  const { SCOREBOARD } = await import('../src/config/config.ts')
+  const { gil, report } = buildLevel(VENDOR)
+  for (const e of report.enemies) {
+    const f = findComp(gil.template(e.guid), 7, 6)!.find((x) => x.no === 16)!
+    assert.equal(f.raw?.length ?? 0, 0, e.name)
+  }
+  const sb = gil.template(SCOREBOARD.guid)
+  assert.equal(getInt(sub(findComp(sb, 7, 6)!.find((x) => x.no === 16)!), 1), 1)
+  const g = findComp(sb, 7, 3)!.find((x) => x.no === 13)!
+  assert.equal(g.raw?.length ?? 0, 0)
+  assert.equal(countSkills(sb), 0)
+})

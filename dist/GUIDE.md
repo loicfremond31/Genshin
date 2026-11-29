@@ -29,7 +29,7 @@ Les monstres apparaissent de l’autre côté, à une vingtaine de mètres.
 | 11 | Boule de pierre | Nombre et apparition | 7 |
 | 12 | Épouvantail | Options des monstres | 4 |
 | 13 | Tambour | Préréglages de cible | 7 |
-| 14 | Table d’analyse en bois | Résultats et historique | 4 |
+| 14 | Table d’analyse en bois | Résultats et historique | 5 |
 | 15 | Lanterne | Composition d’équipe | 2 |
 
 ## Options de chaque terminal (dans l’ordre d’affichage)
@@ -161,6 +161,7 @@ Les monstres apparaissent de l’autre côté, à une vingtaine de mètres.
 2. Afficher le test précédent
 3. Comparer les deux derniers tests
 4. Effacer l’historique
+5. Rejouer les résultats en chiffres (tableau des scores)
 
 ### 15. Lanterne — Composition d’équipe
 
@@ -202,6 +203,21 @@ Le panneau de configuration du HUD affiche « Monstre n° X » :
 - 29 : Cryochampignon ailé
 - 30 : Pilleur de trésors : Éclaireur
 - 31 : Grand slime Pyro
+
+## Lire les DPS sans texte : le tableau des scores
+
+Le HUD est du texte personnalisé : sans le niveau d’artisan requis, il reste vide. Les DPS s’affichent donc aussi
+en **chiffres de dégâts** (affichés par le jeu lui-même) au-dessus du **Tableau des scores** : un Brutocollinus
+**allié** et immobile, à gauche de la zone de combat. Il ne faut pas le frapper (il est de votre faction).
+
+- **Pendant le test** : chaque seconde, un chiffre blanc = **DPS moyen de l’équipe** depuis le départ.
+- **À la fin du test**, une séquence de 6 chiffres, un par seconde :
+  1. chiffre **critique** (jaune) = **DPS de l’équipe** ;
+  2. à 5. chiffres blancs = **DPS de J1, J2, J3, J4** (un joueur absent ou à 0 est sauté) ;
+  6. chiffre **critique** = **dégâts totaux**.
+- **Revoir la séquence** : table d’analyse en bois (Résultats), dernière option.
+
+Les chiffres sont arrondis à l’entier par l’affichage du jeu.
 
 ## Démarrage rapide
 

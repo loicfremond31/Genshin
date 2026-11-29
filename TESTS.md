@@ -3,7 +3,7 @@
 Environnement : conteneur Linux, Node.js 22.23, genshin-ts 0.3.0. **Pas de client Genshin Impact ni
 d'éditeur Miliastra** : aucun test d'import ou de jeu n'a pu être fait (voir la section « Validation en jeu »).
 
-## 1. Tests automatiques — `npm test` : 20/20 réussis
+## 1. Tests automatiques — `npm test` : 21/21 réussis
 
 | Test | Résultat |
 |---|---|
@@ -22,6 +22,7 @@ d'éditeur Miliastra** : aucun test d'import ou de jeu n'a pu être fait (voir l
 | Numérotation des 42 préfabriqués, catalogue intégré (24 identifiants uniques et valides, tenant dans sa plage d'onglets) | ✅ |
 | Variables HUD de J1 à J4 présentes | ✅ |
 | Au plus 10 onglets par terminal (limite de l'éditeur) | ✅ |
+| Factions : monstres sur la faction par défaut ; tableau des scores allié, sans graphe, sans compétences | ✅ |
 | Terminaux : 15 objets distincts présents dans le niveau, guide complet (toutes les options) | ✅ |
 | Plaques de nom : texte français, sans navigation, identifiants uniques ; décor : plaques seulement sur stèles et points d'apparition | ✅ |
 | La base limite au Voyageur ([10000005, 10000007]) ; le niveau généré n'a plus de restriction, 4/2 personnages déployables conservés | ✅ |
@@ -97,6 +98,7 @@ peut être inspecté.
 | Mode illimité | le déchaînement redevient disponible en moins de 0,25 s | ⏳ |
 | Duo | DPS J1/J2 distincts, total = somme | ⏳ |
 | Texte sur les terminaux | nom français au-dessus de chaque terminal | ❌ en 0.2.2 (aucun texte) → plaques ajoutées en 0.2.3, à revalider ⏳ |
+| Affichage des DPS | chiffres de DPS visibles | ❌ en 0.2.4 (HUD vide, probablement le niveau d'artisan) → tableau des scores en 0.2.5, à revalider ⏳ |
 | Masquer le HUD | les 3 zones disparaissent pour ce joueur seulement | ⏳ |
 
 En cas de problème : exportez la sauvegarde depuis l'éditeur et comparez-la à `dist/DPS_Arena_Duo.gil`

@@ -1,7 +1,7 @@
 {
   "file": "DPS_Arena_Duo.gil",
-  "bytes": 902068,
-  "sha256": "9f7d273c049d6e1fef3a70a48e99ff9c8b97115ce9d6b53c1115d0eb9663c81a",
+  "bytes": 958381,
+  "sha256": "ea8b7ef6facf8086d6a522035e827c0bbe141522edb14373527e3c2b52505e9a",
   "report": {
     "terminals": [
       1077936144,
@@ -417,12 +417,12 @@
     {
       "name": "graphe terminal présent et non vide",
       "ok": true,
-      "detail": "339 nœuds"
+      "detail": "343 nœuds"
     },
     {
       "name": "graphe arena présent et non vide",
       "ok": true,
-      "detail": "1329 nœuds"
+      "detail": "1459 nœuds"
     },
     {
       "name": "graphe enemy présent et non vide",
@@ -437,12 +437,12 @@
     {
       "name": "graphe ≤ 3000 nœuds",
       "ok": true,
-      "detail": "339"
+      "detail": "343"
     },
     {
       "name": "graphe ≤ 3000 nœuds",
       "ok": true,
-      "detail": "1329"
+      "detail": "1459"
     },
     {
       "name": "graphe ≤ 3000 nœuds",
@@ -461,7 +461,7 @@
     {
       "name": "GUID d’entités uniques",
       "ok": true,
-      "detail": "48 entités / 92 enregistrements"
+      "detail": "48 entités / 93 enregistrements"
     },
     {
       "name": "graphe Arène monté sur l’entité de niveau",
@@ -489,7 +489,7 @@
     {
       "name": "textes d’onglets en français (aucun texte chinois visible)",
       "ok": true,
-      "detail": "90 onglets"
+      "detail": "91 onglets"
     },
     {
       "name": "≤ 10 onglets par entité",

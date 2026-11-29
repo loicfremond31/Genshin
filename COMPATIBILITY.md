@@ -162,7 +162,10 @@ Précision : 250 ms par échantillon (`setInterval`). L'arrêt automatique a lie
   peuvent rester sans texte : c'est une limite du compte, pas du fichier.
   Solution de repli (0.2.4) : un objet différent par terminal, et un guide imprimable (`dist/GUIDE.md`) qui
   donne l'ordre des options. **Le HUD, lui, reste du texte personnalisé** : sans ce niveau, les chiffres de DPS ne
-  s'afficheront probablement pas.
+  s'afficheront probablement pas. Solution de repli (0.2.5) : un **tableau des scores** affiche les DPS en
+  chiffres de dégâts du jeu (voir `dist/GUIDE.md`). Expérimental : comportement d'une créature alliée immobile ⏳.
+- **Factions des monstres** (corrigé en 0.2.5) : la faction 3 des sauvegardes sources désignait les ennemis, mais
+  correspond à une faction d'objets dans la base classique. Les monstres utilisent désormais la faction par défaut.
 - **Au plus 10 options d'onglets par entité.** La validation d'essai a refusé le terminal « Boss et élites », qui en avait 12.
   Depuis la version 0.2.1, les listes longues sont réparties sur plusieurs terminaux, et le build vérifie la limite.
 

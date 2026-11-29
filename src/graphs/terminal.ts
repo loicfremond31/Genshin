@@ -217,6 +217,7 @@ g.server({ id: GRAPH.terminal, name: 'DPS — Terminaux', prefix: false, mode: '
     else if (tab === 62n) gstsServerCmd(BigInt(CMD.showPrev))
     else if (tab === 63n) gstsServerCmd(BigInt(CMD.compare))
     else if (tab === 64n) gstsServerCmd(BigInt(CMD.clearHistory))
+    else if (tab === 65n) gstsServerCmd(BigInt(CMD.replayScores))
     // ----- composition d'équipe (71)
     else if (tab === 71n) gstsServerResetPlayerStats(p)
     else if (tab === 91n) f.printString('DPS Arena Duo : approchez-vous d’un terminal et choisissez un onglet (touche F).')

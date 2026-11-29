@@ -150,7 +150,8 @@ export const CMD = {
   showLast: 7,
   showPrev: 8,
   compare: 9,
-  clearHistory: 10
+  clearHistory: 10,
+  replayScores: 11
 } as const
 
 // ------------------------------------------------------------------ chronomètre
@@ -177,6 +178,20 @@ export const RESIST_SETS = [
 export function enemyPrefabGuid(enemy: number, boss: boolean, resist: number): number {
   return FIRST_ENEMY_PREFAB_GUID + (enemy * 2 + (boss ? 1 : 0)) * RESIST_SETS.length + resist
 }
+
+/**
+ * « Tableau des scores » : créature alliée (faction joueur), immortelle et passive, qui affiche les DPS sous forme
+ * de chiffres de dégâts du jeu (nœud « 损失生命 » avec saut de chiffre). Ces chiffres ne sont pas du texte
+ * personnalisé : ils s'affichent sans niveau d'artisan.
+ */
+export const SCOREBOARD = {
+  guid: 0x40800080,
+  pos: [-8, 0.5, 13] as [number, number, number],
+  level: 100,
+  hpMul: 1_000_000,
+  /** faction joueur de la base classique (« 玩家阵营 », id 1) */
+  faction: 1
+} as const
 
 /** Version « boss » des monstres à mesure complète. */
 export const BOSS_VARIANT = { hpMul: 10, scale: 1.6 } as const
@@ -421,7 +436,8 @@ const T: Omit<TerminalDef, 'pos' | 'yaw'>[] = [
       { id: 61, text: 'Afficher le dernier test' },
       { id: 62, text: 'Afficher le test précédent' },
       { id: 63, text: 'Comparer les deux derniers tests' },
-      { id: 64, text: 'Effacer l’historique' }
+      { id: 64, text: 'Effacer l’historique' },
+      { id: 65, text: 'Rejouer les résultats en chiffres (tableau des scores)' }
     ]
   },
   {

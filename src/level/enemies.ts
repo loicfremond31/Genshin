@@ -6,7 +6,7 @@
  * inventé. Les références externes (ex. marqueur de mini-carte, composant #8 type 43) sont retirées.
  */
 import { join } from 'node:path'
-import { BOSS_VARIANT, ENEMIES, enemyPrefabGuid, type EnemySource, FIRST_ENEMY_PREFAB_GUID, GRAPH, RESIST_SETS } from '../config/config.ts'
+import { BOSS_VARIANT, SCOREBOARD, ENEMIES, enemyPrefabGuid, type EnemySource, FIRST_ENEMY_PREFAB_GUID, GRAPH, RESIST_SETS } from '../config/config.ts'
 import { all, type Field, getInt, setField, sub, tryDeep, V } from '../lib/protowire.ts'
 import { removeComp } from './arena.ts'
 import { cloneRec, findComp, Gil, graphMountPayload, type Rec, reqComp, setName } from './gil.ts'
@@ -94,6 +94,10 @@ export function buildEnemyPrefab(proto: Rec, src: EnemySource, resistIdx: number
     }
     setField(t, V.msg(3, ...[1, 2, 3].map((no) => V.f32(no, get(no) * BOSS_VARIANT.scale))))
   }
+  // composant 6 : faction. Les numéros diffèrent d'une sauvegarde à l'autre (3 = ennemis dans les sources,
+  // 3 = « 物件阵营1 » dans la base classique) : on garde la faction par défaut de la créature (champ vide),
+  // comme les créatures officielles de « 小地图标识 » et « 投射运动器 ».
+  setField(reqComp(r, 7, 6), V.str(16, ''))
   // composant 3 : graphe « Ennemi »
   setField(reqComp(r, 7, 3), graphMountPayload([GRAPH.enemy]))
   if (src.passive) {
@@ -133,4 +137,16 @@ export function countSkills(r: Rec): number {
   const p = sk.find((f) => f.no === 57)!
   const m = sub(p)
   return m.length ? all(sub(m[0]), 2).length : 0
+}
+
+/** Tableau des scores : mannequin passif, faction joueur, PV énormes, sans graphe (jamais compté). */
+export function buildScoreboard(gil: Gil, vendorDir: string): number {
+  const src = ENEMIES[0]
+  const r = buildEnemyPrefab(loadSource(vendorDir, src), { ...src, hpMul: SCOREBOARD.hpMul }, 1, SCOREBOARD.guid)
+  setName(r, 6, 'Tableau des scores')
+  setField(reqComp(r, 7, 6), V.msg(16, V.int(1, SCOREBOARD.faction)))
+  setField(reqComp(r, 7, 3), V.str(13, ''))
+  gil.addTemplate(r)
+  gil.registerAsset(18, 2700, SCOREBOARD.guid)
+  return SCOREBOARD.guid
 }

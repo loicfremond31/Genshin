@@ -1,5 +1,17 @@
 # Historique des modifications
 
+## 0.2.5 — 2026-11-29
+
+- **DPS visibles sans niveau d'artisan** : nouveau « Tableau des scores », un Brutocollinus allié (faction joueur),
+  passif et immortel, à gauche de la zone de combat. Il affiche les DPS en **chiffres de dégâts** du jeu
+  (nœud « 损失生命 » avec saut de chiffre, puis soin du même montant) : DPS de l'équipe chaque seconde pendant
+  le test, puis en fin de test la séquence DPS équipe (critique) · J1 · J2 · J3 · J4 · dégâts totaux (critique).
+  Rejouable depuis le terminal Résultats (nouvelle option 5).
+- **Correction des factions des monstres** : les numéros de faction diffèrent d'une sauvegarde à l'autre (3 = ennemis
+  dans les sauvegardes sources, 3 = « 物件阵营1 », une faction d'objets, dans la base classique). Les monstres
+  importés gardent maintenant la faction par défaut de la créature, comme les créatures officielles.
+- Guide : section « Lire les DPS sans texte ». Test : factions et tableau des scores.
+
 ## 0.2.4 — 2026-11-29
 
 - **Utilisable sans niveau d'artisan** pour les choix : chaque terminal est un **objet intégré différent**
