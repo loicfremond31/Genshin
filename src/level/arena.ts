@@ -12,7 +12,8 @@ import {
   FIRST_TERMINAL_GUID,
   GRAPH,
   type TerminalDef,
-  TERMINALS
+  TERMINALS,
+  WELCOME_MARKER
 } from '../config/config.ts'
 import { all, type Field, first, getInt, req, setField, sub, V } from '../lib/protowire.ts'
 import { cloneRec, findComp, Gil, graphMountPayload, type Rec, reqComp, setName, setTransform } from './gil.ts'
@@ -52,6 +53,7 @@ export function buildTerminals(gil: Gil, vendorDir: string): number[] {
     const r = cloneRec(proto)
     setField(r, V.int(1, guid))
     setName(r, 5, `Terminal — ${def.name}`)
+    if (def.marker) setBase(r, def.marker.prefab)
     setTransform(r, 6, def.pos, def.yaw)
     const g = reqComp(r, 6, 3)
     setField(g, graphMountPayload([GRAPH.terminal]))
@@ -70,6 +72,7 @@ export function retireBaseTerminal(gil: Gil, vendorDir: string): void {
   const r = gil.entity(BASE_TERMINAL)
   addNameplate(r, makeNameplate(loadNameplateParts(vendorDir), 'Accueil — DPS Arena Duo', FIRST_NAMEPLATE_ID))
   setName(r, 5, 'Accueil — DPS Arena Duo')
+  setBase(r, WELCOME_MARKER.prefab)
   setTransform(r, 6, [0, 0, -8.5])
   const tabs = reqComp(r, 7, 17)
   setField(

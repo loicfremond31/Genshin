@@ -6,6 +6,7 @@ le DPS, tester des compositions et des rotations avec vos **vrais personnages**,
 - Livrable : **`dist/DPS_Arena_Duo.gil`** (à importer via *Mes aventures → Importer une sauvegarde*).
 - Sources : `src/` (TypeScript). Régénération : `npm run build` (voir [BUILD.md](BUILD.md)).
 - Ce qui marche, ce qui est partiel, ce qui est impossible : [COMPATIBILITY.md](COMPATIBILITY.md).
+- **Guide imprimable des terminaux** (objets et ordre des options, utile sans niveau d'artisan) : [dist/GUIDE.md](dist/GUIDE.md).
 - Résultats des tests : [TESTS.md](TESTS.md). Historique : [CHANGELOG.md](CHANGELOG.md).
 
 > ⚠️ **Le fichier n'a pas pu être importé dans l'éditeur officiel pendant le développement** : il n'y a pas

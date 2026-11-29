@@ -1,5 +1,13 @@
 # Historique des modifications
 
+## 0.2.4 — 2026-11-29
+
+- **Utilisable sans niveau d'artisan** pour les choix : chaque terminal est un **objet intégré différent**
+  (torche, emblèmes élémentaires de 6 couleurs, cloche, cible, boule de pierre, épouvantail, tambour, table, lanterne ;
+  panneau indicateur pour l'accueil). Les options gardent un ordre fixe.
+- **Guide imprimable** `dist/GUIDE.md`, généré depuis la configuration : objet, terminal et options numérotées.
+- Test : objets distincts, présents dans le niveau, et guide complet.
+
 ## 0.2.3 — 2026-11-29
 
 - **Plaques de nom en français** au-dessus des 16 terminaux (nom du terminal), des 3 stèles de zones et des

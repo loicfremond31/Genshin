@@ -14,6 +14,7 @@ import { GRAPH } from '../src/config/config.ts'
 import { injectGraphs } from '../src/build/inject.ts'
 import { buildLevel } from '../src/build/level.ts'
 import { verifyLevel } from '../src/build/verify.ts'
+import { renderGuide } from '../src/build/guide.ts'
 
 const ROOT = new URL('..', import.meta.url).pathname
 const VENDOR = join(ROOT, 'vendor/official')
@@ -64,6 +65,7 @@ if (failed) throw new Error(`${failed} contrôle(s) en échec — fichier non é
 
 mkdirSync(DIST, { recursive: true })
 writeFileSync(OUT, bytes)
+writeFileSync(join(DIST, 'GUIDE.md'), renderGuide())
 const sha = createHash('sha256').update(bytes).digest('hex')
 writeFileSync(
   join(DIST, 'build-report.json'),

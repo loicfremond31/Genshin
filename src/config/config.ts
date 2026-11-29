@@ -285,7 +285,39 @@ export interface TerminalDef {
   pos: [number, number, number]
   yaw: number
   tabs: TabDef[]
+  /** objet intégré qui sert de terminal (repère visuel, utile si les textes ne s'affichent pas) */
+  marker?: Marker
 }
+
+export interface Marker {
+  prefab: number
+  /** nom français de l'objet, pour le guide imprimable */
+  label: string
+}
+
+/**
+ * Objets distincts par terminal (préfabriqués dynamiques intégrés, identifiants de genshin-ts) :
+ * sans niveau d'artisan suffisant pour l'affichage de texte personnalisé, l'objet identifie le terminal
+ * (voir dist/GUIDE.md).
+ */
+export const TERMINAL_MARKERS: Record<string, Marker> = {
+  'Modes de test': { prefab: 20001219, label: 'Torche élémentaire' },
+  'Options personnalisées': { prefab: 20001287, label: 'Emblème Anémo (vert d’eau)' },
+  'Soins et réinitialisation': { prefab: 20001286, label: 'Emblème Hydro (bleu)' },
+  Chronomètre: { prefab: 20001260, label: 'Cloche en métal' },
+  'Monstres (mesure complète)': { prefab: 20001671, label: 'Cible Brutocollinus' },
+  'Boss et élites (1/2)': { prefab: 20001282, label: 'Emblème Pyro (rouge)' },
+  'Boss et élites (2/2)': { prefab: 20001281, label: 'Emblème Électro (violet)' },
+  'Autres monstres (1/2)': { prefab: 20001283, label: 'Emblème Dendro (vert)' },
+  'Autres monstres (2/2)': { prefab: 20001284, label: 'Emblème Cryo (bleu clair)' },
+  'Niveau des monstres': { prefab: 20001285, label: 'Emblème Géo (jaune)' },
+  'Nombre et apparition': { prefab: 20001223, label: 'Boule de pierre' },
+  'Options des monstres': { prefab: 20001271, label: 'Épouvantail' },
+  'Préréglages de cible': { prefab: 20001300, label: 'Tambour' },
+  'Résultats et historique': { prefab: 20001847, label: 'Table d’analyse en bois' },
+  'Composition d’équipe': { prefab: 20001581, label: 'Lanterne' }
+}
+export const WELCOME_MARKER: Marker = { prefab: 20001010, label: 'Panneau indicateur en bois' }
 
 /** Positions : arc de rayon 11 autour de l'origine, côté opposé à la zone de combat. */
 function arc(i: number, n: number): { pos: [number, number, number]; yaw: number } {
@@ -402,7 +434,7 @@ const T: Omit<TerminalDef, 'pos' | 'yaw'>[] = [
 ]
 
 /** Terminaux de la zone de configuration (onglets d'interaction F). */
-export const TERMINALS: TerminalDef[] = T.map((t, i) => ({ ...t, ...arc(i, T.length) }))
+export const TERMINALS: TerminalDef[] = T.map((t, i) => ({ ...t, ...arc(i, T.length), marker: TERMINAL_MARKERS[t.name] }))
 
 /** Décorations (préfabriqués dynamiques intégrés, identifiants tirés de genshin-ts/prefabs). */
 export const DECOR_PREFAB = {

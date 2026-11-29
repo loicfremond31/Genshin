@@ -160,6 +160,9 @@ Précision : 250 ms par échantillon (`setInterval`). L'arrêt automatique a lie
   **Prérequis du jeu** : selon les tutoriels officiels (1.7, 3.11), l'affichage de texte personnalisé
   (« 自定义文本外显 ») se débloque à un certain niveau d'artisan (奇匠). Sans ce niveau, onglets, plaques et HUD
   peuvent rester sans texte : c'est une limite du compte, pas du fichier.
+  Solution de repli (0.2.4) : un objet différent par terminal, et un guide imprimable (`dist/GUIDE.md`) qui
+  donne l'ordre des options. **Le HUD, lui, reste du texte personnalisé** : sans ce niveau, les chiffres de DPS ne
+  s'afficheront probablement pas.
 - **Au plus 10 options d'onglets par entité.** La validation d'essai a refusé le terminal « Boss et élites », qui en avait 12.
   Depuis la version 0.2.1, les listes longues sont réparties sur plusieurs terminaux, et le build vérifie la limite.
 

@@ -3,7 +3,7 @@
 Environnement : conteneur Linux, Node.js 22.23, genshin-ts 0.3.0. **Pas de client Genshin Impact ni
 d'éditeur Miliastra** : aucun test d'import ou de jeu n'a pu être fait (voir la section « Validation en jeu »).
 
-## 1. Tests automatiques — `npm test` : 19/19 réussis
+## 1. Tests automatiques — `npm test` : 20/20 réussis
 
 | Test | Résultat |
 |---|---|
@@ -22,6 +22,7 @@ d'éditeur Miliastra** : aucun test d'import ou de jeu n'a pu être fait (voir l
 | Numérotation des 42 préfabriqués, catalogue intégré (24 identifiants uniques et valides, tenant dans sa plage d'onglets) | ✅ |
 | Variables HUD de J1 à J4 présentes | ✅ |
 | Au plus 10 onglets par terminal (limite de l'éditeur) | ✅ |
+| Terminaux : 15 objets distincts présents dans le niveau, guide complet (toutes les options) | ✅ |
 | Plaques de nom : texte français, sans navigation, identifiants uniques ; décor : plaques seulement sur stèles et points d'apparition | ✅ |
 | La base limite au Voyageur ([10000005, 10000007]) ; le niveau généré n'a plus de restriction, 4/2 personnages déployables conservés | ✅ |
 | Terminaux espacés d'au moins 1,5 m | ✅ |

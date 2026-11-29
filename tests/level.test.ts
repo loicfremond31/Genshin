@@ -152,3 +152,17 @@ test('décor : plaques seulement sur les stèles et points d’apparition', asyn
   const texts = report.decor.map((g) => nameplateText(gil.entity(g))).filter(Boolean)
   assert.deepEqual(texts.sort(), decorPlan().filter((d) => /Stèle|apparition/.test(d.name)).map((d) => d.name).sort())
 })
+
+test('chaque terminal a un objet distinct (identification sans texte) et figure dans le guide', async () => {
+  const { renderGuide } = await import('../src/build/guide.ts')
+  const prefabs = TERMINALS.map((t) => t.marker?.prefab)
+  assert.ok(prefabs.every(Boolean))
+  assert.equal(new Set(prefabs).size, prefabs.length)
+  const g = renderGuide()
+  for (const t of TERMINALS) {
+    assert.ok(g.includes(t.name))
+    for (const tab of t.tabs) assert.ok(g.includes(tab.text))
+  }
+  const { gil, report } = buildLevel(VENDOR)
+  report.terminals.forEach((guid, i) => assert.equal(getInt(gil.entity(guid), 8), TERMINALS[i].marker!.prefab))
+})
