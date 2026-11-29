@@ -16,7 +16,9 @@ import {
   DURATIONS,
   ENEMY_COUNTS,
   ENEMY_LEVELS,
-  FIRST_ENEMY_PREFAB_GUID,
+  BUILTIN,
+  enemyPrefabGuid,
+  MAX_PLAYERS,
   GRAPH,
   HISTORY_SIZE,
   INSTANT_WINDOW,
@@ -30,9 +32,14 @@ const DUR = DURATIONS.map((d) => BigInt(d))
 const COUNTS = ENEMY_COUNTS.map((c) => BigInt(c))
 const LEVELS = ENEMY_LEVELS.map((l) => BigInt(l))
 const N_RESIST = BigInt(RESIST_SETS.length)
+/** Liste unique des identifiants à créer : préfabriqués à mesure complète (monstre × boss × résistance),
+ *  puis catalogue intégré. */
 const PREFABS: number[] = []
 for (let e = 0; e < ENEMIES.length; e++)
-  for (let r = 0; r < RESIST_SETS.length; r++) PREFABS.push(FIRST_ENEMY_PREFAB_GUID + e * RESIST_SETS.length + r)
+  for (const b of [false, true]) for (let r = 0; r < RESIST_SETS.length; r++) PREFABS.push(enemyPrefabGuid(e, b, r))
+const N_TRACKED_PREFABS = BigInt(PREFABS.length)
+for (const c of BUILTIN) PREFABS.push(c.id)
+const N_TRACKED = BigInt(ENEMIES.length)
 
 /** Positions d'apparition : un cercle autour du centre de combat pour chaque effectif (1/2/3/5/10). */
 const SPAWN_POS: [number, number, number][] = []
@@ -58,7 +65,7 @@ const TICK = BigInt(TICK_MS)
 const WIN = BigInt(INSTANT_WINDOW)
 const INST_MUL = TICKS_PER_S / INSTANT_WINDOW
 const HIST = BigInt(HISTORY_SIZE)
-const HIST_TEAM = BigInt(HISTORY_SIZE * 8)
+const HIST_TEAM = BigInt(HISTORY_SIZE * MAX_PLAYERS * 4)
 const C = {
   start: BigInt(CMD.start),
   stop: BigInt(CMD.stop),
@@ -169,6 +176,8 @@ g.server({
     h_duo: list('float', []),
     h_j1: list('float', []),
     h_j2: list('float', []),
+    h_j3: list('float', []),
+    h_j4: list('float', []),
     h_total: list('float', []),
     h_duree: list('float', []),
     h_max: list('float', []),
@@ -213,7 +222,16 @@ function gstsServerSpawn() {
   const ri = gstsServerLvlInt('resist_idx')
   const ci = gstsServerLvlInt('nombre_idx')
   const lvl = list('int', LEVELS)[idx(gstsServerLvlInt('niveau_idx'))]
-  const pf = list('prefab_id', PREFABS)[idx(ei * N_RESIST + ri)]
+  const boss = gstsServerLvlInt('boss')
+  // monstre à mesure complète → graphe Ennemi (source 0) ; catalogue intégré → graphe Personnage (source 1)
+  let k = N_TRACKED_PREFABS + ei - N_TRACKED
+  let src = 1n
+  if (ei < N_TRACKED) {
+    k = (ei * 2n + boss) * N_RESIST + ri
+    src = 0n
+  }
+  gstsServerSetLvl('source', src)
+  const pf = list('prefab_id', PREFABS)[idx(k)]
   const n = list('int', COUNTS)[idx(ci)]
   const off = list('int', SPAWN_OFFSET)[idx(ci)]
   const created = list('entity', [])
@@ -254,6 +272,8 @@ function gstsServerFinish() {
   let duo = 0.0
   let j1 = 0.0
   let j2 = 0.0
+  let j3 = 0.0
+  let j4 = 0.0
   let total = 0.0
   let maxHit = 0.0
   let modes = 0n
@@ -264,31 +284,40 @@ function gstsServerFinish() {
     total += d
     const pn = gstsServerPlayerNo(p)
     if (gstsServerPFloat(p, 'dmg_max_coup') > maxHit) maxHit = gstsServerPFloat(p, 'dmg_max_coup')
+    // modes codés sur 4 chiffres : J1 J2 J3 J4
     if (pn === 1n) {
       j1 = d / Math.max(t, 0.001)
-      modes += gstsServerPInt(p, 'mode') * 10n
+      modes += gstsServerPInt(p, 'mode') * 1000n
     } else if (pn === 2n) {
       j2 = d / Math.max(t, 0.001)
+      modes += gstsServerPInt(p, 'mode') * 100n
+    } else if (pn === 3n) {
+      j3 = d / Math.max(t, 0.001)
+      modes += gstsServerPInt(p, 'mode') * 10n
+    } else if (pn === 4n) {
+      j4 = d / Math.max(t, 0.001)
       modes += gstsServerPInt(p, 'mode')
     }
-    if (pn <= 2n) {
-      team.push(gstsServerPInt(p, 'perso1_id'))
-      team.push(gstsServerPInt(p, 'perso2_id'))
-      team.push(gstsServerPInt(p, 'perso3_id'))
-      team.push(gstsServerPInt(p, 'perso4_id'))
-    }
+    team.push(gstsServerPInt(p, 'perso1_id'))
+    team.push(gstsServerPInt(p, 'perso2_id'))
+    team.push(gstsServerPInt(p, 'perso3_id'))
+    team.push(gstsServerPInt(p, 'perso4_id'))
   }
   duo = total / Math.max(t, 0.001)
   if (duo > gsts.f.getNodeGraphVariable('record').asType('float')) gsts.f.set('record', duo)
+  // configuration codée : monstre (2 chiffres) · boss · nombre (2) · niveau (3) · résistances
   const cfg =
-    gstsServerLvlInt('ennemi_idx') * 1000000n +
-    list('int', COUNTS)[idx(gstsServerLvlInt('nombre_idx'))] * 10000n +
-    list('int', LEVELS)[idx(gstsServerLvlInt('niveau_idx'))] * 10n +
+    gstsServerLvlInt('ennemi_idx') * 100000000n +
+    gstsServerLvlInt('boss') * 10000000n +
+    list('int', COUNTS)[idx(gstsServerLvlInt('nombre_idx'))] * 100000n +
+    list('int', LEVELS)[idx(gstsServerLvlInt('niveau_idx'))] * 100n +
     gstsServerLvlInt('resist_idx')
   gsts.f.getNodeGraphVariable('h_no').asType('int_list').push(no)
   gsts.f.getNodeGraphVariable('h_duo').asType('float_list').push(duo)
   gsts.f.getNodeGraphVariable('h_j1').asType('float_list').push(j1)
   gsts.f.getNodeGraphVariable('h_j2').asType('float_list').push(j2)
+  gsts.f.getNodeGraphVariable('h_j3').asType('float_list').push(j3)
+  gsts.f.getNodeGraphVariable('h_j4').asType('float_list').push(j4)
   gsts.f.getNodeGraphVariable('h_total').asType('float_list').push(total)
   gsts.f.getNodeGraphVariable('h_duree').asType('float_list').push(t)
   gsts.f.getNodeGraphVariable('h_max').asType('float_list').push(maxHit)
@@ -300,6 +329,8 @@ function gstsServerFinish() {
     gsts.f.removeValueFromList(gsts.f.getNodeGraphVariable('h_duo').asType('float_list'), 0n)
     gsts.f.removeValueFromList(gsts.f.getNodeGraphVariable('h_j1').asType('float_list'), 0n)
     gsts.f.removeValueFromList(gsts.f.getNodeGraphVariable('h_j2').asType('float_list'), 0n)
+    gsts.f.removeValueFromList(gsts.f.getNodeGraphVariable('h_j3').asType('float_list'), 0n)
+    gsts.f.removeValueFromList(gsts.f.getNodeGraphVariable('h_j4').asType('float_list'), 0n)
     gsts.f.removeValueFromList(gsts.f.getNodeGraphVariable('h_total').asType('float_list'), 0n)
     gsts.f.removeValueFromList(gsts.f.getNodeGraphVariable('h_duree').asType('float_list'), 0n)
     gsts.f.removeValueFromList(gsts.f.getNodeGraphVariable('h_max').asType('float_list'), 0n)
@@ -354,7 +385,7 @@ function gstsServerCommands() {
   else if (cmd === C.showPrev) gstsServerShowHistory(2n)
   else if (cmd === C.compare) gstsServerShowHistory(3n)
   else if (cmd === C.clearHistory) {
-    for (const n of ['h_duo', 'h_j1', 'h_j2', 'h_total', 'h_duree', 'h_max']) gsts.f.set(n, list('float', []))
+    for (const n of ['h_duo', 'h_j1', 'h_j2', 'h_j3', 'h_j4', 'h_total', 'h_duree', 'h_max']) gsts.f.set(n, list('float', []))
     for (const n of ['h_no', 'h_cfg', 'h_mode', 'h_team']) gsts.f.set(n, list('int', []))
     gsts.f.set('cmp_a', 0.0)
     gsts.f.set('cmp_b', 0.0)
@@ -400,14 +431,20 @@ function gstsServerTick() {
   let total = 0.0
   let d1 = 0.0
   let d2 = 0.0
+  let d3 = 0.0
+  let d4 = 0.0
+  let np = 0n
   const players = gsts.f.getListOfPlayerEntitiesOnTheField()
   for (const p of players) {
     gstsServerApplyContinuous(p)
     const d = gstsServerPFloat(p, 'dmg_total')
     total += d
     const pn = gstsServerPlayerNo(p)
+    np += 1n
     if (pn === 1n) d1 = d
     else if (pn === 2n) d2 = d
+    else if (pn === 3n) d3 = d
+    else if (pn === 4n) d4 = d
     if (sample) {
       const inst = gstsServerPFloat(p, 'dmg_fenetre') * INST_MUL
       gsts.f.setCustomVariable(p, 'dmg_fenetre', 0.0, false)
@@ -436,6 +473,13 @@ function gstsServerTick() {
     gsts.f.setCustomVariable(p, 'hud_dps_j2', Math.round(d2 / t), false)
     gsts.f.setCustomVariable(p, 'hud_part_j1', Math.round((d1 / tot) * 100), false)
     gsts.f.setCustomVariable(p, 'hud_part_j2', Math.round((d2 / tot) * 100), false)
+    gsts.f.setCustomVariable(p, 'hud_dps_j3', Math.round(d3 / t), false)
+    gsts.f.setCustomVariable(p, 'hud_dps_j4', Math.round(d4 / t), false)
+    gsts.f.setCustomVariable(p, 'hud_part_j3', Math.round((d3 / tot) * 100), false)
+    gsts.f.setCustomVariable(p, 'hud_part_j4', Math.round((d4 / tot) * 100), false)
+    gsts.f.setCustomVariable(p, 'hud_nb_joueurs', np, false)
+    gsts.f.setCustomVariable(p, 'hud_cfg_boss', gstsServerLvlInt('boss'), false)
+    gsts.f.setCustomVariable(p, 'hud_cfg_suivi', 1n - gstsServerLvlInt('source'), false)
     gsts.f.setCustomVariable(p, 'hud_total_duo', Math.round(total), false)
     gsts.f.setCustomVariable(p, 'hud_record', Math.round(gsts.f.getNodeGraphVariable('record').asType('float')), false)
     gsts.f.setCustomVariable(p, 'hud_test_no', gsts.f.getNodeGraphVariable('test_no').asType('int'), false)

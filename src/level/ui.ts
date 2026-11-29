@@ -30,13 +30,15 @@ export const HUD: HudBox[] = [
   {
     name: 'HUD_Combat',
     text:
-      `⏱ ${v('hud_chrono')} s   |   DPS duo ${v('hud_dps_duo')}   |   J1 ${v('hud_dps_j1')} (${v('hud_part_j1')} %)   ` +
-      `J2 ${v('hud_dps_j2')} (${v('hud_part_j2')} %)   |   Total ${v('hud_total_duo')}   |   Record ${v('hud_record')}`,
+      `⏱ ${v('hud_chrono')} s  |  DPS équipe ${v('hud_dps_duo')}  |  ` +
+      `J1 ${v('hud_dps_j1')} (${v('hud_part_j1')} %)  J2 ${v('hud_dps_j2')} (${v('hud_part_j2')} %)  ` +
+      `J3 ${v('hud_dps_j3')} (${v('hud_part_j3')} %)  J4 ${v('hud_dps_j4')} (${v('hud_part_j4')} %)  |  ` +
+      `Total ${v('hud_total_duo')}  |  Record ${v('hud_record')}`,
     x: 0,
     y: 470,
-    w: 1500,
+    w: 1700,
     h: 50,
-    font: 22
+    font: 21
   },
   {
     name: 'HUD_Personnel',
@@ -59,17 +61,17 @@ export const HUD: HudBox[] = [
   {
     name: 'HUD_Config',
     text: [
-      `TEST n° ${v('hud_test_no')}  (état ${v('hud_etat')})`,
+      `TEST n° ${v('hud_test_no')}  (état ${v('hud_etat')})  ·  ${v('hud_nb_joueurs')} joueur(s)`,
       `Durée : ${v('hud_cfg_duree')} s (0 = illimité)`,
-      `Ennemi n° ${v('hud_cfg_ennemi')} × ${v('hud_cfg_nombre')}`,
-      `Niveau : ${v('hud_cfg_niveau')}`,
+      `Monstre n° ${v('hud_cfg_ennemi')} × ${v('hud_cfg_nombre')}  ·  niveau ${v('hud_cfg_niveau')}`,
+      `Boss : ${v('hud_cfg_boss')} (1 = oui)  ·  mesure complète : ${v('hud_cfg_suivi')} (1 = oui)`,
       `Comparaison : ${v('hud_cmp_a')} → ${v('hud_cmp_b')} (${v('hud_cmp_ecart')} %)`
     ].join('\n'),
-    x: 800,
+    x: 780,
     y: 150,
-    w: 320,
-    h: 200,
-    font: 18
+    w: 380,
+    h: 220,
+    font: 17
   }
 ]
 

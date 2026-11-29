@@ -1,7 +1,7 @@
 # DPS Arena Duo
 
 Monde personnalisé **Paradisia / Miliastra Wonderland** (Genshin Impact, **mode classique**) pour mesurer
-le DPS, tester des compositions et des rotations avec vos **vrais personnages**, seul ou à deux.
+le DPS, tester des compositions et des rotations avec vos **vrais personnages**, de **1 à 4 joueurs**.
 
 - Livrable : **`dist/DPS_Arena_Duo.gil`** (à importer via *Mes aventures → Importer une sauvegarde*).
 - Sources : `src/` (TypeScript). Régénération : `npm run build` (voir [BUILD.md](BUILD.md)).
@@ -21,11 +21,12 @@ fonctionnel. On y ajoute :
 
 | Ajout | Origine |
 |---|---|
-| 8 terminaux à onglets (touche F) + 1 terminal d'accueil | clones de l'entité officielle « 修改玩家能量 » (torche + onglets + graphe) |
-| 15 préfabriqués d'ennemis (5 types × 3 jeux de résistances) | préfabriqués de créatures relevés dans les sauvegardes officielles « 建成我的第一个奇域 » et « 小地图标识 » |
+| 12 terminaux à onglets (touche F) + 1 terminal d'accueil | clones de l'entité officielle « 修改玩家能量 » (torche + onglets + graphe) |
+| 42 préfabriqués de monstres « à mesure complète » (7 types × normal/boss × 3 jeux de résistances) | créatures relevées dans les sauvegardes officielles « 建成我的第一个奇域 », « 小地图标识 », « 投射运动器 », « 阵营设置 » |
+| Catalogue de 24 créatures intégrées (12 boss/élites, 12 monstres) | identifiants de jeu de genshin-ts, créés par `创建元件` comme dans le graphe officiel « 召唤 » |
 | 3 zones de texte (HUD) | zone de texte officielle de « 制作我的第一个奇域组件 - 文本框 » (`{1:ps.variable}`) |
-| 56 variables personnelles (joueur) + 15 variables globales (niveau) | format des variables officielles (vérifié octet par octet) |
-| 3 graphes de nœuds (~1 640 nœuds) | écrits en TypeScript, compilés et injectés par [genshin-ts](https://github.com/josStorer/genshin-ts) (MIT) |
+| 63 variables personnelles (joueur) + 17 variables globales (niveau) | format des variables officielles (vérifié octet par octet) |
+| 4 graphes de nœuds (~2 040 nœuds) | écrits en TypeScript, compilés et injectés par [genshin-ts](https://github.com/josStorer/genshin-ts) (MIT) |
 | Décor : couronne de 16 piliers/torches, 3 stèles, 2 feux de camp « point d'apparition » | préfabriqués intégrés (identifiants de genshin-ts) |
 
 Les dégâts ne sont **jamais simulés** : ils viennent de l'événement officiel *Lors d'une attaque subie*
@@ -34,26 +35,31 @@ Les dégâts ne sont **jamais simulés** : ils viennent de l'événement officie
 ## Plan de l'arène
 
 ```
-                    z+ (zone de combat, centre (0, 0, 20), ennemis en cercle de 4,5 m)
-        pilier · torche · pilier · torche … (couronne de rayon 30 autour de (0,0,14))
+                    z+ zone de combat : centre (0, 0, 20), monstres en cercle de 4,5 m
+        couronne de 16 piliers et torches (rayon 30 autour de (0, 0, 14))
 
-   [Résultats & historique]                              [Composition d'équipe]
-          (-12, 4)                                              (12, 4)
-                    🔥 J1 (-3, 2)          🔥 J2 (3, 2)
-      [Modes de test] [Options perso] [Soins/RAZ] [Chrono] [Ennemis] [Préréglages]
-         (-9,-2)        (-6,-5)        (-2,-6.5)  (2,-6.5)  (6,-5)     (9,-2)
+                    🔥 J1 (-3, 2)          🔥 J2 (3, 2)          (point d'apparition réel = celui du niveau)
+                                  origine
+       12 terminaux en arc de cercle (rayon 11, côté z-), de gauche à droite :
+       Modes · Options · Soins · Chrono · Monstres · Boss et élites · Autres monstres ·
+       Niveau · Nombre et apparition · Préréglages · Résultats · Équipe
                               [Accueil] (0, -8.5)
                                   z-
 ```
 
 ## Utilisation en jeu
 
-1. Entrez dans le niveau avec votre équipe. En duo, le mode coopératif limite chaque joueur à 2 personnages.
-2. Au **terminal « Préréglages de cible »**, choisissez par exemple *Cible standard* : un mannequin immortel apparaît.
+1. Entrez dans le niveau avec votre équipe, seul ou jusqu'à 4. Le mode coopératif limite chaque joueur à 4 personnages seul, 2 à deux, 1 à trois ou quatre.
+2. Choisissez les monstres. **Chaque sélection les fait apparaître immédiatement** :
+   - **« Monstres (mesure complète) »** : choisissez un monstre dans la liste, et activez au besoin *Version boss* (PV ×10, taille ×1,6) ;
+   - **« Boss et élites »** ou **« Autres monstres »** : choisissez une créature du catalogue du jeu ;
+   - **« Niveau des monstres »** : niveau 1, 20, 40, 60, 70, 80, 90, 95 ou 100 ;
+   - **« Nombre et apparition »** : 1, 2, 3, 5 ou 10 monstres, plus immortalité, régénération, réapparition et résistances ;
+   - ou un **préréglage** (*Cible standard* = mannequin immortel niveau 90).
 3. Au **terminal « Modes de test »**, choisissez *Réaliste*, *Rotation*, *Illimité* ou *Personnalisé* (chaque joueur choisit pour lui-même).
 4. Au **terminal « Chronomètre »** : *Durée suivante* (10/15/30/60/90/120/180 s/illimité), puis *Démarrer* (compte à rebours de 3 s).
    Avec *Démarrage au premier coup*, le chrono part au premier dégât infligé.
-5. Le HUD affiche le chrono, le DPS duo, J1, J2, les parts, le total et le record. Le panneau de gauche
+5. Le HUD affiche le chrono, le DPS de l'équipe, de J1 à J4 avec leurs parts, le total et le record. Le panneau de gauche
    montre vos mesures (DPS moyen, instantané, max, dégâts, plus gros coup, coups, contribution).
 6. À la fin, le test est enregistré (20 derniers). Le **terminal « Résultats »** affiche le dernier test,
    le précédent, ou compare les deux derniers (écart en %).
@@ -67,29 +73,49 @@ Les dégâts ne sont **jamais simulés** : ils viennent de l'événement officie
 | Options personnalisées | Énergie infinie · Déchaînement instantané · Immortalité · Régén. PV · Réanimation auto · Énergie pleine au début · PV pleins au début |
 | Soins et réinitialisation | Restaurer les PV · Recharger les déchaînements · Réanimer · Réinitialiser complètement · Vider l'énergie |
 | Chronomètre | Démarrer · Arrêter · Recommencer · Réinitialiser les stats · Durée suivante · Démarrage au premier coup |
-| Sélection des ennemis | Type suivant · Nombre suivant (1/2/3/5/10) · Niveau suivant (1…100) · Faire apparaître · Retirer · Cible immortelle · Régénération · Réapparition auto · Résistances (10 %/0 %/70 %) |
+| Monstres (mesure complète) | les 7 monstres ci-dessous · Version boss : oui/non |
+| Boss et élites | les 12 boss et élites du catalogue |
+| Autres monstres | les 12 autres monstres du catalogue |
+| Niveau des monstres | Niveau 1 · 20 · 40 · 60 · 70 · 80 · 90 · 95 · 100 |
+| Nombre et apparition | 1 · 2 · 3 · 5 · 10 monstres · Faire apparaître · Retirer · Cible immortelle · Régénération · Réapparition auto · Résistances (10 %/0 %/70 %) |
 | Préréglages de cible | Standard · Sans résistance · Forte résistance · Abîme · Théâtre · Boss · Multicible |
 | Résultats et historique | Dernier test · Test précédent · Comparer les deux derniers · Effacer |
 | Composition d'équipe | Réinitialiser mes mesures après un changement d'équipe · Réinitialiser l'état de mes personnages |
 
-### Ennemis disponibles
+### Monstres « à mesure complète »
 
-| N° | Type | Source officielle |
+Ils portent le graphe « Ennemi » : tous les dégâts sont comptés, y compris ceux des invocations,
+attribués au bon joueur et au bon personnage. Résistances réglables, version boss au choix.
+
+| N° | Monstre | Source officielle |
 |---|---|---|
 | 1 | Mannequin d'entraînement (Brutocollinus sans compétences, PV ×10 000) | « 建成我的第一个奇域 », préfab. 丘丘人 |
 | 2 | Brutocollinus | idem |
-| 3 | Mitachurl au bouclier de bois | « 小地图标识 », préfab. 木盾丘丘暴徒 |
-| 4 | Colosse des ruines (Ruin Grader) | « 建成我的第一个奇域 », préfab. 遗迹重机 |
-| 5 | Grand slime Hydro (élémentaire) | « 建成我的第一个奇域 », préfab. 大型水史莱姆 |
+| 3 | Brutocollinus bagarreur | « 投射运动器 », créature 打手丘丘人 |
+| 4 | Brutocollinus archer Pyro | « 阵营设置 », créature 火箭丘丘人 |
+| 5 | Mitachurl au bouclier de bois | « 小地图标识 », préfab. 木盾丘丘暴徒 |
+| 6 | Grand slime Hydro | « 建成我的第一个奇域 », préfab. 大型水史莱姆 |
+| 7 | Colosse des ruines | « 建成我的第一个奇域 », préfab. 遗迹重机 |
 
-Le Gardien des ruines et les boss ne sont présents dans aucune sauvegarde officielle disponible. Leurs
-enregistrements n'ont pas été inventés (voir COMPATIBILITY.md).
+### Catalogue intégré (boss, élites, autres monstres)
+
+N° 8 à 19 : **Boss et élites**. Maguu Kenki, Tyran qucusaure Flammedor, les trois Lawachurls (Casque-tonnerre,
+Bras-de-givre, Cuir-de-pierre), Gardien des ruines, Drake des ruines : Garde céleste, Colosse des ruines,
+Mitachurl à la hache ardente, et trois Avant-gardes Fatui (Marteau électro, Fusilier cryo, Pistolero pyro).
+
+N° 20 à 31 : **Autres monstres**. Mages de l'Abîme (Pyro, Hydro, Électro, Cryo), Samachurl Hydro, Fleurs
+trompeuses (Cryo, Pyro, Électro), Champignon Hydro flottant, Cryochampignon ailé, Pilleur de trésors : Éclaireur, Grand slime Pyro.
+
+Ces créatures sont créées avec leur identifiant de jeu. Elles ne peuvent pas porter notre graphe : leurs
+dégâts sont mesurés **côté personnage** (graphe « Personnage », expérimental). Les coups des invocations
+ne sont pas comptés, leurs résistances sont celles du jeu, et la *Version boss* ne s'y applique pas.
+Le HUD indique « mesure complète : 0 ». Les noms français sont des traductions et peuvent différer de ceux du jeu.
 
 ## Importer et tester
 
 1. Dans le jeu : **Mes aventures → Exporter** vos sauvegardes importantes (sécurité).
 2. **Importer une sauvegarde** → `dist/DPS_Arena_Duo.gil`.
-3. Ouvrez l'éditeur, vérifiez : *Gestion des graphes* (3 graphes « DPS — … »), l'entité de niveau (graphe Arène monté),
+3. Ouvrez l'éditeur, vérifiez : *Gestion des graphes* (4 graphes « DPS — … »), l'entité de niveau (graphe Arène monté),
    les terminaux (graphe Terminaux, onglets en français), les préfabriqués de créatures (graphe Ennemi),
    la disposition d'interface (3 zones de texte HUD_*), les variables personnalisées du modèle Joueur.
 4. Testez en solo, puis en duo. Remontez tout écart (voir TESTS.md, section « Validation en jeu »).
@@ -101,7 +127,7 @@ src/config/config.ts   Configuration (textes FR, GUID, catalogue d'ennemis, pré
 src/lib/               protowire.ts (codec protobuf sans perte), container.ts (enveloppe .gil), inspect.ts
 src/level/             gil.ts (modèle éditable), arena.ts (Arena), players.ts (PlayerManager),
                        enemies.ts (EnemyManager), ui.ts (UserInterface), graphs.ts (emplacements de graphes)
-src/graphs/            enemy.ts (DamageTracker/ReactionTracker), terminal.ts (CombatSettings, EnergyManager,
+src/graphs/            lib/damage.ts + enemy.ts + character.ts (DamageTracker), terminal.ts (CombatSettings, EnergyManager,
                        CooldownManager, PartyManager), arena.ts (TimerManager, DPSCalculator,
                        MultiplayerManager, TestHistory)
 src/build/             level.ts, inject.ts, verify.ts

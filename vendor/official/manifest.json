@@ -14,14 +14,19 @@
     "original_name": "mhw6purbjsrq_小地图标识.gil",
     "sha256": "81dcfb72dc8279c7ee0810a3b1ce19d20dba4fa74dc872403915cf44e504c1f0"
   },
-  "complex_creation.gil": {
-    "source": "https://act-webstatic.mihoyo.com/ugc-tutorial/course/cn/zh-cn/mh6riq9wvxqq/578fce75-4bf4-487e-82a3-9e1216b4c885.gil",
-    "original_name": "mh6riq9wvxqq_复杂造物.gil",
-    "sha256": "4d3f54d978fb214dbaa786c4244a6e5b1c38cf5489861a9df07fb28f8565baf0"
-  },
   "textbox.gil": {
     "source": "https://act-webstatic.mihoyo.com/ugc-tutorial/course/cn/zh-cn/mhfbsz9agu62/4bf58f7f-6e7f-4334-a055-a19090a3a086.gil",
     "original_name": "mhfbsz9agu62_制作我的第一个奇域组件 - 文本框.gil",
     "sha256": "ddac861d78d521747f8af2614d18b7dfc52f84f2daec3ee870fff40e5b891503"
+  },
+  "projectile.gil": {
+    "source": "https://act-webstatic.mihoyo.com/ugc-tutorial/course/cn/zh-cn/mhn4nsiz7k18/975a9e6d-8d88-457b-b2b4-10a2ec73322a.gil",
+    "original_name": "mhn4nsiz7k18_投射运动器.gil",
+    "sha256": "ce40d7d1c7d33cb40a184219180f64e52a1db9c046f66283e954253f42fd6dbf"
+  },
+  "faction.gil": {
+    "source": "https://act-webstatic.mihoyo.com/ugc-tutorial/course/cn/zh-cn/mh99bn93wjzu/a7d31611-7836-437d-b251-dc6dbe66e7ad.gil",
+    "original_name": "mh99bn93wjzu_阵营设置.gil",
+    "sha256": "e11314af3182dc0f79caef2f8cbebc3e45f62aeecaebe70f09ef1e46d368171c"
   }
 }

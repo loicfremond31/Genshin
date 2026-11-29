@@ -15,13 +15,18 @@ export const WORLD_NAME = 'DPS Arena Duo'
 export const GRAPH = {
   terminal: 0x40000003, // « DPS — Terminaux » (onglets d'interaction)
   arena: 0x40000004, // « DPS — Arène » (entité de niveau : chronomètre, mesures, ennemis)
-  enemy: 0x40000005 // « DPS — Ennemi » (préfabriqués d'ennemis : dégâts reçus)
+  enemy: 0x40000005, // « DPS — Ennemi » (préfabriqués d'ennemis : dégâts reçus)
+  character: 0x40000006 // « DPS — Personnage » (modèle Personnage : coups portés sur les créatures intégrées)
 } as const
 
 /** Entité de niveau de la sauvegarde officielle (« 关卡实体 »). */
 export const LEVEL_ENTITY = 0x41400001
 /** Modèle joueur et instances joueur (1..9) de la sauvegarde officielle. */
 export const PLAYER_TEMPLATE = 0x40c00001
+/** Modèle Personnage (« 默认模版(角色编辑) ») et son instance. */
+export const CHARACTER_TEMPLATE = 0x41000001
+/** Nombre maximal de joueurs en mode classique. */
+export const MAX_PLAYERS = 4
 /** Entité terminal officielle (torche élémentaire avec onglets) clonée pour nos terminaux. */
 export const BASE_TERMINAL = 0x40400001
 
@@ -95,6 +100,13 @@ export const PLAYER_VARS: VarDef[] = [
   { name: 'hud_record', type: 'int', init: 0 },
   { name: 'hud_part_j1', type: 'int', init: 0 },
   { name: 'hud_part_j2', type: 'int', init: 0 },
+  { name: 'hud_dps_j3', type: 'int', init: 0 },
+  { name: 'hud_dps_j4', type: 'int', init: 0 },
+  { name: 'hud_part_j3', type: 'int', init: 0 },
+  { name: 'hud_part_j4', type: 'int', init: 0 },
+  { name: 'hud_nb_joueurs', type: 'int', init: 1 },
+  { name: 'hud_cfg_boss', type: 'int', init: 0 },
+  { name: 'hud_cfg_suivi', type: 'int', init: 1 },
   { name: 'hud_test_no', type: 'int', init: 0 },
   { name: 'hud_cfg_duree', type: 'int', init: 30 },
   { name: 'hud_cfg_ennemi', type: 'int', init: 1 },
@@ -115,6 +127,8 @@ export const LEVEL_VARS: VarDef[] = [
   { name: 'nombre_idx', type: 'int', init: 0 },
   { name: 'niveau_idx', type: 'int', init: 6 }, // indice dans ENEMY_LEVELS (6 = niveau 90)
   { name: 'resist_idx', type: 'int', init: 0 }, // 0 standard, 1 sans résistance, 2 forte résistance
+  { name: 'boss', type: 'int', init: 0 }, // 1 = version boss (PV ×10, taille ×1,6) des monstres à mesure complète
+  { name: 'source', type: 'int', init: 0 }, // 0 = comptage par le graphe Ennemi, 1 = par le graphe Personnage (catalogue intégré)
   { name: 'cible_immortelle', type: 'int', init: 1 },
   { name: 'ennemi_regen', type: 'int', init: 0 },
   { name: 'reapparition_auto', type: 'int', init: 1 },
@@ -159,12 +173,25 @@ export const RESIST_SETS = [
   { key: 'high', label: 'forte résistance', value: 0.7 }
 ] as const
 
-/** Source des modèles d'ennemis : préfabriqués de créatures relevés dans les sauvegardes officielles. */
+/** GUID du préfabriqué d'un monstre à mesure complète (ordre : monstre, boss, résistances). */
+export function enemyPrefabGuid(enemy: number, boss: boolean, resist: number): number {
+  return FIRST_ENEMY_PREFAB_GUID + (enemy * 2 + (boss ? 1 : 0)) * RESIST_SETS.length + resist
+}
+
+/** Version « boss » des monstres à mesure complète. */
+export const BOSS_VARIANT = { hpMul: 10, scale: 1.6 } as const
+
+/**
+ * Monstres à mesure complète : enregistrements de créatures authentiques relevés dans les sauvegardes
+ * officielles, dérivés en préfabriqués portant le graphe « Ennemi ».
+ * `kind` : 'template' = préfabriqué (section 4), 'entity' = créature posée dans le niveau (section 5).
+ */
 export interface EnemySource {
   key: string
   label: string
   file: string
   guid: number
+  kind: 'template' | 'entity'
   /** retire la liste de compétences (#57) : expérimental, rend la créature passive */
   passive?: boolean
   /** multiplicateur des PV de base (le mannequin reçoit un réservoir de PV énorme) */
@@ -172,22 +199,72 @@ export interface EnemySource {
 }
 
 export const ENEMIES: EnemySource[] = [
-  { key: 'mannequin', label: "Mannequin d'entraînement", file: 'first_world.gil', guid: 0x40800003, passive: true, hpMul: 10000 },
-  { key: 'brutocollinus', label: 'Brutocollinus', file: 'first_world.gil', guid: 0x40800003 },
-  { key: 'mitachurl', label: 'Mitachurl au bouclier de bois', file: 'minimap.gil', guid: 0x40800002 },
-  { key: 'colosse', label: 'Colosse des ruines', file: 'first_world.gil', guid: 0x40800001 },
-  { key: 'slime_hydro', label: 'Grand slime Hydro (élémentaire)', file: 'first_world.gil', guid: 0x40800002 }
+  { key: 'mannequin', label: "Mannequin d'entraînement", file: 'first_world.gil', guid: 0x40800003, kind: 'template', passive: true, hpMul: 10000 },
+  { key: 'brutocollinus', label: 'Brutocollinus', file: 'first_world.gil', guid: 0x40800003, kind: 'template' },
+  { key: 'bagarreur', label: 'Brutocollinus bagarreur', file: 'projectile.gil', guid: 0x40800001, kind: 'entity' },
+  { key: 'archer', label: 'Brutocollinus archer Pyro', file: 'faction.gil', guid: 0x40800006, kind: 'entity' },
+  { key: 'mitachurl', label: 'Mitachurl au bouclier de bois', file: 'minimap.gil', guid: 0x40800002, kind: 'template' },
+  { key: 'slime_hydro', label: 'Grand slime Hydro', file: 'first_world.gil', guid: 0x40800002, kind: 'template' },
+  { key: 'colosse', label: 'Colosse des ruines', file: 'first_world.gil', guid: 0x40800001, kind: 'template' }
 ]
+
+/**
+ * Catalogue des créatures intégrées : identifiants de genshin-ts (definitions/prefabs.ts, `CreationPrefab`,
+ * tirés des données du jeu). Créées directement par « 创建元件 » avec l'identifiant intégré, comme dans
+ * le graphe officiel « 功能示例-2：召唤 » (identifiant 30001009). Elles ne portent pas notre graphe :
+ * les dégâts sont mesurés côté personnage (graphe « Personnage », expérimental).
+ */
+export interface BuiltinCreature {
+  id: number
+  label: string
+  boss?: boolean
+}
+
+export const BUILTIN_BOSSES: BuiltinCreature[] = [
+  { id: 30003008, label: 'Maguu Kenki', boss: true },
+  { id: 30001015, label: 'Tyran qucusaure Flammedor', boss: true },
+  { id: 30002012, label: 'Lawachurl Casque-tonnerre', boss: true },
+  { id: 30003004, label: 'Lawachurl Bras-de-givre', boss: true },
+  { id: 30002014, label: 'Lawachurl Cuir-de-pierre', boss: true },
+  { id: 30001001, label: 'Gardien des ruines', boss: true },
+  { id: 30001011, label: 'Drake des ruines : Garde céleste', boss: true },
+  { id: 30001012, label: 'Colosse des ruines (intégré)', boss: true },
+  { id: 30001009, label: 'Mitachurl à la hache ardente', boss: true },
+  { id: 30003010, label: 'Avant-garde Fatui : Marteau électro', boss: true },
+  { id: 30003009, label: 'Avant-garde Fatui : Fusilier cryo', boss: true },
+  { id: 30003011, label: 'Avant-garde Fatui : Pistolero pyro', boss: true }
+]
+
+export const BUILTIN_MONSTERS: BuiltinCreature[] = [
+  { id: 30001010, label: "Mage de l'Abîme Pyro" },
+  { id: 30002011, label: "Mage de l'Abîme Hydro" },
+  { id: 30003005, label: "Mage de l'Abîme Électro" },
+  { id: 30003001, label: "Mage de l'Abîme Cryo" },
+  { id: 30002010, label: 'Samachurl Hydro' },
+  { id: 30002015, label: 'Fleur trompeuse Cryo' },
+  { id: 30002016, label: 'Fleur trompeuse Pyro' },
+  { id: 30002017, label: 'Fleur trompeuse Électro' },
+  { id: 30003007, label: 'Champignon Hydro flottant' },
+  { id: 30002013, label: 'Cryochampignon ailé' },
+  { id: 30003003, label: "Pilleur de trésors : Éclaireur" },
+  { id: 30001007, label: 'Grand slime Pyro' }
+]
+
+/** Catalogue intégré complet (index ≥ ENEMIES.length dans la variable de niveau « ennemi_idx »). */
+export const BUILTIN: BuiltinCreature[] = [...BUILTIN_BOSSES, ...BUILTIN_MONSTERS]
+
+/** Premiers identifiants d'onglets des listes de sélection. */
+export const TAB = { enemy: 101, bossToggle: 120, boss: 121, monster: 141, level: 161, count: 181 } as const
 
 /** Préréglages de cible (terminal « Préréglages »). */
 export const PRESETS = [
-  { tab: 51, label: 'Cible standard', enemy: 0, count: 0, level: 6, resist: 0 },
-  { tab: 52, label: 'Cible sans résistance', enemy: 0, count: 0, level: 6, resist: 1 },
-  { tab: 53, label: 'Cible à forte résistance', enemy: 0, count: 0, level: 6, resist: 2 },
-  { tab: 54, label: 'Simulation Abîme (Lv 95, 2 cibles)', enemy: 2, count: 1, level: 7, resist: 0 },
-  { tab: 55, label: 'Simulation Théâtre (Lv 100, 3 cibles)', enemy: 1, count: 2, level: 8, resist: 0 },
-  { tab: 56, label: 'Simulation boss (Colosse Lv 100)', enemy: 3, count: 0, level: 8, resist: 0 },
-  { tab: 57, label: 'Combat multicible (10 cibles)', enemy: 1, count: 4, level: 6, resist: 0 }
+  { tab: 51, label: 'Cible standard', enemy: 0, count: 0, level: 6, resist: 0, boss: 0 },
+  { tab: 52, label: 'Cible sans résistance', enemy: 0, count: 0, level: 6, resist: 1, boss: 0 },
+  { tab: 53, label: 'Cible à forte résistance', enemy: 0, count: 0, level: 6, resist: 2, boss: 0 },
+  { tab: 54, label: 'Simulation Abîme (Lv 95, 2 cibles)', enemy: 4, count: 1, level: 7, resist: 0, boss: 0 },
+  { tab: 55, label: 'Simulation Théâtre (Lv 100, 3 cibles)', enemy: 1, count: 2, level: 8, resist: 0, boss: 0 },
+  { tab: 56, label: 'Simulation boss (Colosse boss Lv 100)', enemy: 6, count: 0, level: 8, resist: 0, boss: 1 },
+  { tab: 57, label: 'Combat multicible (10 cibles)', enemy: 1, count: 4, level: 6, resist: 0, boss: 0 }
 ] as const
 
 // ------------------------------------------------------------------ géographie de l'arène
@@ -210,12 +287,16 @@ export interface TerminalDef {
   tabs: TabDef[]
 }
 
-/** Terminaux de la zone de configuration (onglets d'interaction F). */
-export const TERMINALS: TerminalDef[] = [
+/** Positions : arc de rayon 11 autour de l'origine, côté opposé à la zone de combat. */
+function arc(i: number, n: number): { pos: [number, number, number]; yaw: number } {
+  const deg = 195 + (150 * i) / (n - 1)
+  const a = (deg * Math.PI) / 180
+  return { pos: [+(Math.cos(a) * 11).toFixed(2), 0, +(Math.sin(a) * 11).toFixed(2)], yaw: +(270 - deg).toFixed(1) }
+}
+
+const T: Omit<TerminalDef, 'pos' | 'yaw'>[] = [
   {
     name: 'Modes de test',
-    pos: [-9, 0, -2],
-    yaw: 45,
     tabs: [
       { id: 1, text: 'Mode réaliste (normal)' },
       { id: 2, text: 'Mode rotation (énergie et PV pleins au départ)' },
@@ -226,8 +307,6 @@ export const TERMINALS: TerminalDef[] = [
   },
   {
     name: 'Options personnalisées',
-    pos: [-6, 0, -5],
-    yaw: 30,
     tabs: [
       { id: 11, text: 'Énergie élémentaire infinie : oui/non' },
       { id: 12, text: 'Déchaînement rechargé instantanément : oui/non' },
@@ -240,8 +319,6 @@ export const TERMINALS: TerminalDef[] = [
   },
   {
     name: 'Soins et réinitialisation',
-    pos: [-2, 0, -6.5],
-    yaw: 10,
     tabs: [
       { id: 21, text: 'Restaurer tous les PV' },
       { id: 22, text: 'Recharger tous les déchaînements' },
@@ -252,8 +329,6 @@ export const TERMINALS: TerminalDef[] = [
   },
   {
     name: 'Chronomètre',
-    pos: [2, 0, -6.5],
-    yaw: -10,
     tabs: [
       { id: 31, text: 'Démarrer (compte à rebours 3 s)' },
       { id: 32, text: 'Arrêter' },
@@ -264,31 +339,30 @@ export const TERMINALS: TerminalDef[] = [
     ]
   },
   {
-    name: 'Sélection des ennemis',
-    pos: [6, 0, -5],
-    yaw: -30,
+    name: 'Monstres (mesure complète)',
     tabs: [
-      { id: 41, text: 'Type d’ennemi suivant' },
-      { id: 42, text: 'Nombre suivant (1/2/3/5/10)' },
-      { id: 43, text: 'Niveau suivant (1→100)' },
+      ...ENEMIES.map((e, i) => ({ id: TAB.enemy + i, text: e.label })),
+      { id: TAB.bossToggle, text: 'Version boss (PV ×10, taille ×1,6) : oui/non' }
+    ]
+  },
+  { name: 'Boss et élites', tabs: BUILTIN_BOSSES.map((b, i) => ({ id: TAB.boss + i, text: b.label })) },
+  { name: 'Autres monstres', tabs: BUILTIN_MONSTERS.map((b, i) => ({ id: TAB.monster + i, text: b.label })) },
+  { name: 'Niveau des monstres', tabs: ENEMY_LEVELS.map((l, i) => ({ id: TAB.level + i, text: `Niveau ${l}` })) },
+  {
+    name: 'Nombre et apparition',
+    tabs: [
+      ...ENEMY_COUNTS.map((c, i) => ({ id: TAB.count + i, text: c === 1 ? '1 monstre' : `${c} monstres` })),
       { id: 44, text: 'Faire apparaître / réapparaître' },
-      { id: 45, text: 'Retirer les ennemis' },
+      { id: 45, text: 'Retirer les monstres' },
       { id: 46, text: 'Cible immortelle : oui/non' },
-      { id: 47, text: 'Régénération des ennemis : oui/non' },
+      { id: 47, text: 'Régénération des monstres : oui/non' },
       { id: 48, text: 'Réapparition automatique : oui/non' },
       { id: 49, text: 'Résistances suivantes (10 % / 0 % / 70 %)' }
     ]
   },
-  {
-    name: 'Préréglages de cible',
-    pos: [9, 0, -2],
-    yaw: -45,
-    tabs: PRESETS.map((p) => ({ id: p.tab, text: p.label }))
-  },
+  { name: 'Préréglages de cible', tabs: PRESETS.map((p) => ({ id: p.tab, text: p.label })) },
   {
     name: 'Résultats et historique',
-    pos: [-12, 0, 4],
-    yaw: 70,
     tabs: [
       { id: 61, text: 'Afficher le dernier test' },
       { id: 62, text: 'Afficher le test précédent' },
@@ -298,14 +372,15 @@ export const TERMINALS: TerminalDef[] = [
   },
   {
     name: 'Composition d’équipe',
-    pos: [12, 0, 4],
-    yaw: -70,
     tabs: [
       { id: 71, text: 'Après un changement d’équipe : réinitialiser mes mesures' },
       { id: 72, text: 'Réinitialiser l’état de mes personnages' }
     ]
   }
 ]
+
+/** Terminaux de la zone de configuration (onglets d'interaction F). */
+export const TERMINALS: TerminalDef[] = T.map((t, i) => ({ ...t, ...arc(i, T.length) }))
 
 /** Décorations (préfabriqués dynamiques intégrés, identifiants tirés de genshin-ts/prefabs). */
 export const DECOR_PREFAB = {

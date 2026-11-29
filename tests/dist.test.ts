@@ -7,7 +7,7 @@ import { ENEMIES, RESIST_SETS } from '../src/config/config.ts'
 const OUT = new URL('../dist/DPS_Arena_Duo.gil', import.meta.url).pathname
 
 test('dist/DPS_Arena_Duo.gil passe tous les contrôles structurels', { skip: !existsSync(OUT) && 'lancer npm run build' }, () => {
-  const checks = verifyLevel(readFileSync(OUT), ENEMIES.length * RESIST_SETS.length)
+  const checks = verifyLevel(readFileSync(OUT), ENEMIES.length * RESIST_SETS.length * 2)
   const failed = checks.filter((c) => !c.ok)
   assert.deepEqual(failed, [])
 })

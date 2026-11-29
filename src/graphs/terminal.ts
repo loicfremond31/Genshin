@@ -9,12 +9,26 @@
 import * as E from 'genshin-ts/definitions/enum'
 import { g } from 'genshin-ts/runtime/core'
 
-import { CMD, DURATIONS, ENEMIES, ENEMY_COUNTS, ENEMY_LEVELS, GRAPH, HUD_INSTANCE_GUIDS, PRESETS, RESIST_SETS } from '../config/config'
+import { BUILTIN_BOSSES, BUILTIN_MONSTERS, CMD, DURATIONS, ENEMIES, ENEMY_COUNTS, ENEMY_LEVELS, GRAPH, HUD_INSTANCE_GUIDS, PRESETS, RESIST_SETS, TAB } from '../config/config'
 
 const N_DURATIONS = BigInt(DURATIONS.length)
-const N_ENEMIES = BigInt(ENEMIES.length)
-const N_COUNTS = BigInt(ENEMY_COUNTS.length)
-const N_LEVELS = BigInt(ENEMY_LEVELS.length)
+// plages d'onglets des listes de sélection → indices
+const T_EN0 = BigInt(TAB.enemy)
+const T_EN1 = BigInt(TAB.enemy + ENEMIES.length - 1)
+const T_BO0 = BigInt(TAB.boss)
+const T_BO1 = BigInt(TAB.boss + BUILTIN_BOSSES.length - 1)
+const T_MO0 = BigInt(TAB.monster)
+const T_MO1 = BigInt(TAB.monster + BUILTIN_MONSTERS.length - 1)
+const T_LV0 = BigInt(TAB.level)
+const T_LV1 = BigInt(TAB.level + ENEMY_LEVELS.length - 1)
+const T_CO0 = BigInt(TAB.count)
+const T_CO1 = BigInt(TAB.count + ENEMY_COUNTS.length - 1)
+const T_BOSS = BigInt(TAB.bossToggle)
+/** décalage des indices du catalogue intégré dans « ennemi_idx » */
+const IDX_BO = BigInt(ENEMIES.length) - T_BO0
+const IDX_MO = BigInt(ENEMIES.length + BUILTIN_BOSSES.length) - T_MO0
+const C_SPAWN = BigInt(CMD.spawn)
+const PB = PRESETS.map((p) => BigInt(p.boss))
 const N_RESIST = BigInt(RESIST_SETS.length)
 const HUD0 = BigInt(HUD_INSTANCE_GUIDS[0])
 const HUD1 = BigInt(HUD_INSTANCE_GUIDS[1])
@@ -159,16 +173,25 @@ g.server({ id: GRAPH.terminal, name: 'DPS — Terminaux', prefix: false, mode: '
       const d = f.getCustomVariable(stage, 'duree_idx').asType('int')
       f.setCustomVariable(stage, 'duree_idx', (d + 1n) % N_DURATIONS, false)
     } else if (tab === 36n) gstsServerToggleLevel('depart_auto')
-    // ----- ennemis (41..49)
-    else if (tab === 41n) {
-      const e = f.getCustomVariable(stage, 'ennemi_idx').asType('int')
-      f.setCustomVariable(stage, 'ennemi_idx', (e + 1n) % N_ENEMIES, false)
-    } else if (tab === 42n) {
-      const c = f.getCustomVariable(stage, 'nombre_idx').asType('int')
-      f.setCustomVariable(stage, 'nombre_idx', (c + 1n) % N_COUNTS, false)
-    } else if (tab === 43n) {
-      const l = f.getCustomVariable(stage, 'niveau_idx').asType('int')
-      f.setCustomVariable(stage, 'niveau_idx', (l + 1n) % N_LEVELS, false)
+    // ----- listes de monstres : la sélection fait apparaître immédiatement
+    else if (tab >= T_EN0 && tab <= T_EN1) {
+      f.setCustomVariable(stage, 'ennemi_idx', tab - T_EN0, false)
+      gstsServerCmd(C_SPAWN)
+    } else if (tab >= T_BO0 && tab <= T_BO1) {
+      f.setCustomVariable(stage, 'ennemi_idx', tab + IDX_BO, false)
+      gstsServerCmd(C_SPAWN)
+    } else if (tab >= T_MO0 && tab <= T_MO1) {
+      f.setCustomVariable(stage, 'ennemi_idx', tab + IDX_MO, false)
+      gstsServerCmd(C_SPAWN)
+    } else if (tab === T_BOSS) {
+      gstsServerToggleLevel('boss')
+      gstsServerCmd(C_SPAWN)
+    } else if (tab >= T_LV0 && tab <= T_LV1) {
+      f.setCustomVariable(stage, 'niveau_idx', tab - T_LV0, false)
+      gstsServerCmd(C_SPAWN)
+    } else if (tab >= T_CO0 && tab <= T_CO1) {
+      f.setCustomVariable(stage, 'nombre_idx', tab - T_CO0, false)
+      gstsServerCmd(C_SPAWN)
     } else if (tab === 44n) gstsServerCmd(BigInt(CMD.spawn))
     else if (tab === 45n) gstsServerCmd(BigInt(CMD.despawn))
     else if (tab === 46n) gstsServerToggleLevel('cible_immortelle')
@@ -185,6 +208,7 @@ g.server({ id: GRAPH.terminal, name: 'DPS — Terminaux', prefix: false, mode: '
       f.setCustomVariable(stage, 'nombre_idx', list('int', PC)[idx(i)], false)
       f.setCustomVariable(stage, 'niveau_idx', list('int', PL)[idx(i)], false)
       f.setCustomVariable(stage, 'resist_idx', list('int', PR)[idx(i)], false)
+      f.setCustomVariable(stage, 'boss', list('int', PB)[idx(i)], false)
       f.setCustomVariable(stage, 'cible_immortelle', 1n, false)
       gstsServerCmd(BigInt(CMD.spawn))
     }

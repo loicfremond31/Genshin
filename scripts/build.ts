@@ -49,7 +49,8 @@ step('Injection des graphes')
 const bytes = injectGraphs(gil.toBytes(), join(ROOT, 'build/graphs/graphs'), {
   terminal: GRAPH.terminal,
   arena: GRAPH.arena,
-  enemy: GRAPH.enemy
+  enemy: GRAPH.enemy,
+  character: GRAPH.character
 })
 
 step('Validation structurelle')

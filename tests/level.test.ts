@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { ENEMIES, PLAYER_VARS, PRESETS, RESIST_SETS, TERMINALS, ENEMY_COUNTS, ENEMY_LEVELS, DURATIONS } from '../src/config/config.ts'
+import { BUILTIN, ENEMIES, TAB, enemyPrefabGuid, PLAYER_VARS, PRESETS, RESIST_SETS, TERMINALS, ENEMY_COUNTS, ENEMY_LEVELS, DURATIONS } from '../src/config/config.ts'
 import { decorPlan } from '../src/level/arena.ts'
-import { buildEnemyPrefab, countSkills, loadSource } from '../src/level/enemies.ts'
+import { buildEnemyPrefab, countSkills, entityToTemplate, loadSource } from '../src/level/enemies.ts'
 import { findComp, Gil, varDecl } from '../src/level/gil.ts'
 import { all, encode, getF32, getInt, sub } from '../src/lib/protowire.ts'
 import { buildLevel } from '../src/build/level.ts'
@@ -63,11 +63,47 @@ test('le décor reste hors de la zone de combat', () => {
 test('le niveau assemblé contient terminaux, HUD et variables', () => {
   const { gil, report } = buildLevel(VENDOR)
   assert.equal(report.terminals.length, TERMINALS.length)
-  assert.equal(report.enemies.length, ENEMIES.length * RESIST_SETS.length)
+  assert.equal(report.enemies.length, ENEMIES.length * RESIST_SETS.length * 2)
   assert.equal(report.playerInstances, 9)
   const ui = all(gil.section(9), 502).map((n) => getInt(sub(n), 501))
   for (const g of report.hud) assert.ok(ui.includes(g))
   // relecture du binaire
   const again = new Gil(gil.toBytes())
   assert.equal(again.levelName, 'DPS Arena Duo')
+})
+
+test('conversion entité → préfabriqué : même structure que le préfabriqué officiel (« 阵营设置 »)', () => {
+  const g = Gil.load(VENDOR + 'faction.gil')
+  const conv = entityToTemplate(g.entity(0x40800002))
+  const off = g.template(0x40800001)
+  const shape = (r: ReturnType<typeof entityToTemplate>) =>
+    r.map((f) => (f.wt === 0 ? `#${f.no}` : `#${f.no}.${[6, 7, 8].includes(f.no) ? getInt(sub(f), 1) : ''}`)).join(' ')
+  assert.equal(shape(conv), shape(off))
+})
+
+test('version boss : PV ×10 et taille ×1,6', () => {
+  const src = ENEMIES[1]
+  const proto = loadSource(VENDOR, src)
+  const n = buildEnemyPrefab(proto, src, 0, 1, false)
+  const b = buildEnemyPrefab(proto, src, 0, 2, true)
+  const hp = (r: typeof n) => getF32(sub(findComp(r, 7, 7)!.find((f) => f.no === 17)!), 1)!
+  assert.ok(Math.abs(hp(b) / hp(n) - 10) < 1e-3)
+  const t = sub(findComp(b, 7, 1)!.find((f) => f.no === 11)!)
+  assert.ok(Math.abs(getF32(sub(t.find((f) => f.no === 3)!), 1)! - 1.6 * 1.1) < 1e-3)
+})
+
+test('numérotation des préfabriqués et catalogue intégré', () => {
+  assert.equal(enemyPrefabGuid(0, false, 0), 0x40800001)
+  assert.equal(enemyPrefabGuid(ENEMIES.length - 1, true, RESIST_SETS.length - 1), 0x40800001 + ENEMIES.length * 2 * RESIST_SETS.length - 1)
+  const ids = BUILTIN.map((c) => c.id)
+  assert.equal(new Set(ids).size, ids.length)
+  for (const id of ids) assert.ok(id >= 30000000 && id < 31000000)
+  assert.ok(BUILTIN.length <= TAB.level - TAB.boss)
+})
+
+test('jusqu’à 4 joueurs : variables HUD J1..J4', () => {
+  for (const n of [1, 2, 3, 4]) {
+    assert.ok(PLAYER_VARS.some((v) => v.name === `hud_dps_j${n}`))
+    assert.ok(PLAYER_VARS.some((v) => v.name === `hud_part_j${n}`))
+  }
 })

@@ -1,5 +1,16 @@
 # Historique des modifications
 
+## 0.2.0 — 2026-11-29
+
+- **1 à 4 joueurs** : DPS, parts, historique et composition pour J1 à J4 (HUD « DPS équipe »).
+- **Choix des monstres en liste** (un onglet par monstre, apparition immédiate) :
+  - 7 monstres à mesure complète (ajout du Brutocollinus bagarreur et de l'archer Pyro, convertis depuis des créatures officielles) ;
+  - catalogue intégré de 24 créatures (12 boss/élites dont Maguu Kenki, Tyran qucusaure, Lawachurls, Gardien des ruines, et 12 autres monstres), mesuré par un nouveau graphe « Personnage » (expérimental).
+- **Boss oui/non** : version boss des monstres à mesure complète (PV ×10, taille ×1,6). 42 préfabriqués.
+- **Niveau** et **nombre** choisis directement dans une liste (9 niveaux, 1/2/3/5/10).
+- Terminaux réorganisés en arc de cercle (12 terminaux). Comptage commun à `src/graphs/lib/damage.ts`, avec une seule source active à la fois (pas de double comptage).
+- 24 contrôles de build, 14 tests.
+
 ## 0.1.0 — 2026-11-29
 
 Première version générée.

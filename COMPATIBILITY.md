@@ -23,7 +23,7 @@ identifiant n'a été inventé.
 | # | Fonctionnalité | Faisabilité | Comment | Validation |
 |---|---|---|---|---|
 | 1 | Vrais personnages (niveaux, constellations, armes, artefacts, aptitudes) | **N** | base = sauvegarde officielle **mode classique** (champ 42 = 1) : les personnages de Teyvat y entrent avec leur build | ✅ / ⏳ |
-| 2 | Jouer à deux | **N** | le mode classique accepte jusqu'à 4 joueurs. En duo, le jeu impose 2 personnages par joueur | ✅ / ⏳ |
+| 2 | Jouer de 1 à 4 | **N** + **G** | le mode classique accepte jusqu'à 4 joueurs (4/2/1/1 personnages chacun, règle du jeu). DPS, parts et historique pour J1 à J4 | ✅ / ⏳ |
 | 3 | Cible d'entraînement immortelle | **G** | soin immédiat de la totalité des dégâts reçus (`直接恢复生命`), plus des PV de base ×10 000 pour le mannequin | ✅ / ⏳ |
 | 4 | DPS individuel et collectif | **G** | événement `受到攻击时` sur chaque ennemi, agrégé par le graphe Arène toutes les 250 ms | ✅ / ⏳ |
 | 5 | Recharge instantanée des déchaînements | **G** | `设置角色元素能量` (réservé au mode classique) : énergie remise au maximum toutes les 250 ms ou à la demande | ✅ / ⏳ |
@@ -73,18 +73,20 @@ identifiant n'a été inventé.
 | Fonctionnalité | Faisabilité | Détail |
 |---|---|---|
 | Mannequin immobile | **G** (expérimental) | Brutocollinus officiel dont la liste de compétences est vidée (il ne devrait pas attaquer). L'IA de déplacement reste active |
-| Brutocollinus, Mitachurl, Colosse des ruines, élémentaire (Grand slime Hydro) | **G** | préfabriqués de créatures officiels, créés par `创建元件` (même usage que le graphe officiel « 召唤 ») |
-| Gardien des ruines, boss | **I** dans cette version | aucun enregistrement officiel disponible. La simulation de boss utilise le Colosse niveau 100. Pour en ajouter : créez le préfabriqué dans l'éditeur, exportez, ajoutez-le à `ENEMIES` |
-| Niveau de l'ennemi | **G** | `创建元件` avec « écraser le niveau » : 1, 20, 40, 60, 70, 80, 90, 95, 100 |
-| Nombre 1/2/3/5/10 | **G** | cercle de 4,5 m autour du centre de combat |
-| Points de vie | **A** | fixés par le préfabriqué et le niveau. Deux options : PV normaux (types 2-5) ou réservoir ×10 000 (mannequin) |
-| Immortalité de la cible | **G** | soin de chaque coup reçu (option globale) |
+| Liste de monstres à mesure complète (7) | **G** | créatures officielles converties en préfabriqués avec le graphe « Ennemi ». Deux créatures posées (bagarreur, archer) sont converties en préfabriqués selon la correspondance relevée dans « 阵营设置 » (testée) |
+| Liste de boss, élites et autres monstres (24) | **G** (expérimental) | `创建元件` avec l'identifiant de jeu (genshin-ts, données du client). Même usage que le graphe officiel « 召唤 » avec 30001009. Disponibilité de chaque créature en mode classique ⏳ |
+| Mesure sur le catalogue intégré | **G** (expérimental) | graphe « Personnage » (`攻击命中时`) monté sur le modèle Personnage. Montage sur ce modèle non vérifié en mode classique. Invocations non comptées |
+| Boss oui/non | **G** | version boss des 7 monstres à mesure complète : PV de base ×10, taille ×1,6 (préfabriqués séparés). Les vrais boss (Maguu Kenki, Tyran qucusaure…) sont dans le catalogue. La barre de vie « boss » de l'interface n'est pas configurable |
+| Niveau de l'ennemi | **G** | liste directe : 1, 20, 40, 60, 70, 80, 90, 95, 100 (`创建元件`, « écraser le niveau ») |
+| Nombre 1/2/3/5/10 | **G** | liste directe, cercle de 4,5 m autour du centre de combat |
+| Points de vie | **A** | fixés par le préfabriqué et le niveau. Choix : normal, boss (×10) ou mannequin (×10 000) |
+| Immortalité de la cible | **G** | soin de chaque coup reçu (option globale), y compris pour le catalogue intégré |
 | IA / déplacements / attaques on-off | **I** à la volée | aucun nœud en mode classique. Seul le mannequin passif l'approche |
-| Résistances physique + 7 éléments | **A** | 3 jeux préréglés appliqués aux 8 résistances (10 %, 0 %, 70 %), un préfabriqué par jeu. Pas de réglage élément par élément |
+| Résistances physique + 7 éléments | **A** | 3 jeux préréglés appliqués aux 8 résistances (10 %, 0 %, 70 %), pour les monstres à mesure complète. Ceux du catalogue gardent les résistances du jeu |
 | Régénération des ennemis | **G** | +1 % des PV max toutes les 250 ms |
 | Réapparition automatique | **G** | à la mort du dernier ennemi (`实体销毁时` sur l'entité de niveau) |
 | Préréglages standard / sans résistance / forte résistance | **G** | |
-| Abîme / Théâtre / boss / multicible | **A** | approximations : niveau 95, 2 cibles · niveau 100, 3 cibles · Colosse niveau 100 · 10 cibles |
+| Abîme / Théâtre / boss / multicible | **A** | approximations : Mitachurl niveau 95 ×2 · Brutocollinus niveau 100 ×3 · Colosse version boss niveau 100 · 10 cibles |
 | Formules réelles de dégâts, défense, résistance | **N** | calculées par le jeu |
 
 ## Mesures (§9)
@@ -142,13 +144,15 @@ Précision : 250 ms par échantillon (`setInterval`). L'arrêt automatique a lie
 | Attribution correcte | **G** | par l'attaquant du coup |
 | Chrono synchronisé | **G** | |
 | Paramètres personnels indépendants | **G** | variables du joueur |
+| 3 et 4 joueurs | **G** | J3/J4 mesurés, affichés et enregistrés dans l'historique (composition des 4 joueurs) |
 | Pas de double comptage | **G** | |
 | Réactions déclenchées à deux | **N** | le jeu attribue le coup à un attaquant, et c'est lui qui est crédité |
-| Connexion / déconnexion | **G** | liste des joueurs relue à chaque échantillon. J1/J2 = numéros de joueur 1 et 2 |
-| Solo | **G** | J2 reste à 0 |
+| Connexion / déconnexion | **G** | liste des joueurs relue à chaque échantillon. J1 à J4 = numéros de joueur 1 à 4 |
+| Solo | **G** | J2 à J4 restent à 0 |
 
 ## Points techniques non vérifiés (à confirmer en jeu)
 
+1. Créatures du catalogue intégré créées par identifiant, et graphe monté sur le modèle Personnage (mesure côté attaquant).
 1. Préfabriqués de créatures copiés de sauvegardes **超限** (Beyond) vers une sauvegarde classique. Le
    tutoriel indique que les créatures (« 奇偶 ») sont admises en mode classique, mais ce transfert d'enregistrement n'a pas été testé.
 2. Graphe monté sur l'entité de niveau et graphes ajoutés en section 10 : même format que les graphes officiels, sans test d'import.
