@@ -3,7 +3,7 @@
     "id": "infinite-survival",
     "number": 2,
     "file": "02_Infinite_Survival.gil",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "status": "Jouable",
     "names": {
       "fr": "Survie infinie",
@@ -19,8 +19,8 @@
   "artisanLevel": 2,
   "edition": "Lite",
   "file": "02_Infinite_Survival.gil",
-  "bytes": 236202,
-  "sha256": "26080f02e217e746e736bc5b54bfa9194eae96d95544724886f5f2488715ed56",
+  "bytes": 250753,
+  "sha256": "93128621631293592f5f78c6e5ae174b11611c5fa11947d221e466009bb16fea",
   "report": {
     "edition": "Lite",
     "decor": [
@@ -175,12 +175,12 @@
     {
       "name": "graphe survie présent et non vide",
       "ok": true,
-      "detail": "406 nœuds"
+      "detail": "423 nœuds"
     },
     {
       "name": "graphes ≤ 3000 nœuds selon le décompte estimé de l'éditeur (×2.3)",
       "ok": true,
-      "detail": "max 406 stockés ≈ 934 pour l'éditeur"
+      "detail": "max 423 stockés ≈ 973 pour l'éditeur"
     },
     {
       "name": "GUID de modèles uniques",

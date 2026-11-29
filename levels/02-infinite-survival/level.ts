@@ -51,7 +51,7 @@ const level: LevelModule = {
     id: 'infinite-survival',
     number: 2,
     file: '02_Infinite_Survival.gil',
-    version: '0.1.1',
+    version: '0.1.2',
     status: 'Jouable',
     names: { fr: 'Survie infinie', en: 'Infinite Survival' },
     mode: 'classic',

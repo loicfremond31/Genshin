@@ -70,10 +70,11 @@ export const LEVEL_VARS: VarDef[] = [
 export const PLAYER_VARS: VarDef[] = []
 
 export const TERMINAL_TABS: TabDef[] = [
-  { id: 1, text: 'Commencer — Facile' },
-  { id: 2, text: 'Commencer — Normal' },
-  { id: 3, text: 'Commencer — Difficile' },
-  { id: 4, text: 'Commencer — Extrême' },
+  // options 1 à 4 générées depuis DIFFICULTIES : niveau minimal (vague 1) et progression
+  ...DIFFICULTIES.map((d, i) => ({
+    id: i + 1,
+    text: `Commencer — ${d.label} (monstres niv. ${d.baseLevel}, +${d.levelPerWave} par vague, max ${MAX_LEVEL})`
+  })),
   { id: 5, text: 'Abandonner la partie' },
   { id: 6, text: 'Revoir les résultats (tableau des scores)' },
   { id: 7, text: 'Soins et énergie entre les vagues : oui/non' }

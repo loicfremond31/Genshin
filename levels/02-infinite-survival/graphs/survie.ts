@@ -145,6 +145,8 @@ function gstsServerTick() {
     gstsServerSet('temps_ms', 0n)
     gstsServerSet('affichage', 0n)
     gstsServerRestore()
+    // annonce de la difficulté : niveau de départ des monstres, en chiffre blanc sur le tableau des scores
+    gstsServerBoard(float(list('int', BASE_LV)[idx(gstsServerLvl('difficulte'))]), false)
     gsts.f.set('prep_ms', FIRST_PREP)
     gstsServerSet('etat', S_PREP)
     etat = S_PREP
