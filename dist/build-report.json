@@ -1,0 +1,247 @@
+{
+  "file": "DPS_Arena_Duo.gil",
+  "bytes": 757118,
+  "sha256": "af5eecf654e6221196f3d7685153e70453a402ce421def4710dd1770d41ecc0a",
+  "report": {
+    "terminals": [
+      1077936144,
+      1077936145,
+      1077936146,
+      1077936147,
+      1077936148,
+      1077936149,
+      1077936150,
+      1077936151
+    ],
+    "decor": [
+      1077936384,
+      1077936385,
+      1077936386,
+      1077936387,
+      1077936388,
+      1077936389,
+      1077936390,
+      1077936391,
+      1077936392,
+      1077936393,
+      1077936394,
+      1077936395,
+      1077936396,
+      1077936397,
+      1077936398,
+      1077936399,
+      1077936400,
+      1077936401,
+      1077936402,
+      1077936403,
+      1077936404
+    ],
+    "enemies": [
+      {
+        "guid": 1082130433,
+        "enemy": 0,
+        "resist": 0,
+        "base": 30002002,
+        "name": "Mannequin d'entraînement (standard)"
+      },
+      {
+        "guid": 1082130434,
+        "enemy": 0,
+        "resist": 1,
+        "base": 30002002,
+        "name": "Mannequin d'entraînement (sans résistance)"
+      },
+      {
+        "guid": 1082130435,
+        "enemy": 0,
+        "resist": 2,
+        "base": 30002002,
+        "name": "Mannequin d'entraînement (forte résistance)"
+      },
+      {
+        "guid": 1082130436,
+        "enemy": 1,
+        "resist": 0,
+        "base": 30002002,
+        "name": "Brutocollinus (standard)"
+      },
+      {
+        "guid": 1082130437,
+        "enemy": 1,
+        "resist": 1,
+        "base": 30002002,
+        "name": "Brutocollinus (sans résistance)"
+      },
+      {
+        "guid": 1082130438,
+        "enemy": 1,
+        "resist": 2,
+        "base": 30002002,
+        "name": "Brutocollinus (forte résistance)"
+      },
+      {
+        "guid": 1082130439,
+        "enemy": 2,
+        "resist": 0,
+        "base": 30003006,
+        "name": "Mitachurl au bouclier de bois (standard)"
+      },
+      {
+        "guid": 1082130440,
+        "enemy": 2,
+        "resist": 1,
+        "base": 30003006,
+        "name": "Mitachurl au bouclier de bois (sans résistance)"
+      },
+      {
+        "guid": 1082130441,
+        "enemy": 2,
+        "resist": 2,
+        "base": 30003006,
+        "name": "Mitachurl au bouclier de bois (forte résistance)"
+      },
+      {
+        "guid": 1082130442,
+        "enemy": 3,
+        "resist": 0,
+        "base": 30001012,
+        "name": "Colosse des ruines (standard)"
+      },
+      {
+        "guid": 1082130443,
+        "enemy": 3,
+        "resist": 1,
+        "base": 30001012,
+        "name": "Colosse des ruines (sans résistance)"
+      },
+      {
+        "guid": 1082130444,
+        "enemy": 3,
+        "resist": 2,
+        "base": 30001012,
+        "name": "Colosse des ruines (forte résistance)"
+      },
+      {
+        "guid": 1082130445,
+        "enemy": 4,
+        "resist": 0,
+        "base": 30001006,
+        "name": "Grand slime Hydro (élémentaire) (standard)"
+      },
+      {
+        "guid": 1082130446,
+        "enemy": 4,
+        "resist": 1,
+        "base": 30001006,
+        "name": "Grand slime Hydro (élémentaire) (sans résistance)"
+      },
+      {
+        "guid": 1082130447,
+        "enemy": 4,
+        "resist": 2,
+        "base": 30001006,
+        "name": "Grand slime Hydro (élémentaire) (forte résistance)"
+      }
+    ],
+    "hud": [
+      1073741889,
+      1073741890,
+      1073741891
+    ],
+    "playerInstances": 9
+  },
+  "checks": [
+    {
+      "name": "ré-encodage identique",
+      "ok": true
+    },
+    {
+      "name": "décodage profond sans perte",
+      "ok": true
+    },
+    {
+      "name": "mode classique (champ 42 = 1)",
+      "ok": true
+    },
+    {
+      "name": "nom du niveau",
+      "ok": true,
+      "detail": "DPS Arena Duo"
+    },
+    {
+      "name": "graphe terminal présent et non vide",
+      "ok": true,
+      "detail": "302 nœuds"
+    },
+    {
+      "name": "graphe arena présent et non vide",
+      "ok": true,
+      "detail": "1169 nœuds"
+    },
+    {
+      "name": "graphe enemy présent et non vide",
+      "ok": true,
+      "detail": "171 nœuds"
+    },
+    {
+      "name": "graphe ≤ 3000 nœuds",
+      "ok": true,
+      "detail": "302"
+    },
+    {
+      "name": "graphe ≤ 3000 nœuds",
+      "ok": true,
+      "detail": "1169"
+    },
+    {
+      "name": "graphe ≤ 3000 nœuds",
+      "ok": true,
+      "detail": "171"
+    },
+    {
+      "name": "GUID de modèles uniques",
+      "ok": true
+    },
+    {
+      "name": "GUID d’entités uniques",
+      "ok": true,
+      "detail": "41 entités / 58 enregistrements"
+    },
+    {
+      "name": "graphe Arène monté sur l’entité de niveau",
+      "ok": true
+    },
+    {
+      "name": "terminaux avec graphe",
+      "ok": true,
+      "detail": "9"
+    },
+    {
+      "name": "préfabriqués d’ennemis avec graphe",
+      "ok": true,
+      "detail": "15"
+    },
+    {
+      "name": "variables joueur déclarées sur le modèle",
+      "ok": true,
+      "detail": "56"
+    },
+    {
+      "name": "variables de niveau déclarées",
+      "ok": true,
+      "detail": "15"
+    },
+    {
+      "name": "noms de variables uniques",
+      "ok": true
+    },
+    {
+      "name": "contrôles HUD présents",
+      "ok": true
+    },
+    {
+      "name": "GUID d’interface uniques",
+      "ok": true
+    }
+  ]
+}

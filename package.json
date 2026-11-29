@@ -1,0 +1,21 @@
+{
+  "name": "dps-arena-duo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "DPS Arena Duo — monde Paradisia (Miliastra Wonderland, mode classique) pour tester le DPS seul ou à deux",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node --experimental-strip-types scripts/build.ts",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "graphs": "gsts build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "genshin-ts": "^0.3.0",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "classic.gil": {
+    "source": "https://act-webstatic.mihoyo.com/ugc-tutorial/course/cn/zh-cn/mhvoc3rviq32/f7495bf7-8324-498c-bf22-f3c7b419ea35.gil",
+    "original_name": "mhvoc3rviq32_经典模式.gil",
+    "sha256": "76fa132c28ec50dcb4568f9f83d6163fa5bb283b2592158927ad3cc046f59bea"
+  },
+  "first_world.gil": {
+    "source": "https://act-webstatic.mihoyo.com/ugc-tutorial/course/cn/zh-cn/mhg94h90x3oq/95299399-27e5-4f6d-9280-c719fdb68984.gil",
+    "original_name": "mhg94h90x3oq_建成我的第一个奇域.gil",
+    "sha256": "7f820279ff846aac415a63b10dc54fa37805149a7c0cf7a3be2c3e310ac09b32"
+  },
+  "minimap.gil": {
+    "source": "https://act-webstatic.mihoyo.com/ugc-tutorial/course/cn/zh-cn/mhw6purbjsrq/7f253cc0-33ed-4453-ae9e-7eec71dc8bfe.gil",
+    "original_name": "mhw6purbjsrq_小地图标识.gil",
+    "sha256": "81dcfb72dc8279c7ee0810a3b1ce19d20dba4fa74dc872403915cf44e504c1f0"
+  },
+  "complex_creation.gil": {
+    "source": "https://act-webstatic.mihoyo.com/ugc-tutorial/course/cn/zh-cn/mh6riq9wvxqq/578fce75-4bf4-487e-82a3-9e1216b4c885.gil",
+    "original_name": "mh6riq9wvxqq_复杂造物.gil",
+    "sha256": "4d3f54d978fb214dbaa786c4244a6e5b1c38cf5489861a9df07fb28f8565baf0"
+  },
+  "textbox.gil": {
+    "source": "https://act-webstatic.mihoyo.com/ugc-tutorial/course/cn/zh-cn/mhfbsz9agu62/4bf58f7f-6e7f-4334-a055-a19090a3a086.gil",
+    "original_name": "mhfbsz9agu62_制作我的第一个奇域组件 - 文本框.gil",
+    "sha256": "ddac861d78d521747f8af2614d18b7dfc52f84f2daec3ee870fff40e5b891503"
+  }
+}

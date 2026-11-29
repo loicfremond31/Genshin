@@ -1,0 +1,95 @@
+/**
+ * EnemyManager (côté niveau) : importe des préfabriqués de créatures depuis des sauvegardes
+ * officielles et en dérive une variante par jeu de résistances, avec le graphe « Ennemi » monté.
+ *
+ * Seuls des enregistrements authentiques sont réutilisés : aucun identifiant de créature n'est
+ * inventé. Les références externes (ex. marqueur de mini-carte, composant #8 type 43) sont retirées.
+ */
+import { join } from 'node:path'
+import { ENEMIES, type EnemySource, FIRST_ENEMY_PREFAB_GUID, GRAPH, RESIST_SETS } from '../config/config.ts'
+import { all, type Field, getInt, setField, sub, tryDeep, V } from '../lib/protowire.ts'
+import { removeComp } from './arena.ts'
+import { cloneRec, findComp, Gil, graphMountPayload, type Rec, reqComp, setName } from './gil.ts'
+
+export interface EnemyPrefab {
+  guid: number
+  enemy: number
+  resist: number
+  base: number
+  name: string
+}
+
+function externalRefs(r: Rec, own: number): number[] {
+  const found: number[] = []
+  const walk = (m: Field[]) => {
+    for (const f of m) {
+      if (f.wt === 0 && f.int! >= 0x40000000n && f.int! < 0x50000000n && Number(f.int) !== own) found.push(Number(f.int))
+      if (f.msg) walk(f.msg)
+    }
+  }
+  tryDeep(r)
+  walk(r)
+  return found
+}
+
+export function loadSource(vendorDir: string, src: EnemySource): Rec {
+  const g = Gil.load(join(vendorDir, src.file))
+  return cloneRec(g.template(src.guid))
+}
+
+export function buildEnemyPrefab(proto: Rec, src: EnemySource, resistIdx: number, guid: number): Rec {
+  const r = cloneRec(proto)
+  const own = getInt(r, 1)!
+  removeComp(r, 8, 43) // marqueur de mini-carte propre à la sauvegarde d'origine
+  const refs = externalRefs(r, own)
+  if (refs.length) throw new Error(`${src.key}: références externes restantes ${refs.map((x) => '0x' + x.toString(16))}`)
+  setField(r, V.int(1, guid))
+  const rs = RESIST_SETS[resistIdx]
+  setName(r, 6, `${src.label} (${rs.label})`)
+  // composant 7 : attributs de combat de base. #8..#15 = résistances physique + 7 éléments
+  const combat = sub(reqComp(r, 7, 7).find((f) => f.no === 17)!)
+  for (let no = 8; no <= 15; no++) {
+    // le jeu n'écrit jamais les valeurs nulles (proto3) : 0 % ⇒ champ absent
+    if (rs.value === 0) {
+      const i = combat.findIndex((f) => f.no === no)
+      if (i >= 0) combat.splice(i, 1)
+    } else setField(combat, V.f32(no, rs.value))
+  }
+  if (src.hpMul) {
+    const hp = combat.find((f) => f.no === 1)!
+    const base = new DataView(hp.raw!.buffer, hp.raw!.byteOffset, 4).getFloat32(0, true)
+    setField(combat, V.f32(1, base * src.hpMul))
+  }
+  // composant 3 : graphe « Ennemi »
+  setField(reqComp(r, 7, 3), graphMountPayload([GRAPH.enemy]))
+  if (src.passive) {
+    // propriété 47 : liste des compétences de la créature → vidée (créature passive, expérimental)
+    const sk = findComp(r, 6, 47)
+    if (sk) setField(sk, V.str(57, ''))
+  }
+  return r
+}
+
+export function buildEnemies(gil: Gil, vendorDir: string): EnemyPrefab[] {
+  const out: EnemyPrefab[] = []
+  let guid = FIRST_ENEMY_PREFAB_GUID
+  ENEMIES.forEach((src, ei) => {
+    const proto = loadSource(vendorDir, src)
+    RESIST_SETS.forEach((rs, ri) => {
+      const r = buildEnemyPrefab(proto, src, ri, guid)
+      gil.addTemplate(r)
+      gil.registerAsset(18, 2700, guid)
+      out.push({ guid, enemy: ei, resist: ri, base: getInt(r, 2)!, name: `${src.label} (${rs.label})` })
+      guid++
+    })
+  })
+  return out
+}
+
+export function countSkills(r: Rec): number {
+  const sk = findComp(r, 6, 47)
+  if (!sk) return 0
+  const p = sk.find((f) => f.no === 57)!
+  const m = sub(p)
+  return m.length ? all(sub(m[0]), 2).length : 0
+}

@@ -1,0 +1,12 @@
+{
+  "extends": "genshin-ts/tsconfig/base.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "build/tsc",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "typeRoots": ["./node_modules/genshin-ts/types", "./node_modules/@types"],
+    "types": ["gsts", "node"]
+  },
+  "include": ["src/graphs", "src/config", "gsts.config.ts"]
+}
