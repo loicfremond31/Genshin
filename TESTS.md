@@ -80,7 +80,7 @@ peut être inspecté.
 | Étape | Attendu | Résultat |
 |---|---|---|
 | Import de `dist/DPS_Arena_Duo.gil` | le niveau « DPS Arena Duo » apparaît, en mode classique | ⏳ |
-| Gestion des graphes | 3 graphes « DPS — … », nœuds reliés | ⏳ |
+| Gestion des graphes | 4 graphes « DPS — … », nœuds reliés | ⏳ |
 | Entrée en solo, puis à deux | sélection des personnages, apparition près des feux de camp | ⏳ |
 | Terminal Préréglages → Cible standard | un mannequin apparaît à environ 20 m devant | ⏳ |
 | Terminal Monstres → Colosse + Version boss | Colosse plus grand, avec 10 fois plus de PV | ⏳ |
