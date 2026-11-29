@@ -1,5 +1,14 @@
 # Historique des modifications
 
+## 0.2.3 — 2026-11-29
+
+- **Plaques de nom en français** au-dessus des 16 terminaux (nom du terminal), des 3 stèles de zones et des
+  2 points d'apparition, visibles à 15 m. Gabarit : plaque officielle du tutoriel 3.11 « 铭牌与气泡对话 »
+  (`src/level/nameplates.ts`). Le décor ne reçoit plus par erreur la plaque du terminal d'accueil.
+- Contrôles ajoutés : une plaque française par terminal, aucun texte chinois visible dans les onglets.
+- Rappel (tutoriels officiels) : l'affichage de texte personnalisé (« 自定义文本外显 ») se débloque à un certain
+  niveau d'artisan. Sans ce niveau, les textes (onglets, plaques, HUD) peuvent ne pas s'afficher.
+
 ## 0.2.2 — 2026-11-29
 
 - **Correction : seul le Voyageur pouvait entrer.** La sauvegarde officielle de base (tutoriel « 1.7 Mode classique »)

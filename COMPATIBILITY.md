@@ -124,7 +124,7 @@ Précision : 250 ms par échantillon (`setInterval`). L'arrêt automatique a lie
 | Chrono, DPS duo, J1, J2, total, record, contributions | **G** | zones de texte avec variables `{1:ps.…}`, même syntaxe que l'exemple officiel |
 | Panneau détaillé | **G** (partiel) | panneau « Mes mesures ». Les détails par élément ou personnage sont mesurés mais pas affichés (limite de la zone de texte) |
 | Masquer le HUD | **G** (⏳) | `修改界面布局内界面控件状态`. Hypothèse : l'index du contrôle est son GUID |
-| Textes en français | **N** | onglets, noms, HUD. Les messages `打印字符串` ne vont qu'au journal |
+| Textes en français | **N** | onglets, plaques de nom des terminaux et des repères, noms, HUD. Les messages `打印字符串` ne vont qu'au journal |
 | Affichage d'un texte dynamique | ⏳ | l'interpolation `{1:ps.var}` est reprise de l'exemple officiel (entier). Le tutoriel indique que « 自定义文本外显 » demande un certain niveau d'artisan |
 
 ## Historique (§12)
@@ -155,6 +155,11 @@ Précision : 250 ms par échantillon (`setInterval`). L'arrêt automatique a lie
 - **Import du fichier : réussi** (retour utilisateur, version 0.2.0).
 - **Restriction de personnages héritée de la base** : en 0.2.1, seul le Voyageur pouvait entrer. La sauvegarde du
   tutoriel autorisait uniquement les deux Voyageurs (section 11 #1 : #23/#24). Levée en 0.2.2.
+- **Pas de texte visible sur les poteaux** (0.2.2) : les terminaux n'avaient que des onglets, sans texte permanent.
+  Depuis la 0.2.3, chaque terminal porte une plaque de nom (铭牌) en français.
+  **Prérequis du jeu** : selon les tutoriels officiels (1.7, 3.11), l'affichage de texte personnalisé
+  (« 自定义文本外显 ») se débloque à un certain niveau d'artisan (奇匠). Sans ce niveau, onglets, plaques et HUD
+  peuvent rester sans texte : c'est une limite du compte, pas du fichier.
 - **Au plus 10 options d'onglets par entité.** La validation d'essai a refusé le terminal « Boss et élites », qui en avait 12.
   Depuis la version 0.2.1, les listes longues sont réparties sur plusieurs terminaux, et le build vérifie la limite.
 

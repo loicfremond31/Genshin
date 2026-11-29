@@ -1,7 +1,7 @@
 {
   "file": "DPS_Arena_Duo.gil",
-  "bytes": 894238,
-  "sha256": "638627efa20c12ad084b6d902c53cfee2df8ba156dbd16a3c90684be9b19693b",
+  "bytes": 902068,
+  "sha256": "ad416217894d551fea0f18ee5d72021fd19f9c7c8d68faa1ebf112cfb6dc4186",
   "report": {
     "terminals": [
       1077936144,
@@ -480,6 +480,16 @@
     {
       "name": "graphe Personnage monté sur le modèle Personnage et son instance",
       "ok": true
+    },
+    {
+      "name": "plaque de nom en français sur chaque terminal",
+      "ok": true,
+      "detail": "16 plaques"
+    },
+    {
+      "name": "textes d’onglets en français (aucun texte chinois visible)",
+      "ok": true,
+      "detail": "90 onglets"
     },
     {
       "name": "≤ 10 onglets par entité",

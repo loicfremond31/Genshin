@@ -129,3 +129,26 @@ test('la sauvegarde de base limite au Voyageur ; le niveau généré n’a plus 
   assert.deepEqual(allowedCharacters(gil), [])
   assert.deepEqual(deployableCounts(gil), [4, 2])
 })
+
+test('plaques de nom : texte français, sans navigation, identifiants uniques', async () => {
+  const { nameplateText } = await import('../src/level/nameplates.ts')
+  const { gil, report } = buildLevel(VENDOR)
+  const ids = new Set<number>()
+  for (const g of report.terminals) {
+    const e = gil.entity(g)
+    const txt = nameplateText(e)!
+    assert.ok(TERMINALS.some((t) => t.name === txt), txt)
+    const c = sub(sub(findComp(e, 7, 27)!.find((f) => f.no === 38)!).find((f) => f.no === 501)!)
+    assert.ok(!c.some((f) => f.no === 511 || f.no === 510))
+    ids.add(getInt(sub(c.find((f) => f.no === 604)!), 2)!)
+    assert.ok(findComp(e, 7, 21))
+  }
+  assert.equal(ids.size, report.terminals.length)
+})
+
+test('décor : plaques seulement sur les stèles et points d’apparition', async () => {
+  const { nameplateText } = await import('../src/level/nameplates.ts')
+  const { gil, report } = buildLevel(VENDOR)
+  const texts = report.decor.map((g) => nameplateText(gil.entity(g))).filter(Boolean)
+  assert.deepEqual(texts.sort(), decorPlan().filter((d) => /Stèle|apparition/.test(d.name)).map((d) => d.name).sort())
+})

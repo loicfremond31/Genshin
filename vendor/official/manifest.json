@@ -28,5 +28,10 @@
     "source": "https://act-webstatic.mihoyo.com/ugc-tutorial/course/cn/zh-cn/mh99bn93wjzu/a7d31611-7836-437d-b251-dc6dbe66e7ad.gil",
     "original_name": "mh99bn93wjzu_阵营设置.gil",
     "sha256": "e11314af3182dc0f79caef2f8cbebc3e45f62aeecaebe70f09ef1e46d368171c"
+  },
+  "nameplate.gil": {
+    "source": "https://act-webstatic.mihoyo.com/ugc-tutorial/course/cn/zh-cn/mh0mrr0c4xps/8a31f0d2-037a-4d32-a341-bbe834fdee3f.gil",
+    "original_name": "mh0mrr0c4xps_铭牌与气泡对话.gil",
+    "sha256": "c46eab8d4bcec2cace8a594f363dbd6c4079e03f95f3930c2d9ce9154f30c791"
   }
 }

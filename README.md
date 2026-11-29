@@ -21,7 +21,7 @@ fonctionnel. On y ajoute :
 
 | Ajout | Origine |
 |---|---|
-| 15 terminaux à onglets (touche F, 10 options au plus chacun) + 1 terminal d'accueil | clones de l'entité officielle « 修改玩家能量 » (torche + onglets + graphe) |
+| 15 terminaux à onglets (touche F, 10 options au plus chacun) + 1 terminal d'accueil, avec une plaque de nom en français au-dessus de chacun | clones de l'entité officielle « 修改玩家能量 » (torche + onglets + graphe) |
 | 42 préfabriqués de monstres « à mesure complète » (7 types × normal/boss × 3 jeux de résistances) | créatures relevées dans les sauvegardes officielles « 建成我的第一个奇域 », « 小地图标识 », « 投射运动器 », « 阵营设置 » |
 | Catalogue de 24 créatures intégrées (12 boss/élites, 12 monstres) | identifiants de jeu de genshin-ts, créés par `创建元件` comme dans le graphe officiel « 召唤 » |
 | 3 zones de texte (HUD) | zone de texte officielle de « 制作我的第一个奇域组件 - 文本框 » (`{1:ps.variable}`) |
@@ -49,6 +49,10 @@ Les dégâts ne sont **jamais simulés** : ils viennent de l'événement officie
 ```
 
 ## Utilisation en jeu
+
+> Chaque terminal affiche son nom au-dessus de lui (plaque visible à 15 m), et ses options apparaissent quand on
+> s'en approche (touche F). Si aucun texte ne s'affiche, vérifiez votre niveau d'artisan : selon les tutoriels
+> officiels, l'affichage de texte personnalisé (« 自定义文本外显 ») se débloque à un certain niveau.
 
 1. Entrez dans le niveau avec votre équipe, seul ou jusqu'à 4. Le mode coopératif limite chaque joueur à 4 personnages seul, 2 à deux, 1 à trois ou quatre.
 2. Choisissez les monstres. **Chaque sélection les fait apparaître immédiatement** :

@@ -16,6 +16,7 @@ import {
 } from '../config/config.ts'
 import { all, type Field, first, getInt, req, setField, sub, V } from '../lib/protowire.ts'
 import { cloneRec, findComp, Gil, graphMountPayload, type Rec, reqComp, setName, setTransform } from './gil.ts'
+import { addNameplate, FIRST_NAMEPLATE_ID, loadNameplateParts, makeNameplate } from './nameplates.ts'
 
 /** Composant « onglets » (type 17, charge #27) : zone de déclenchement + liste d'onglets. */
 function tabsPayload(base: Field[], def: TerminalDef): Field {
@@ -42,8 +43,9 @@ function setBase(r: Rec, base: number): void {
   setField(r, V.int(8, base))
 }
 
-export function buildTerminals(gil: Gil): number[] {
+export function buildTerminals(gil: Gil, vendorDir: string): number[] {
   const proto = gil.entity(BASE_TERMINAL)
+  const parts = loadNameplateParts(vendorDir)
   const guids: number[] = []
   TERMINALS.forEach((def, i) => {
     const guid = FIRST_TERMINAL_GUID + i
@@ -55,6 +57,7 @@ export function buildTerminals(gil: Gil): number[] {
     setField(g, graphMountPayload([GRAPH.terminal]))
     const tabs = reqComp(r, 7, 17)
     setField(tabs, tabsPayload(sub(req(tabs, 27)), def))
+    addNameplate(r, makeNameplate(parts, def.name, FIRST_NAMEPLATE_ID + 1 + i))
     gil.addEntity(r)
     gil.registerAsset(3, 200, guid)
     guids.push(guid)
@@ -63,8 +66,9 @@ export function buildTerminals(gil: Gil): number[] {
 }
 
 /** L'entité officielle d'origine devient le terminal d'accueil (onglets d'aide). */
-export function retireBaseTerminal(gil: Gil): void {
+export function retireBaseTerminal(gil: Gil, vendorDir: string): void {
   const r = gil.entity(BASE_TERMINAL)
+  addNameplate(r, makeNameplate(loadNameplateParts(vendorDir), 'Accueil — DPS Arena Duo', FIRST_NAMEPLATE_ID))
   setName(r, 5, 'Accueil — DPS Arena Duo')
   setTransform(r, 6, [0, 0, -8.5])
   const tabs = reqComp(r, 7, 17)
@@ -117,8 +121,9 @@ export function decorPlan(): DecorItem[] {
   return items
 }
 
-export function buildDecor(gil: Gil): number[] {
+export function buildDecor(gil: Gil, vendorDir: string): number[] {
   const proto = gil.entity(BASE_TERMINAL)
+  const parts = loadNameplateParts(vendorDir)
   return decorPlan().map((d, i) => {
     const guid = FIRST_DECOR_GUID + i
     const r = cloneRec(proto)
@@ -132,6 +137,12 @@ export function buildDecor(gil: Gil): number[] {
     if (tabs) setField(tabs, V.str(27, ''))
     // retire la composante d'onglets (#7 type 17) et la propriété d'interaction (#5 type 14 « MPActionGroup »)
     removeComp(r, 7, 17)
+    // plaque de nom : seulement pour les repères (stèles de zones, points d'apparition)
+    removeComp(r, 7, 21)
+    removeComp(r, 7, 27)
+    if (d.prefab === DECOR_PREFAB.stele || d.prefab === DECOR_PREFAB.campfire) {
+      addNameplate(r, makeNameplate(parts, d.name, FIRST_NAMEPLATE_ID + 0x80 + i))
+    }
     gil.addEntity(r)
     gil.registerAsset(3, 200, guid)
     return guid
