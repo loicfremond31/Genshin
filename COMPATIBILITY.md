@@ -150,6 +150,12 @@ Précision : 250 ms par échantillon (`setInterval`). L'arrêt automatique a lie
 | Connexion / déconnexion | **G** | liste des joueurs relue à chaque échantillon. J1 à J4 = numéros de joueur 1 à 4 |
 | Solo | **G** | J2 à J4 restent à 0 |
 
+## Limites de l'éditeur relevées en jeu
+
+- **Import du fichier : réussi** (retour utilisateur, version 0.2.0).
+- **Au plus 10 options d'onglets par entité.** La validation d'essai a refusé le terminal « Boss et élites », qui en avait 12.
+  Depuis la version 0.2.1, les listes longues sont réparties sur plusieurs terminaux, et le build vérifie la limite.
+
 ## Points techniques non vérifiés (à confirmer en jeu)
 
 1. Créatures du catalogue intégré créées par identifiant, et graphe monté sur le modèle Personnage (mesure côté attaquant).

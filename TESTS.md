@@ -3,7 +3,7 @@
 Environnement : conteneur Linux, Node.js 22.23, genshin-ts 0.3.0. **Pas de client Genshin Impact ni
 d'éditeur Miliastra** : aucun test d'import ou de jeu n'a pu être fait (voir la section « Validation en jeu »).
 
-## 1. Tests automatiques — `npm test` : 14/14 réussis
+## 1. Tests automatiques — `npm test` : 16/16 réussis
 
 | Test | Résultat |
 |---|---|
@@ -21,10 +21,12 @@ d'éditeur Miliastra** : aucun test d'import ou de jeu n'a pu être fait (voir l
 | Version boss : PV ×10 et taille ×1,6 exactement | ✅ |
 | Numérotation des 42 préfabriqués, catalogue intégré (24 identifiants uniques et valides, tenant dans sa plage d'onglets) | ✅ |
 | Variables HUD de J1 à J4 présentes | ✅ |
+| Au plus 10 onglets par terminal (limite de l'éditeur) | ✅ |
+| Terminaux espacés d'au moins 1,5 m | ✅ |
 
 En amont, le codec a aussi été vérifié sur les **52** sauvegardes et actifs officiels publiés par miHoYo : 52/52 identiques à l'octet près.
 
-## 2. Contrôles du pipeline — `npm run build` : 24/24
+## 2. Contrôles du pipeline — `npm run build` : 25/25 (dont « ≤ 10 onglets par entité »)
 
 ```
 ✓ ré-encodage identique                    ✓ décodage profond sans perte
@@ -34,7 +36,7 @@ En amont, le codec a aussi été vérifié sur les **52** sauvegardes et actifs 
 ✓ chaque graphe ≤ 3000 nœuds (×4)          ✓ GUID de modèles uniques
 ✓ GUID d'entités uniques (45 entités / 89 enregistrements)
 ✓ graphe Arène monté sur l'entité de niveau
-✓ terminaux avec graphe (13)               ✓ préfabriqués d'ennemis avec graphe (42)
+✓ terminaux avec graphe (16)               ✓ préfabriqués d'ennemis avec graphe (42)
 ✓ graphe Personnage monté sur le modèle Personnage et son instance
 ✓ variables joueur (63)                    ✓ variables de niveau (17)
 ✓ noms de variables uniques                ✓ contrôles HUD présents
@@ -79,7 +81,8 @@ peut être inspecté.
 
 | Étape | Attendu | Résultat |
 |---|---|---|
-| Import de `dist/DPS_Arena_Duo.gil` | le niveau « DPS Arena Duo » apparaît, en mode classique | ⏳ |
+| Import de `dist/DPS_Arena_Duo.gil` | le niveau « DPS Arena Duo » apparaît, en mode classique | ✅ (0.2.0, retour utilisateur) |
+| Validation d'essai | aucune erreur de paramètres | ❌ en 0.2.0 : « 10 options au plus par entité » (terminal 1077936149, 12 onglets) → corrigé en 0.2.1, à revalider ⏳ |
 | Gestion des graphes | 4 graphes « DPS — … », nœuds reliés | ⏳ |
 | Entrée en solo, puis à deux | sélection des personnages, apparition près des feux de camp | ⏳ |
 | Terminal Préréglages → Cible standard | un mannequin apparaît à environ 20 m devant | ⏳ |

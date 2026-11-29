@@ -289,9 +289,26 @@ export interface TerminalDef {
 
 /** Positions : arc de rayon 11 autour de l'origine, côté opposé à la zone de combat. */
 function arc(i: number, n: number): { pos: [number, number, number]; yaw: number } {
-  const deg = 195 + (150 * i) / (n - 1)
+  const deg = 190 + (160 * i) / (n - 1)
   const a = (deg * Math.PI) / 180
-  return { pos: [+(Math.cos(a) * 11).toFixed(2), 0, +(Math.sin(a) * 11).toFixed(2)], yaw: +(270 - deg).toFixed(1) }
+  const r = 13
+  return { pos: [+(Math.cos(a) * r).toFixed(2), 0, +(Math.sin(a) * r).toFixed(2)], yaw: +(270 - deg).toFixed(1) }
+}
+
+/**
+ * Limite de l'éditeur (relevée lors de la validation d'essai) : 10 options d'onglets au plus par entité.
+ * Les listes plus longues sont réparties sur plusieurs terminaux « (1/2) », « (2/2) »…
+ */
+export const MAX_TABS_PER_TERMINAL = 10
+
+function chunkTerminals(name: string, tabs: TabDef[]): Omit<TerminalDef, 'pos' | 'yaw'>[] {
+  const n = Math.ceil(tabs.length / MAX_TABS_PER_TERMINAL)
+  const size = Math.ceil(tabs.length / n)
+  const out: Omit<TerminalDef, 'pos' | 'yaw'>[] = []
+  for (let i = 0; i < n; i++) {
+    out.push({ name: n === 1 ? name : `${name} (${i + 1}/${n})`, tabs: tabs.slice(i * size, (i + 1) * size) })
+  }
+  return out
 }
 
 const T: Omit<TerminalDef, 'pos' | 'yaw'>[] = [
@@ -345,15 +362,20 @@ const T: Omit<TerminalDef, 'pos' | 'yaw'>[] = [
       { id: TAB.bossToggle, text: 'Version boss (PV ×10, taille ×1,6) : oui/non' }
     ]
   },
-  { name: 'Boss et élites', tabs: BUILTIN_BOSSES.map((b, i) => ({ id: TAB.boss + i, text: b.label })) },
-  { name: 'Autres monstres', tabs: BUILTIN_MONSTERS.map((b, i) => ({ id: TAB.monster + i, text: b.label })) },
+  ...chunkTerminals('Boss et élites', BUILTIN_BOSSES.map((b, i) => ({ id: TAB.boss + i, text: b.label }))),
+  ...chunkTerminals('Autres monstres', BUILTIN_MONSTERS.map((b, i) => ({ id: TAB.monster + i, text: b.label }))),
   { name: 'Niveau des monstres', tabs: ENEMY_LEVELS.map((l, i) => ({ id: TAB.level + i, text: `Niveau ${l}` })) },
   {
     name: 'Nombre et apparition',
     tabs: [
       ...ENEMY_COUNTS.map((c, i) => ({ id: TAB.count + i, text: c === 1 ? '1 monstre' : `${c} monstres` })),
       { id: 44, text: 'Faire apparaître / réapparaître' },
-      { id: 45, text: 'Retirer les monstres' },
+      { id: 45, text: 'Retirer les monstres' }
+    ]
+  },
+  {
+    name: 'Options des monstres',
+    tabs: [
       { id: 46, text: 'Cible immortelle : oui/non' },
       { id: 47, text: 'Régénération des monstres : oui/non' },
       { id: 48, text: 'Réapparition automatique : oui/non' },

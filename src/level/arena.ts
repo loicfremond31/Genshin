@@ -108,7 +108,7 @@ export function decorPlan(): DecorItem[] {
     )
   }
   // stèles marquant les zones
-  items.push({ prefab: DECOR_PREFAB.stele, pos: [0, 0, -11], name: 'Stèle — Zone de configuration' })
+  items.push({ prefab: DECOR_PREFAB.stele, pos: [0, 0, -16.5], name: 'Stèle — Zone de configuration' })
   items.push({ prefab: DECOR_PREFAB.stele, pos: [-15, 0, 8], yaw: 90, name: 'Stèle — Résultats' })
   items.push({ prefab: DECOR_PREFAB.stele, pos: [15, 0, 8], yaw: -90, name: 'Stèle — Équipe' })
   // points d'apparition des deux joueurs (repères visuels)

@@ -1,7 +1,7 @@
 {
   "file": "DPS_Arena_Duo.gil",
-  "bytes": 892367,
-  "sha256": "b8a9b9d827f7ce7a3e4f6f5fbb456bc5da16efbf69d1f303b748c09a86127805",
+  "bytes": 894252,
+  "sha256": "df69d33fa4043fc6851ca5316a18a243a8242cd8339c7bf1735b43dfb2cc9250",
   "report": {
     "terminals": [
       1077936144,
@@ -15,7 +15,10 @@
       1077936152,
       1077936153,
       1077936154,
-      1077936155
+      1077936155,
+      1077936156,
+      1077936157,
+      1077936158
     ],
     "decor": [
       1077936384,
@@ -450,7 +453,7 @@
     {
       "name": "GUID d’entités uniques",
       "ok": true,
-      "detail": "45 entités / 89 enregistrements"
+      "detail": "48 entités / 92 enregistrements"
     },
     {
       "name": "graphe Arène monté sur l’entité de niveau",
@@ -459,7 +462,7 @@
     {
       "name": "terminaux avec graphe",
       "ok": true,
-      "detail": "13"
+      "detail": "16"
     },
     {
       "name": "préfabriqués d’ennemis avec graphe",
@@ -469,6 +472,11 @@
     {
       "name": "graphe Personnage monté sur le modèle Personnage et son instance",
       "ok": true
+    },
+    {
+      "name": "≤ 10 onglets par entité",
+      "ok": true,
+      "detail": "max 9"
     },
     {
       "name": "variables joueur déclarées sur le modèle",

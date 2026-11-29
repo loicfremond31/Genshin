@@ -1,5 +1,13 @@
 # Historique des modifications
 
+## 0.2.1 — 2026-11-29
+
+- Correction de la validation d'essai : *« La quantité d'options d'une entité dépasse la limite »*. L'éditeur
+  accepte 10 options d'onglets au plus par entité. « Boss et élites » (12) et « Autres monstres » (12)
+  sont répartis sur deux terminaux chacun. « Nombre et apparition » (11) est séparé en « Nombre et apparition »
+  et « Options des monstres ». 15 terminaux en arc de cercle de rayon 13.
+- Nouveau contrôle de build et nouveau test : 10 onglets au plus par terminal, terminaux espacés d'au moins 1,5 m.
+
 ## 0.2.0 — 2026-11-29
 
 - **1 à 4 joueurs** : DPS, parts, historique et composition pour J1 à J4 (HUD « DPS équipe »).

@@ -21,7 +21,7 @@ fonctionnel. On y ajoute :
 
 | Ajout | Origine |
 |---|---|
-| 12 terminaux à onglets (touche F) + 1 terminal d'accueil | clones de l'entité officielle « 修改玩家能量 » (torche + onglets + graphe) |
+| 15 terminaux à onglets (touche F, 10 options au plus chacun) + 1 terminal d'accueil | clones de l'entité officielle « 修改玩家能量 » (torche + onglets + graphe) |
 | 42 préfabriqués de monstres « à mesure complète » (7 types × normal/boss × 3 jeux de résistances) | créatures relevées dans les sauvegardes officielles « 建成我的第一个奇域 », « 小地图标识 », « 投射运动器 », « 阵营设置 » |
 | Catalogue de 24 créatures intégrées (12 boss/élites, 12 monstres) | identifiants de jeu de genshin-ts, créés par `创建元件` comme dans le graphe officiel « 召唤 » |
 | 3 zones de texte (HUD) | zone de texte officielle de « 制作我的第一个奇域组件 - 文本框 » (`{1:ps.variable}`) |
@@ -40,9 +40,10 @@ Les dégâts ne sont **jamais simulés** : ils viennent de l'événement officie
 
                     🔥 J1 (-3, 2)          🔥 J2 (3, 2)          (point d'apparition réel = celui du niveau)
                                   origine
-       12 terminaux en arc de cercle (rayon 11, côté z-), de gauche à droite :
-       Modes · Options · Soins · Chrono · Monstres · Boss et élites · Autres monstres ·
-       Niveau · Nombre et apparition · Préréglages · Résultats · Équipe
+       15 terminaux en arc de cercle (rayon 13, côté z-), de gauche à droite :
+       Modes · Options · Soins · Chrono · Monstres · Boss et élites (1/2) · (2/2) ·
+       Autres monstres (1/2) · (2/2) · Niveau · Nombre et apparition · Options des monstres ·
+       Préréglages · Résultats · Équipe
                               [Accueil] (0, -8.5)
                                   z-
 ```
@@ -54,7 +55,7 @@ Les dégâts ne sont **jamais simulés** : ils viennent de l'événement officie
    - **« Monstres (mesure complète) »** : choisissez un monstre dans la liste, et activez au besoin *Version boss* (PV ×10, taille ×1,6) ;
    - **« Boss et élites »** ou **« Autres monstres »** : choisissez une créature du catalogue du jeu ;
    - **« Niveau des monstres »** : niveau 1, 20, 40, 60, 70, 80, 90, 95 ou 100 ;
-   - **« Nombre et apparition »** : 1, 2, 3, 5 ou 10 monstres, plus immortalité, régénération, réapparition et résistances ;
+   - **« Nombre et apparition »** : 1, 2, 3, 5 ou 10 monstres ; **« Options des monstres »** : immortalité, régénération, réapparition, résistances ;
    - ou un **préréglage** (*Cible standard* = mannequin immortel niveau 90).
 3. Au **terminal « Modes de test »**, choisissez *Réaliste*, *Rotation*, *Illimité* ou *Personnalisé* (chaque joueur choisit pour lui-même).
 4. Au **terminal « Chronomètre »** : *Durée suivante* (10/15/30/60/90/120/180 s/illimité), puis *Démarrer* (compte à rebours de 3 s).
@@ -74,10 +75,11 @@ Les dégâts ne sont **jamais simulés** : ils viennent de l'événement officie
 | Soins et réinitialisation | Restaurer les PV · Recharger les déchaînements · Réanimer · Réinitialiser complètement · Vider l'énergie |
 | Chronomètre | Démarrer · Arrêter · Recommencer · Réinitialiser les stats · Durée suivante · Démarrage au premier coup |
 | Monstres (mesure complète) | les 7 monstres ci-dessous · Version boss : oui/non |
-| Boss et élites | les 12 boss et élites du catalogue |
-| Autres monstres | les 12 autres monstres du catalogue |
+| Boss et élites (1/2) et (2/2) | les 12 boss et élites du catalogue, 6 par terminal |
+| Autres monstres (1/2) et (2/2) | les 12 autres monstres du catalogue, 6 par terminal |
 | Niveau des monstres | Niveau 1 · 20 · 40 · 60 · 70 · 80 · 90 · 95 · 100 |
-| Nombre et apparition | 1 · 2 · 3 · 5 · 10 monstres · Faire apparaître · Retirer · Cible immortelle · Régénération · Réapparition auto · Résistances (10 %/0 %/70 %) |
+| Nombre et apparition | 1 · 2 · 3 · 5 · 10 monstres · Faire apparaître · Retirer |
+| Options des monstres | Cible immortelle · Régénération · Réapparition auto · Résistances (10 %/0 %/70 %) |
 | Préréglages de cible | Standard · Sans résistance · Forte résistance · Abîme · Théâtre · Boss · Multicible |
 | Résultats et historique | Dernier test · Test précédent · Comparer les deux derniers · Effacer |
 | Composition d'équipe | Réinitialiser mes mesures après un changement d'équipe · Réinitialiser l'état de mes personnages |

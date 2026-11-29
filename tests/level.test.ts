@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { BUILTIN, ENEMIES, TAB, enemyPrefabGuid, PLAYER_VARS, PRESETS, RESIST_SETS, TERMINALS, ENEMY_COUNTS, ENEMY_LEVELS, DURATIONS } from '../src/config/config.ts'
+import { BUILTIN, ENEMIES, MAX_TABS_PER_TERMINAL, TAB, enemyPrefabGuid, PLAYER_VARS, PRESETS, RESIST_SETS, TERMINALS, ENEMY_COUNTS, ENEMY_LEVELS, DURATIONS } from '../src/config/config.ts'
 import { decorPlan } from '../src/level/arena.ts'
 import { buildEnemyPrefab, countSkills, entityToTemplate, loadSource } from '../src/level/enemies.ts'
 import { findComp, Gil, varDecl } from '../src/level/gil.ts'
@@ -106,4 +106,17 @@ test('jusqu’à 4 joueurs : variables HUD J1..J4', () => {
     assert.ok(PLAYER_VARS.some((v) => v.name === `hud_dps_j${n}`))
     assert.ok(PLAYER_VARS.some((v) => v.name === `hud_part_j${n}`))
   }
+})
+
+test('au plus 10 onglets par terminal (limite de l’éditeur relevée en validation d’essai)', () => {
+  for (const t of TERMINALS) assert.ok(t.tabs.length <= MAX_TABS_PER_TERMINAL, `${t.name} : ${t.tabs.length} onglets`)
+  assert.equal(MAX_TABS_PER_TERMINAL, 10)
+})
+
+test('les terminaux sont espacés d’au moins 1,5 m', () => {
+  for (let i = 0; i < TERMINALS.length; i++)
+    for (let j = i + 1; j < TERMINALS.length; j++) {
+      const a = TERMINALS[i].pos, b = TERMINALS[j].pos
+      assert.ok(Math.hypot(a[0] - b[0], a[2] - b[2]) >= 1.5, `${TERMINALS[i].name} / ${TERMINALS[j].name}`)
+    }
 })
