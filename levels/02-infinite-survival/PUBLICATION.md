@@ -23,7 +23,7 @@ team is down: the scoreboard shows waves cleared, kills, survival time and the s
 ## Règles
 
 1. Tambour : options 1 à 4 = difficulté (Facile, Normal, Difficile, Extrême).
-2. Vainquez chaque vague ; 5 s de pause entre deux vagues.
+2. Vainquez chaque vague ; la suivante arrive 1 s plus tard.
 3. Fin quand tous les joueurs sont à terre ; résultats sur la stèle (un chiffre par seconde).
 
 ## Mots-clés

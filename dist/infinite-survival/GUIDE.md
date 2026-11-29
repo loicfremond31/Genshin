@@ -17,9 +17,9 @@ Au niveau d’artisan 2, le texte des options peut ne pas s’afficher : elles a
 ## Déroulement
 
 1. Choisissez une difficulté (options 1 à 4). Tous les joueurs sont soignés et leur énergie est rechargée.
-2. 5 s de préparation, puis la vague apparaît en cercle autour du centre de l’arène.
+2. 2 s de préparation, puis la vague apparaît en cercle autour du centre de l’arène.
    Son **numéro** s’affiche en chiffre critique au-dessus du **tableau des scores** (stèle à gauche).
-3. Quand tous les monstres sont vaincus : soins et énergie (option 7), 5 s de préparation, vague suivante.
+3. Quand tous les monstres sont vaincus : soins et énergie (option 7), 1 s de pause, vague suivante.
 4. Toutes les 5 vagues : **Colosse des ruines boss** (PV ×10, plus grand) avec une escorte.
 5. La partie s’arrête quand **tous les personnages de tous les joueurs** sont à terre (ou avec « Abandonner »).
 

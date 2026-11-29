@@ -21,6 +21,7 @@ import {
   NORMAL_TYPES,
   POOL,
   PREP_MS,
+  FIRST_PREP_MS,
   SPAWN_X,
   SPAWN_Z,
   STATE,
@@ -36,6 +37,7 @@ const EXTRA = DIFFICULTIES.map((d) => BigInt(d.extra))
 const LPW = DIFFICULTIES.map((d) => BigInt(d.levelPerWave))
 const TICK = BigInt(TICK_MS)
 const PREP = BigInt(PREP_MS)
+const FIRST_PREP = BigInt(FIRST_PREP_MS)
 const MAXN = BigInt(MAX_ENEMIES)
 const MAXLV = BigInt(MAX_LEVEL)
 const BOSS_N = BigInt(BOSS_EVERY)
@@ -143,7 +145,7 @@ function gstsServerTick() {
     gstsServerSet('temps_ms', 0n)
     gstsServerSet('affichage', 0n)
     gstsServerRestore()
-    gsts.f.set('prep_ms', PREP)
+    gsts.f.set('prep_ms', FIRST_PREP)
     gstsServerSet('etat', S_PREP)
     etat = S_PREP
   } else if (cmd === C_ABANDON && (etat === S_PREP || etat === S_WAVE)) {

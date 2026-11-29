@@ -19,7 +19,7 @@ détectée en vérifiant quels monstres sont encore présents, sans dépendre d'
 | Progression | niveau de départ selon la difficulté (20/50/75/90), +2 ou +3 niveaux par vague, plafond 100 |
 | Types | vagues 1–2 : Brutocollinus, bagarreur, archer Pyro ; dès la vague 3 : + Mitachurl, Grand slime Hydro (aléatoire) |
 | Boss | toutes les 5 vagues : Colosse des ruines version boss (PV ×10, taille ×1,6) + escorte (≤ 4) |
-| Entre les vagues | 5 s de préparation ; soins, énergie pleine et réanimation (désactivable) |
+| Entre les vagues | 1 s de pause (2 s avant la première vague) ; soins, énergie pleine et réanimation (désactivable) |
 | Défaite | tous les personnages de tous les joueurs à terre (`查询玩家角色是否全部倒下`), ou abandon |
 | Affichage | numéro de vague et résultats en chiffres de dégâts sur le tableau des scores (stèle) |
 | Score | vagues terminées, éliminations, secondes de survie, record de vagues de la session |

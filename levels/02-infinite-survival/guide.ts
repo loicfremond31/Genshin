@@ -1,5 +1,5 @@
 /** Guide imprimable du niveau 02 (dist/infinite-survival/GUIDE.md), généré depuis la configuration. */
-import { BOSS_EVERY, DIFFICULTIES, POOL, TERMINAL_MARKER, TERMINAL_TABS } from './config.ts'
+import { BOSS_EVERY, DIFFICULTIES, FIRST_PREP_MS, POOL, PREP_MS, TERMINAL_MARKER, TERMINAL_TABS } from './config.ts'
 
 export function renderGuide(): string {
   const L: string[] = []
@@ -10,9 +10,9 @@ export function renderGuide(): string {
   TERMINAL_TABS.forEach((t, i) => L.push(`${i + 1}. ${t.text}`))
   L.push('', '## Déroulement', '')
   L.push('1. Choisissez une difficulté (options 1 à 4). Tous les joueurs sont soignés et leur énergie est rechargée.')
-  L.push('2. 5 s de préparation, puis la vague apparaît en cercle autour du centre de l’arène.')
+  L.push(`2. ${FIRST_PREP_MS / 1000} s de préparation, puis la vague apparaît en cercle autour du centre de l’arène.`)
   L.push('   Son **numéro** s’affiche en chiffre critique au-dessus du **tableau des scores** (stèle à gauche).')
-  L.push('3. Quand tous les monstres sont vaincus : soins et énergie (option 7), 5 s de préparation, vague suivante.')
+  L.push(`3. Quand tous les monstres sont vaincus : soins et énergie (option 7), ${PREP_MS / 1000} s de pause, vague suivante.`)
   L.push(`4. Toutes les ${BOSS_EVERY} vagues : **Colosse des ruines boss** (PV ×10, plus grand) avec une escorte.`)
   L.push('5. La partie s’arrête quand **tous les personnages de tous les joueurs** sont à terre (ou avec « Abandonner »).', '')
   L.push('## Résultats (tableau des scores, un chiffre par seconde)', '')

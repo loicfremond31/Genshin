@@ -3,8 +3,8 @@
     "id": "infinite-survival",
     "number": 2,
     "file": "02_Infinite_Survival.gil",
-    "version": "0.1.0",
-    "status": "À tester dans l’éditeur",
+    "version": "0.1.1",
+    "status": "Jouable",
     "names": {
       "fr": "Survie infinie",
       "en": "Infinite Survival"
@@ -20,7 +20,7 @@
   "edition": "Lite",
   "file": "02_Infinite_Survival.gil",
   "bytes": 236202,
-  "sha256": "038d512656838bd4a31d57ef4a7fe2852f3eea81a58fb8405190dfce5e76789c",
+  "sha256": "26080f02e217e746e736bc5b54bfa9194eae96d95544724886f5f2488715ed56",
   "report": {
     "edition": "Lite",
     "decor": [

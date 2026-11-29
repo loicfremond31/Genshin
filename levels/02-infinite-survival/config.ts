@@ -39,7 +39,9 @@ export const DIFFICULTIES = [
 ] as const
 export const MAX_ENEMIES = 10
 export const MAX_LEVEL = 100
-export const PREP_MS = 5000
+/** Préparation avant la première vague, puis entre deux vagues (0.1.1 : 5 s jugées trop longues en jeu). */
+export const FIRST_PREP_MS = 2000
+export const PREP_MS = 1000
 export const TICK_MS = 500
 
 /** Zone de combat et positions d'apparition (cercle de 9 m, 10 positions). */

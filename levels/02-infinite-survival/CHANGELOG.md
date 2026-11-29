@@ -1,5 +1,10 @@
 # Survie infinie — historique
 
+## 0.1.1 — 2026-11-29
+
+- Retour en jeu sur la 0.1.0 : le niveau fonctionne. Attente jugée trop longue → préparation avant la première vague
+  ramenée de 5 s à **2 s**, pause entre deux vagues ramenée de 5 s à **1 s** (`FIRST_PREP_MS`, `PREP_MS`).
+
 ## 0.1.0 — 2026-11-29
 
 Première version (Lite, artisan 2), créée depuis `templates/level` :
