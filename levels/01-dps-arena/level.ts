@@ -4,11 +4,11 @@
  */
 import { buildDecor, buildTerminals, ringDecor, setupWelcome } from '../../framework/arenas/arena.ts'
 import type { BuildContext, LevelModule } from '../../framework/build/pipeline.ts'
-import { BASE_FILE, FACTION } from '../../framework/core/base.ts'
+import { BASE_FILE } from '../../framework/core/base.ts'
 import { Gil } from '../../framework/core/gil.ts'
 import { ensureGraphSlot, renameGraph } from '../../framework/core/graphslots.ts'
 import type { DecorItem } from '../../framework/core/types.ts'
-import { buildDisplayCreature, buildEnemies } from '../../framework/enemies/enemies.ts'
+import { buildEnemies } from '../../framework/enemies/enemies.ts'
 import { buildHud } from '../../framework/interfaces/hud.ts'
 import { declarePlayerVars, mountCharacterGraph, setupLevelEntity } from '../../framework/players/players.ts'
 import { removeCharacterRestriction } from '../../framework/players/settings.ts'
@@ -25,7 +25,7 @@ import {
   HUD_INSTANCE_GUIDS,
   HUD_TEMPLATE_GUID,
   LEVEL_VARS,
-  PLAYER_VARS,
+  playerVarsFor,
   RESIST_SETS,
   SCOREBOARD,
   TERMINALS,
@@ -57,12 +57,20 @@ const level: LevelModule = {
     id: 'dps-arena',
     number: 1,
     file: '01_DPS_Arena_Ultimate.gil',
-    version: '0.3.1',
+    version: '0.4.0',
     status: 'À tester dans l’éditeur',
     names: { fr: 'Arène d’entraînement ultime', en: 'DPS Arena Ultimate' },
     mode: 'classic',
     players: '1-4',
-    graphs: { terminal: GRAPH.terminal, arena: GRAPH.arena, enemy: GRAPH.enemy, character: GRAPH.character }
+    graphs: {
+      terminal: GRAPH.terminal,
+      arena: GRAPH.arena,
+      joueurs: GRAPH.players,
+      affichage: GRAPH.display,
+      enemy: GRAPH.enemy,
+      character: GRAPH.character,
+      hud: GRAPH.hud
+    }
   },
 
   assemble(ctx: BuildContext) {
@@ -75,6 +83,9 @@ const level: LevelModule = {
     ensureGraphSlot(gil, GRAPH.arena, 'DPS — Arène')
     ensureGraphSlot(gil, GRAPH.enemy, 'DPS — Ennemi')
     ensureGraphSlot(gil, GRAPH.character, 'DPS — Personnage')
+    ensureGraphSlot(gil, GRAPH.players, 'DPS — Joueurs')
+    ensureGraphSlot(gil, GRAPH.display, 'DPS — Affichage')
+    if (ctx.caps.customUi) ensureGraphSlot(gil, GRAPH.hud, 'DPS — HUD')
     setupWelcome(gil, {
       vendorDir: ctx.vendorDir,
       name: 'Accueil — DPS Arena',
@@ -103,8 +114,11 @@ const level: LevelModule = {
       nameplates: text,
       firstNameplateId: FIRST_NAMEPLATE_ID + 0x80
     })
-    const playerInstances = declarePlayerVars(gil, PLAYER_VARS)
-    setupLevelEntity(gil, LEVEL_VARS, GRAPH.arena)
+    const playerVars = playerVarsFor(ctx.caps.customUi)
+    const playerInstances = declarePlayerVars(gil, playerVars)
+    // graphe HUD seulement si le texte personnalisé est affichable (édition Ultimate)
+    const levelGraphs = [GRAPH.arena, GRAPH.players, GRAPH.display]
+    setupLevelEntity(gil, LEVEL_VARS, ctx.caps.customUi ? [...levelGraphs, GRAPH.hud] : levelGraphs)
     mountCharacterGraph(gil, GRAPH.character)
     const enemies = buildEnemies(gil, {
       vendorDir: ctx.vendorDir,
@@ -114,47 +128,38 @@ const level: LevelModule = {
       firstGuid: FIRST_ENEMY_PREFAB_GUID,
       graph: GRAPH.enemy
     })
-    buildDisplayCreature(gil, {
+    // tableau des scores : stèle fixe à réserve de PV énorme (les chiffres de dégâts s'y affichent)
+    const board = buildDecor(gil, {
       vendorDir: ctx.vendorDir,
-      source: ENEMIES[0],
-      guid: SCOREBOARD.guid,
-      hpMul: SCOREBOARD.hpMul,
-      faction: FACTION.player,
-      name: 'Tableau des scores',
-      resist: RESIST_SETS[1]
-    })
-    // variante de secours, faction par défaut (0 = champ vide)
-    buildDisplayCreature(gil, {
-      vendorDir: ctx.vendorDir,
-      source: ENEMIES[0],
-      guid: SCOREBOARD.guidAlt,
-      hpMul: SCOREBOARD.hpMul,
-      faction: 0,
-      name: 'Tableau des scores (secours)',
-      resist: RESIST_SETS[1]
+      items: [{ prefab: DECOR_PREFAB.stele, pos: SCOREBOARD.pos, yaw: 90, scale: [1.5, 1.5, 1.5], name: 'Tableau des scores', label: true, hp: SCOREBOARD.hp }],
+      firstGuid: SCOREBOARD.entity,
+      nameplates: text,
+      firstNameplateId: FIRST_NAMEPLATE_ID + 0xc0
     })
     // HUD texte : seulement si le texte personnalisé est affichable (niveau d'artisan ≥ 3)
     const hud = ctx.caps.customUi
       ? buildHud(gil, { vendorDir: ctx.vendorDir, boxes: HUD_BOXES, templateGuid: HUD_TEMPLATE_GUID, instanceGuids: HUD_INSTANCE_GUIDS })
       : []
+    const { hud: _hud, ...liteGraphs } = level.meta.graphs
+    const graphs = ctx.caps.customUi ? level.meta.graphs : liteGraphs
     return {
       gil,
-      report: { edition: ctx.caps.edition, terminals, decor, enemies, hud, playerInstances },
+      graphs,
+      report: { edition: ctx.caps.edition, terminals, decor, board, enemies, hud, playerInstances },
       expect: {
         name: gil.levelName,
         classic: true,
-        graphs: level.meta.graphs,
+        graphs,
         levelGraph: GRAPH.arena,
         terminalGraph: GRAPH.terminal,
         terminals: TERMINALS.length + 1,
         enemyGraph: GRAPH.enemy,
         enemyPrefabs: ENEMIES.length * RESIST_SETS.length * 2,
         characterGraph: GRAPH.character,
-        playerVars: PLAYER_VARS,
+        playerVars,
         levelVars: LEVEL_VARS,
         hudGuids: HUD_INSTANCE_GUIDS,
-        customText: text,
-        displayPrefabs: [SCOREBOARD.guid, SCOREBOARD.guidAlt]
+        customText: text
       },
       docs: { 'GUIDE.md': renderGuide() }
     }

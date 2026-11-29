@@ -11,7 +11,7 @@ Légende de validation : ✅ fait · ❌ échec constaté · ⏳ à faire · —
 
 | # | Niveau | Fichier | Version | État | Édition (artisan 2) | Validation structurelle | Import testé | Solo | Multi |
 |--:|---|---|---|---|---|---|---|---|---|
-| 1 | DPS Arena Ultimate | `01_DPS_Arena_Ultimate.gil` | 0.3.1 | À tester dans l'éditeur | Lite | ✅ 25/25 | ✅ | partiel : apparition des monstres ✅, tableau des scores ❌ (corrigé en 0.3.1 ⏳) | ⏳ |
+| 1 | DPS Arena Ultimate | `01_DPS_Arena_Ultimate.gil` | 0.4.0 | À tester dans l'éditeur | Lite | ✅ | ✅ | partiel : apparition des monstres ✅ ; 0.3.1 refusée (nœuds > 3000, mémoire), tableau des scores hostile → corrigés en 0.4.0 ⏳ | ⏳ |
 | 2 | Infinite Survival | `02_Infinite_Survival.gil` | — | À développer | — | — | — | — | — |
 | 3 | Boss Rush | `03_Boss_Rush.gil` | — | À développer | — | — | — | — | — |
 | 4 | Crystal Defense | `04_Crystal_Defense.gil` | — | À développer | — | — | — | — | — |

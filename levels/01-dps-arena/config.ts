@@ -22,7 +22,10 @@ export const GRAPH = {
   terminal: 0x40000003, // « DPS — Terminaux » (onglets d'interaction)
   arena: 0x40000004, // « DPS — Arène » (entité de niveau : chronomètre, mesures, ennemis)
   enemy: 0x40000005, // « DPS — Ennemi » (préfabriqués d'ennemis : dégâts reçus)
-  character: 0x40000006 // « DPS — Personnage » (modèle Personnage : coups portés sur les créatures intégrées)
+  character: 0x40000006, // « DPS — Personnage » (modèle Personnage : coups portés sur les créatures intégrées)
+  hud: 0x40000007, // « DPS — HUD » (entité de niveau, édition Ultimate : valeurs affichées par les zones de texte)
+  players: 0x40000008, // « DPS — Joueurs » (entité de niveau : options continues, DPS instantané)
+  display: 0x40000009 // « DPS — Affichage » (entité de niveau : chiffres sur le tableau des scores)
 } as const
 
 
@@ -70,6 +73,7 @@ export const PLAYER_VARS: VarDef[] = [
   { name: 'perso4_dmg', type: 'float', init: 0 },
   { name: 'dmg_autres', type: 'float', init: 0 }, // invocations / sources non attribuables à un personnage
   { name: 'dps_max', type: 'float', init: 0 },
+  { name: 'dps_inst', type: 'float', init: 0 },
   // --- valeurs entières affichées par le HUD (arrondies par le graphe Arène)
   { name: 'hud_chrono', type: 'int', init: 0 },
   { name: 'hud_etat', type: 'int', init: 0 },
@@ -105,6 +109,11 @@ export const PLAYER_VARS: VarDef[] = [
 ]
 
 /** Variables globales déclarées sur l'entité de niveau (configuration partagée + commandes). */
+/** Variables du joueur selon l'édition : les variables `hud_*` ne servent qu'au HUD texte (Ultimate). */
+export function playerVarsFor(customUi: boolean): VarDef[] {
+  return customUi ? PLAYER_VARS : PLAYER_VARS.filter((v) => !v.name.startsWith('hud_') || v.name === 'hud_visible')
+}
+
 export const LEVEL_VARS: VarDef[] = [
   { name: 'etat', type: 'int', init: 0 }, // 0 attente, 1 compte à rebours, 2 en cours, 3 terminé, 4 armé (départ au 1er coup)
   { name: 'cmd', type: 'int', init: 0 }, // commande en attente (voir CMD)
@@ -122,7 +131,21 @@ export const LEVEL_VARS: VarDef[] = [
   { name: 'temps_ms', type: 'int', init: 0 },
   { name: 'nb_ennemis_vaincus', type: 'int', init: 0 },
   { name: 'temps_victoire_ms', type: 'int', init: 0 },
-  { name: 'nb_reactions', type: 'int', init: 0 }
+  { name: 'nb_reactions', type: 'int', init: 0 },
+  // valeurs exposées au graphe « DPS — HUD » (édition Ultimate)
+  { name: 'chrono_s', type: 'int', init: 0 },
+  { name: 'test_no', type: 'int', init: 0 },
+  { name: 'record', type: 'float', init: 0 },
+  { name: 'cmp_a', type: 'float', init: 0 },
+  { name: 'cmp_b', type: 'float', init: 0 },
+  // séquence d'affichage (graphe « DPS — Affichage ») et résultats du dernier test
+  { name: 'affichage', type: 'int', init: 0 },
+  { name: 'fin_duo', type: 'float', init: 0 },
+  { name: 'fin_j1', type: 'float', init: 0 },
+  { name: 'fin_j2', type: 'float', init: 0 },
+  { name: 'fin_j3', type: 'float', init: 0 },
+  { name: 'fin_j4', type: 'float', init: 0 },
+  { name: 'fin_total', type: 'float', init: 0 }
 ]
 
 /** Commandes transmises des terminaux au graphe Arène via la variable de niveau « cmd ». */
@@ -168,19 +191,14 @@ export function enemyPrefabGuid(enemy: number, boss: boolean, resist: number): n
 }
 
 /**
- * « Tableau des scores » : créature alliée (faction joueur), immortelle et passive, qui affiche les DPS sous forme
- * de chiffres de dégâts du jeu (nœud « 损失生命 » avec saut de chiffre). Ces chiffres ne sont pas du texte
- * personnalisé : ils s'affichent sans niveau d'artisan.
+ * « Tableau des scores » : stèle fixe placée dans la scène, avec une réserve de PV énorme. Les nombres y
+ * apparaissent en chiffres de dégâts du jeu (损失生命 avec saut de chiffre), visibles sans niveau d'artisan.
+ * (0.3.1 utilisait une créature : elle restait hostile et attaquait les joueurs — constaté en jeu.)
  */
 export const SCOREBOARD = {
-  guid: 0x40800080,
-  /** variante de secours : faction par défaut de la créature (si la faction joueur est refusée) */
-  guidAlt: 0x40800081,
-  pos: [-8, 0.5, 13] as [number, number, number],
-  level: 100,
-  hpMul: 1_000_000,
-  /** faction joueur de la base classique (« 玩家阵营 », id 1) */
-  faction: 1
+  entity: 0x40400200,
+  pos: [-8, 0, 13] as [number, number, number],
+  hp: 1_000_000_000
 } as const
 
 /** Version « boss » des monstres à mesure complète. */

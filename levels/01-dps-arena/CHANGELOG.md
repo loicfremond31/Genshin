@@ -1,5 +1,17 @@
 # DPS Arena Ultimate — historique des modifications
 
+## 0.4.0 — 2026-11-29
+
+Corrections après le deuxième essai en jeu (0.3.1) :
+- ❌ constaté : validation d'essai refusée, « nœuds dans un graphe (3151) > 3000 » et « mémoire serveur trop élevée ».
+  L'éditeur compte environ 2,2 fois plus de nœuds que ceux stockés dans le fichier. Le graphe Arène est découpé en
+  quatre graphes montés sur l'entité de niveau : **Arène** (1179 nœuds stockés), **Joueurs** (95), **Affichage** (220) et
+  **HUD** (Ultimate seulement). Le build vérifie désormais le décompte estimé de l'éditeur (×2,3 ≤ 3000).
+- Mémoire : en Lite, les 30 variables `hud_*` ne sont plus déclarées (33 variables joueur au lieu de 63).
+- ❌ constaté : le « tableau des scores » (une créature) apparaissait mais **attaquait les joueurs** : retirer les
+  compétences ne rend pas une créature passive. Remplacé par une **stèle fixe** (objet, sans IA) dotée d'une réserve de
+  PV énorme, où s'affichent les chiffres de dégâts.
+
 ## 0.3.1 — 2026-11-29
 
 Corrections après le premier essai en jeu (0.3.0) :

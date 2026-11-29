@@ -37,6 +37,8 @@ export interface DecorItem {
   name: string
   /** affiche une plaque de nom (si le niveau d'artisan le permet) */
   label?: boolean
+  /** PV de base de l'objet (ex. réserve énorme pour un tableau des scores) */
+  hp?: number
 }
 
 /** Créature authentique relevée dans une sauvegarde officielle (préfabriqué ou créature posée). */

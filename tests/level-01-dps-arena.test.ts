@@ -5,7 +5,8 @@ import { test } from 'node:test'
 import { capabilities } from '../framework/compatibility/artisan.ts'
 import { verifyLevel } from '../framework/build/verify.ts'
 import { MAX_TABS_PER_ENTITY } from '../framework/core/base.ts'
-import { all, getInt, sub } from '../framework/core/protowire.ts'
+import { all, getF32, getInt, sub } from '../framework/core/protowire.ts'
+import { findComp } from '../framework/core/gil.ts'
 import { nameplateText } from '../framework/arenas/nameplates.ts'
 import level, { decorPlan } from '../levels/01-dps-arena/level.ts'
 import {
@@ -17,6 +18,7 @@ import {
   PLAYER_VARS,
   PRESETS,
   RESIST_SETS,
+  SCOREBOARD,
   TAB,
   TERMINALS
 } from '../levels/01-dps-arena/config.ts'
@@ -44,7 +46,7 @@ test('décor hors de la zone de combat ; plaques prévues seulement sur les rep�
   assert.deepEqual(decorPlan().filter((d) => d.label).map((d) => d.name).every((n) => /Stèle|apparition/.test(n)), true)
 })
 
-test('artisan 2 (Lite) : ni HUD texte ni plaques ; objets repères distincts ; tableau des scores', () => {
+test('artisan 2 (Lite) : ni HUD texte ni plaques ; objets repères distincts ; tableau des scores = stèle fixe à PV énormes', () => {
   const a = level.assemble(ctx(2))
   assert.match(a.gil.levelName, /Lite$/)
   const ui = all(a.gil.section(9), 502).map((n) => getInt(sub(n), 501))
@@ -53,7 +55,15 @@ test('artisan 2 (Lite) : ni HUD texte ni plaques ; objets repères distincts ; t
   assert.ok(terms.every((e) => nameplateText(e) === undefined))
   const bases = terms.map((e) => getInt(e, 8))
   assert.equal(new Set(bases).size, bases.length)
-  assert.ok(a.gil.templates().some((t) => getInt(t, 1) === 0x40800080))
+  const board = a.gil.entity(SCOREBOARD.entity)
+  assert.equal(getInt(board, 8), 20001226) // stèle : un objet, sans IA
+  const combat = sub(findComp(board, 6, 7)!.find((f) => f.no === 17)!)
+  assert.equal(getF32(combat, 1), Math.fround(SCOREBOARD.hp))
+  assert.equal(findComp(board, 7, 17), undefined) // pas d'onglets
+  // aucune créature d'affichage (0.3.1 : créature hostile constatée en jeu)
+  assert.ok(!a.gil.templates().some((t) => getInt(t, 1) === 0x40800080 || getInt(t, 1) === 0x40800081))
+  // pas de variables hud_* déclarées en Lite
+  assert.ok(!a.expect.playerVars.some((v) => v.name.startsWith('hud_') && v.name !== 'hud_visible'))
 })
 
 test('artisan 3 (Ultimate) : HUD texte et plaques de nom françaises activés automatiquement', () => {

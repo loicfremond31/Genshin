@@ -19,8 +19,13 @@ export const MAX_PLAYERS = 4
 export const FACTION = { player: 1, creation: 2 } as const
 /** Limite de l'éditeur relevée en validation d'essai : options d'onglets par entité. */
 export const MAX_TABS_PER_ENTITY = 10
-/** Limite de nœuds par graphe (documentation genshin-ts). */
+/** Limite de nœuds par graphe (documentation genshin-ts ; message de l'éditeur « valeur maximum : 3000 »). */
 export const MAX_NODES_PER_GRAPH = 3000
+/**
+ * L'éditeur compte plus de nœuds que les nœuds stockés dans le fichier. Observé en validation d'essai :
+ * 3151 pour un graphe de 1459 nœuds stockés (rapport 2,16). Le build applique une marge : 2,3.
+ */
+export const EDITOR_NODE_FACTOR = 2.3
 
 /** Préfabriqués dynamiques intégrés (identifiants genshin-ts/definitions/prefabs). */
 export const PREFAB = {

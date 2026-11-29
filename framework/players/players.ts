@@ -27,10 +27,10 @@ export function declarePlayerVars(gil: Gil, vars: VarDef[]): number {
   return inst.length
 }
 
-export function setupLevelEntity(gil: Gil, vars: VarDef[], graph: number): void {
+export function setupLevelEntity(gil: Gil, vars: VarDef[], graph: number | number[]): void {
   const lvl = gil.entity(LEVEL_ENTITY)
   setField(reqComp(lvl, 7, 1), varsPayload(vars))
-  setField(reqComp(lvl, 6, 3), graphMountPayload([graph]))
+  setField(reqComp(lvl, 6, 3), graphMountPayload(Array.isArray(graph) ? graph : [graph]))
 }
 
 /**

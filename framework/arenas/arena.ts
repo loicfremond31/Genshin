@@ -95,6 +95,11 @@ export function buildDecor(gil: Gil, o: DecorOptions): number[] {
     setName(r, 5, d.name)
     setTransform(r, 6, d.pos, d.yaw ?? 0, d.scale)
     setField(reqComp(r, 6, 3), V.str(13, '')) // pas de graphe
+    if (d.hp !== undefined) {
+      // composant 7 : attributs de combat de base, #1 = PV de base
+      const combat = sub(reqComp(r, 6, 7).find((f) => f.no === 17)!)
+      setField(combat, V.f32(1, d.hp))
+    }
     const tabs = findComp(r, 7, 17)
     if (tabs) setField(tabs, V.str(27, ''))
     removeComp(r, 7, 17) // pas d'onglets
