@@ -29,7 +29,7 @@ Les monstres apparaissent de l’autre côté, à une vingtaine de mètres.
 | 11 | Boule de pierre | Nombre et apparition | 7 |
 | 12 | Épouvantail | Options des monstres | 4 |
 | 13 | Tambour | Préréglages de cible | 7 |
-| 14 | Table d’analyse en bois | Résultats et historique | 5 |
+| 14 | Table d’analyse en bois | Résultats et historique | 6 |
 | 15 | Lanterne | Composition d’équipe | 2 |
 
 ## Options de chaque terminal (dans l’ordre d’affichage)
@@ -162,6 +162,7 @@ Les monstres apparaissent de l’autre côté, à une vingtaine de mètres.
 3. Comparer les deux derniers tests
 4. Effacer l’historique
 5. Rejouer les résultats en chiffres (tableau des scores)
+6. Diagnostic : état du test en chiffres
 
 ### 15. Lanterne — Composition d’équipe
 
@@ -208,14 +209,27 @@ Le panneau de configuration du HUD affiche « Monstre n° X » :
 
 Le HUD est du texte personnalisé : sans le niveau d’artisan requis, il reste vide. Les DPS s’affichent donc aussi
 en **chiffres de dégâts** (affichés par le jeu lui-même) au-dessus du **Tableau des scores** : un Brutocollinus
-**allié** et immobile, à gauche de la zone de combat. Il ne faut pas le frapper (il est de votre faction).
+**allié** et passif, à gauche de la zone de combat, qui apparaît quelques secondes après l’arrivée. Ne le frappez pas.
+
+**Le « mannequin » est un Brutocollinus** dont les attaques ont été retirées et dont les PV sont multipliés par 10 000.
 
 - **Pendant le test** : chaque seconde, un chiffre blanc = **DPS moyen de l’équipe** depuis le départ.
 - **À la fin du test**, une séquence de 6 chiffres, un par seconde :
   1. chiffre **critique** (jaune) = **DPS de l’équipe** ;
   2. à 5. chiffres blancs = **DPS de J1, J2, J3, J4** (un joueur absent ou à 0 est sauté) ;
   6. chiffre **critique** = **dégâts totaux**.
-- **Revoir la séquence** : table d’analyse en bois (Résultats), dernière option.
+- **Revoir la séquence** : table d’analyse en bois (Résultats), option 5.
+- **Si le tableau des scores n’apparaît pas**, les chiffres s’affichent au-dessus du **premier monstre** présent
+  (séquence de fin uniquement, pour ne pas les mélanger avec vos coups pendant le test).
+
+### Diagnostic (table d’analyse, option 6)
+
+Affiche 4 chiffres, un par seconde, pour vérifier que les mesures fonctionnent :
+
+1. **100 + état** : 100 = attente, 101 = compte à rebours, 102 = test en cours, 103 = terminé, 104 = attente du premier coup ;
+2. **1000 + secondes écoulées** du test (1000 = 0 s) ;
+3. **nombre de coups comptés + 1** (1 = aucun coup compté) ;
+4. chiffre critique : **dégâts de l’équipe + 1**.
 
 Les chiffres sont arrondis à l’entier par l’affichage du jeu.
 

@@ -62,6 +62,7 @@ const SPAWN_Z = SPAWN_POS.map((p) => p[2])
 const TICKS_PER_S = 1000 / TICK_MS
 const ENERGY_FULL = 1000
 const SB_PREFAB = SCOREBOARD.guid
+const SB_PREFAB_ALT = SCOREBOARD.guidAlt
 const SB_X = SCOREBOARD.pos[0]
 const SB_Y = SCOREBOARD.pos[1]
 const SB_Z = SCOREBOARD.pos[2]
@@ -83,7 +84,8 @@ const C = {
   showPrev: BigInt(CMD.showPrev),
   compare: BigInt(CMD.compare),
   clearHistory: BigInt(CMD.clearHistory),
-  replayScores: BigInt(CMD.replayScores)
+  replayScores: BigInt(CMD.replayScores),
+  diagnostic: BigInt(CMD.diagnostic)
 }
 
 // ------------------------------------------------------------------ helpers serveur
@@ -112,13 +114,41 @@ function gstsServerPlayerNo(p: entity) {
   return n
 }
 
-/** Affiche `value` en chiffre de dégâts sur le tableau des scores, puis le soigne d'autant. */
-function gstsServerPopup(value: number, crit: boolean) {
+/**
+ * Crée le tableau des scores s'il est absent (pendant la boucle, pas au chargement : la scène doit être prête).
+ * Essais alternés : faction joueur, puis faction par défaut (secours). Au plus 6 essais.
+ */
+function gstsServerEnsureBoard() {
   const sb = gsts.f.getNodeGraphVariable('tableau').asType('entity')
-  if (value >= 1 && gsts.f.queryIfEntityIsOnTheField(sb)) {
-    if (crit) gsts.f.hpLoss(sb, value, false, false, false, E.DamagePopUpType.CritHitPopUp)
-    else gsts.f.hpLoss(sb, value, false, false, false, E.DamagePopUpType.NormalPopUp)
-    gsts.f.recoverHpDirectly(sb, sb, value, true, 0, 0, list('str', []))
+  const n = gsts.f.getNodeGraphVariable('essais_tableau').asType('int')
+  if (!gsts.f.queryIfEntityIsOnTheField(sb) && n < 6n) {
+    gsts.f.set('essais_tableau', n + 1n)
+    if (n % 2n === 0n) {
+      const e = gsts.f.createPrefab(SB_PREFAB, gsts.f.create3dVector(SB_X, SB_Y, SB_Z), gsts.f.create3dVector(0, 90, 0), entity(0), true, SB_LEVEL, list('int', []))
+      gsts.f.set('tableau', e)
+    } else {
+      const e = gsts.f.createPrefab(SB_PREFAB_ALT, gsts.f.create3dVector(SB_X, SB_Y, SB_Z), gsts.f.create3dVector(0, 90, 0), entity(0), true, SB_LEVEL, list('int', []))
+      gsts.f.set('tableau', e)
+    }
+  }
+  return 0n
+}
+
+/**
+ * Affiche `value` en chiffre de dégâts, puis soigne d'autant. Cible : le tableau des scores, ou à défaut le
+ * premier monstre présent (le comptage est arrêté hors test, et les coups sans attaquant ne sont jamais comptés).
+ */
+function gstsServerPopup(value: number, crit: boolean) {
+  let target = gsts.f.getNodeGraphVariable('tableau').asType('entity')
+  if (!gsts.f.queryIfEntityIsOnTheField(target)) {
+    for (const e of gsts.f.getNodeGraphVariable('ennemis').asType('entity_list')) {
+      if (gsts.f.queryIfEntityIsOnTheField(e)) target = e
+    }
+  }
+  if (value >= 1 && gsts.f.queryIfEntityIsOnTheField(target)) {
+    if (crit) gsts.f.hpLoss(target, value, false, false, false, E.DamagePopUpType.CritHitPopUp)
+    else gsts.f.hpLoss(target, value, false, false, false, E.DamagePopUpType.NormalPopUp)
+    gsts.f.recoverHpDirectly(target, target, value, true, 0, 0, list('str', []))
   }
   return 0n
 }
@@ -205,6 +235,7 @@ g.server({
     cmp_a: 0.0,
     cmp_b: 0.0,
     tableau: entity(0),
+    essais_tableau: 0n,
     pas: 0n,
     fin_duo: 0.0,
     fin_j1: 0.0,
@@ -216,9 +247,6 @@ g.server({
 })
   .on('whenEntityIsCreated', (_evt, f) => {
     f.printString('DPS Arena Duo : arène prête.')
-    // tableau des scores : créature alliée qui affiche les DPS en chiffres de dégâts
-    const sb = f.createPrefab(SB_PREFAB, f.create3dVector(SB_X, SB_Y, SB_Z), f.create3dVector(0, 90, 0), entity(0), true, SB_LEVEL, list('int', []))
-    f.set('tableau', sb)
     setInterval(() => {
       gstsServerTick()
     }, TICK_MS)
@@ -421,6 +449,7 @@ function gstsServerCommands() {
   else if (cmd === C.showPrev) gstsServerShowHistory(2n)
   else if (cmd === C.compare) gstsServerShowHistory(3n)
   else if (cmd === C.replayScores) gsts.f.set('pas', 1n)
+  else if (cmd === C.diagnostic) gsts.f.set('pas', 11n)
   else if (cmd === C.clearHistory) {
     for (const n of ['h_duo', 'h_j1', 'h_j2', 'h_j3', 'h_j4', 'h_total', 'h_duree', 'h_max']) gsts.f.set(n, list('float', []))
     for (const n of ['h_no', 'h_cfg', 'h_mode', 'h_team']) gsts.f.set(n, list('int', []))
@@ -531,8 +560,19 @@ function gstsServerTick() {
 
   // ---- tableau des scores (chiffres de dégâts, lisibles sans niveau d'artisan)
   if (sample) {
+    gstsServerEnsureBoard()
     const pas = gsts.f.getNodeGraphVariable('pas').asType('int')
-    if (pas > 0n) {
+    if (pas >= 11n) {
+      // diagnostic : 100 + état · 1000 + secondes écoulées · nombre de coups + 1 · dégâts de l'équipe + 1 (critique)
+      let coups = 0n
+      for (const p of players) coups += gstsServerPInt(p, 'nb_coups')
+      if (pas === 11n) gstsServerPopup(float(etat + 100n), false)
+      else if (pas === 12n) gstsServerPopup(float(gstsServerLvlInt('temps_ms') / 1000n + 1000n), false)
+      else if (pas === 13n) gstsServerPopup(float(coups + 1n), false)
+      else if (pas === 14n) gstsServerPopup(total + 1, true)
+      if (pas >= 14n) gsts.f.set('pas', 0n)
+      else gsts.f.set('pas', pas + 1n)
+    } else if (pas > 0n) {
       // séquence de fin : DPS équipe (critique) · J1 · J2 · J3 · J4 · dégâts totaux (critique)
       if (pas === 1n) gstsServerPopup(gsts.f.getNodeGraphVariable('fin_duo').asType('float'), true)
       else if (pas === 2n) gstsServerPopup(gsts.f.getNodeGraphVariable('fin_j1').asType('float'), false)
@@ -542,8 +582,8 @@ function gstsServerTick() {
       else if (pas === 6n) gstsServerPopup(gsts.f.getNodeGraphVariable('fin_total').asType('float'), true)
       if (pas >= 6n) gsts.f.set('pas', 0n)
       else gsts.f.set('pas', pas + 1n)
-    } else if (etat === 2n) {
-      // pendant le test : DPS de l'équipe chaque seconde
+    } else if (etat === 2n && gsts.f.queryIfEntityIsOnTheField(gsts.f.getNodeGraphVariable('tableau').asType('entity'))) {
+      // pendant le test : DPS de l'équipe chaque seconde (seulement sur le tableau, pas sur une cible)
       gstsServerPopup(total / t, false)
     }
   }

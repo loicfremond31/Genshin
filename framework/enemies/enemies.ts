@@ -171,7 +171,8 @@ export function buildDisplayCreature(
 ): number {
   const r = buildEnemyPrefab(loadSource(o.vendorDir, o.source), { ...o.source, passive: true, hpMul: o.hpMul }, o.guid, { resist: o.resist, graph: 0 })
   setName(r, 6, o.name)
-  setField(reqComp(r, 7, 6), V.msg(16, V.int(1, o.faction)))
+  // faction 0 = faction par défaut de la créature (champ vide)
+  setField(reqComp(r, 7, 6), o.faction ? V.msg(16, V.int(1, o.faction)) : V.str(16, ''))
   gil.addTemplate(r)
   gil.registerAsset(18, 2700, o.guid)
   return o.guid

@@ -1,5 +1,17 @@
 # DPS Arena Ultimate — historique des modifications
 
+## 0.3.1 — 2026-11-29
+
+Corrections après le premier essai en jeu (0.3.0) :
+- ✅ constaté en jeu : le terminal Préréglages fait bien apparaître le mannequin (un Brutocollinus sans attaques).
+  Le terminal, le graphe Arène, sa boucle et la création de préfabriqués fonctionnent.
+- ❌ constaté : le tableau des scores n'apparaissait pas. Il est désormais créé pendant la boucle, quand la scène est
+  prête, et non au chargement du niveau. Il y a jusqu'à 6 essais, en alternant faction joueur et faction par défaut
+  (nouvelle variante de secours 0x40800081).
+- Si le tableau reste absent, la séquence de résultats s'affiche au-dessus du premier monstre présent.
+- Nouvelle option **Diagnostic** (table d'analyse, option 6) : état, temps, nombre de coups comptés et dégâts,
+  affichés en chiffres de dégâts.
+
 ## 0.3.0 — 2026-11-29
 
 - Intégration au **Paradisia Framework** : modules communs (`framework/`), niveau décrit par `level.ts`,

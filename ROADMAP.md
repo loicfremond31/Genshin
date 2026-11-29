@@ -11,7 +11,7 @@ Légende de validation : ✅ fait · ❌ échec constaté · ⏳ à faire · —
 
 | # | Niveau | Fichier | Version | État | Édition (artisan 2) | Validation structurelle | Import testé | Solo | Multi |
 |--:|---|---|---|---|---|---|---|---|---|
-| 1 | DPS Arena Ultimate | `01_DPS_Arena_Ultimate.gil` | 0.3.0 | À tester dans l'éditeur | Lite | ✅ 25/25 | ✅ (0.2.0) | ⏳ (corrections 0.2.2–0.3.0 non revalidées) | ⏳ |
+| 1 | DPS Arena Ultimate | `01_DPS_Arena_Ultimate.gil` | 0.3.1 | À tester dans l'éditeur | Lite | ✅ 25/25 | ✅ | partiel : apparition des monstres ✅, tableau des scores ❌ (corrigé en 0.3.1 ⏳) | ⏳ |
 | 2 | Infinite Survival | `02_Infinite_Survival.gil` | — | À développer | — | — | — | — | — |
 | 3 | Boss Rush | `03_Boss_Rush.gil` | — | À développer | — | — | — | — | — |
 | 4 | Crystal Defense | `04_Crystal_Defense.gil` | — | À développer | — | — | — | — | — |
@@ -43,10 +43,12 @@ Le niveau 02 démarrera quand le niveau 01 aura été validé en jeu (voir « Bl
 - **Impossible** : temps de recharge des compétences (nœuds réservés au mode 超限), endurance, changement d'équipe
   dans le niveau, comptage des réactions (exige un état d'unité créé dans l'éditeur), ventilation par type d'attaque.
 - **Problèmes connus / à confirmer en jeu** :
-  1. la logique (graphes) n'a encore jamais été observée en jeu : apparition des monstres, tableau des scores, chrono ;
+  1. ✅ observé en jeu : terminal → commande → boucle du graphe Arène → création de préfabriqué (mannequin).
+     ❌ le tableau des scores n'apparaissait pas (0.3.0) ; corrigé en 0.3.1, non revalidé. Le comptage des dégâts
+     n'a pas encore été observé : l'option Diagnostic de la 0.3.1 sert à le vérifier ;
   2. créatures du catalogue créées par identifiant et mesure côté personnage (expérimental) ;
   3. comportement du mannequin sans compétences et du tableau des scores allié.
-- **Bloquant pour le niveau 02** : un essai en jeu de la 0.3.0. Sans lui, les 14 niveaux suivants reposeraient sur
+- **Bloquant pour le niveau 02** : confirmer en jeu le comptage des dégâts (Diagnostic de la 0.3.1). Sans lui, les 14 niveaux suivants reposeraient sur
   des mécanismes de base (graphes montés, création de créatures, comptage) dont le fonctionnement réel n'est pas confirmé.
 
 ## Niveaux suivants — faisabilité préalable

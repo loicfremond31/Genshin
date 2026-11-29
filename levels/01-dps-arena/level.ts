@@ -57,7 +57,7 @@ const level: LevelModule = {
     id: 'dps-arena',
     number: 1,
     file: '01_DPS_Arena_Ultimate.gil',
-    version: '0.3.0',
+    version: '0.3.1',
     status: 'À tester dans l’éditeur',
     names: { fr: 'Arène d’entraînement ultime', en: 'DPS Arena Ultimate' },
     mode: 'classic',
@@ -123,6 +123,16 @@ const level: LevelModule = {
       name: 'Tableau des scores',
       resist: RESIST_SETS[1]
     })
+    // variante de secours, faction par défaut (0 = champ vide)
+    buildDisplayCreature(gil, {
+      vendorDir: ctx.vendorDir,
+      source: ENEMIES[0],
+      guid: SCOREBOARD.guidAlt,
+      hpMul: SCOREBOARD.hpMul,
+      faction: 0,
+      name: 'Tableau des scores (secours)',
+      resist: RESIST_SETS[1]
+    })
     // HUD texte : seulement si le texte personnalisé est affichable (niveau d'artisan ≥ 3)
     const hud = ctx.caps.customUi
       ? buildHud(gil, { vendorDir: ctx.vendorDir, boxes: HUD_BOXES, templateGuid: HUD_TEMPLATE_GUID, instanceGuids: HUD_INSTANCE_GUIDS })
@@ -144,7 +154,7 @@ const level: LevelModule = {
         levelVars: LEVEL_VARS,
         hudGuids: HUD_INSTANCE_GUIDS,
         customText: text,
-        displayPrefabs: [SCOREBOARD.guid]
+        displayPrefabs: [SCOREBOARD.guid, SCOREBOARD.guidAlt]
       },
       docs: { 'GUIDE.md': renderGuide() }
     }

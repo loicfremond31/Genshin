@@ -89,7 +89,17 @@ La logique des graphes (calcul du DPS, chrono, historique) n'est **pas exécuté
 pas d'interpréteur de graphes serveur. Elle a été relue, et l'IR (`build/graphs/graphs/*.json`, `.gs.ts`)
 peut être inspecté.
 
-## 6. Validation en jeu (à faire par l'utilisateur)
+## 6. Validation en jeu
+
+### Essai utilisateur de la 0.3.0
+
+| Étape | Résultat |
+|---|---|
+| Tambour (Préréglages), option 1 | ✅ un Brutocollinus apparaît : c'est le mannequin (Brutocollinus sans attaques). Le terminal, la boucle du graphe Arène et la création de préfabriqués **fonctionnent en jeu** |
+| Tableau des scores présent | ❌ absent → création déplacée dans la boucle + variante de secours (0.3.1), à revalider ⏳ |
+| Chiffres pendant le test | ❌ (pas de tableau) → secours sur le monstre + option Diagnostic (0.3.1), à revalider ⏳ |
+
+### Grille complète
 
 | Étape | Attendu | Résultat |
 |---|---|---|

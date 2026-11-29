@@ -138,7 +138,8 @@ export const CMD = {
   showPrev: 8,
   compare: 9,
   clearHistory: 10,
-  replayScores: 11
+  replayScores: 11,
+  diagnostic: 12
 } as const
 
 // ------------------------------------------------------------------ chronomètre
@@ -173,6 +174,8 @@ export function enemyPrefabGuid(enemy: number, boss: boolean, resist: number): n
  */
 export const SCOREBOARD = {
   guid: 0x40800080,
+  /** variante de secours : faction par défaut de la créature (si la faction joueur est refusée) */
+  guidAlt: 0x40800081,
   pos: [-8, 0.5, 13] as [number, number, number],
   level: 100,
   hpMul: 1_000_000,
@@ -391,7 +394,8 @@ const T: Omit<TerminalDef, 'pos' | 'yaw'>[] = [
       { id: 62, text: 'Afficher le test précédent' },
       { id: 63, text: 'Comparer les deux derniers tests' },
       { id: 64, text: 'Effacer l’historique' },
-      { id: 65, text: 'Rejouer les résultats en chiffres (tableau des scores)' }
+      { id: 65, text: 'Rejouer les résultats en chiffres (tableau des scores)' },
+      { id: 66, text: 'Diagnostic : état du test en chiffres' }
     ]
   },
   {
