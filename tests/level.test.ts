@@ -120,3 +120,12 @@ test('les terminaux sont espacés d’au moins 1,5 m', () => {
       assert.ok(Math.hypot(a[0] - b[0], a[2] - b[2]) >= 1.5, `${TERMINALS[i].name} / ${TERMINALS[j].name}`)
     }
 })
+
+test('la sauvegarde de base limite au Voyageur ; le niveau généré n’a plus de restriction', async () => {
+  const { allowedCharacters, deployableCounts } = await import('../src/level/settings.ts')
+  const base = Gil.load(VENDOR + 'classic.gil')
+  assert.deepEqual(allowedCharacters(base), [10000005, 10000007])
+  const { gil } = buildLevel(VENDOR)
+  assert.deepEqual(allowedCharacters(gil), [])
+  assert.deepEqual(deployableCounts(gil), [4, 2])
+})

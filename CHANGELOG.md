@@ -1,5 +1,13 @@
 # Historique des modifications
 
+## 0.2.2 — 2026-11-29
+
+- **Correction : seul le Voyageur pouvait entrer.** La sauvegarde officielle de base (tutoriel « 1.7 Mode classique »)
+  active la restriction « certains personnages disponibles » avec pour seule liste les deux Voyageurs
+  (paramètres du niveau, section 11 #1 : #23 = 1, #24 = [10000005, 10000007]). Restriction retirée
+  (`src/level/settings.ts`) : tous vos personnages sont autorisés. Nombre de personnages déployables inchangé (4 en solo, 2 à deux).
+- Nouveau contrôle de build et nouveau test sur l'absence de restriction.
+
 ## 0.2.1 — 2026-11-29
 
 - Correction de la validation d'essai : *« La quantité d'options d'une entité dépasse la limite »*. L'éditeur

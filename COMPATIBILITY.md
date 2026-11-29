@@ -22,7 +22,7 @@ identifiant n'a été inventé.
 
 | # | Fonctionnalité | Faisabilité | Comment | Validation |
 |---|---|---|---|---|
-| 1 | Vrais personnages (niveaux, constellations, armes, artefacts, aptitudes) | **N** | base = sauvegarde officielle **mode classique** (champ 42 = 1) : les personnages de Teyvat y entrent avec leur build | ✅ / ⏳ |
+| 1 | Vrais personnages (niveaux, constellations, armes, artefacts, aptitudes) | **N** | base = sauvegarde officielle **mode classique** (champ 42 = 1) : les personnages de Teyvat y entrent avec leur build. La restriction « Voyageur seulement » du tutoriel est retirée (0.2.2) | ✅ / ⏳ |
 | 2 | Jouer de 1 à 4 | **N** + **G** | le mode classique accepte jusqu'à 4 joueurs (4/2/1/1 personnages chacun, règle du jeu). DPS, parts et historique pour J1 à J4 | ✅ / ⏳ |
 | 3 | Cible d'entraînement immortelle | **G** | soin immédiat de la totalité des dégâts reçus (`直接恢复生命`), plus des PV de base ×10 000 pour le mannequin | ✅ / ⏳ |
 | 4 | DPS individuel et collectif | **G** | événement `受到攻击时` sur chaque ennemi, agrégé par le graphe Arène toutes les 250 ms | ✅ / ⏳ |
@@ -153,6 +153,8 @@ Précision : 250 ms par échantillon (`setInterval`). L'arrêt automatique a lie
 ## Limites de l'éditeur relevées en jeu
 
 - **Import du fichier : réussi** (retour utilisateur, version 0.2.0).
+- **Restriction de personnages héritée de la base** : en 0.2.1, seul le Voyageur pouvait entrer. La sauvegarde du
+  tutoriel autorisait uniquement les deux Voyageurs (section 11 #1 : #23/#24). Levée en 0.2.2.
 - **Au plus 10 options d'onglets par entité.** La validation d'essai a refusé le terminal « Boss et élites », qui en avait 12.
   Depuis la version 0.2.1, les listes longues sont réparties sur plusieurs terminaux, et le build vérifie la limite.
 

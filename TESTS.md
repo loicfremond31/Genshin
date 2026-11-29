@@ -3,7 +3,7 @@
 Environnement : conteneur Linux, Node.js 22.23, genshin-ts 0.3.0. **Pas de client Genshin Impact ni
 d'éditeur Miliastra** : aucun test d'import ou de jeu n'a pu être fait (voir la section « Validation en jeu »).
 
-## 1. Tests automatiques — `npm test` : 16/16 réussis
+## 1. Tests automatiques — `npm test` : 17/17 réussis
 
 | Test | Résultat |
 |---|---|
@@ -22,11 +22,12 @@ d'éditeur Miliastra** : aucun test d'import ou de jeu n'a pu être fait (voir l
 | Numérotation des 42 préfabriqués, catalogue intégré (24 identifiants uniques et valides, tenant dans sa plage d'onglets) | ✅ |
 | Variables HUD de J1 à J4 présentes | ✅ |
 | Au plus 10 onglets par terminal (limite de l'éditeur) | ✅ |
+| La base limite au Voyageur ([10000005, 10000007]) ; le niveau généré n'a plus de restriction, 4/2 personnages déployables conservés | ✅ |
 | Terminaux espacés d'au moins 1,5 m | ✅ |
 
 En amont, le codec a aussi été vérifié sur les **52** sauvegardes et actifs officiels publiés par miHoYo : 52/52 identiques à l'octet près.
 
-## 2. Contrôles du pipeline — `npm run build` : 25/25 (dont « ≤ 10 onglets par entité »)
+## 2. Contrôles du pipeline — `npm run build` : 27/27 (dont « ≤ 10 onglets par entité » et « aucune restriction de personnages »)
 
 ```
 ✓ ré-encodage identique                    ✓ décodage profond sans perte
@@ -84,7 +85,7 @@ peut être inspecté.
 | Import de `dist/DPS_Arena_Duo.gil` | le niveau « DPS Arena Duo » apparaît, en mode classique | ✅ (0.2.0, retour utilisateur) |
 | Validation d'essai | aucune erreur de paramètres | ❌ en 0.2.0 : « 10 options au plus par entité » (terminal 1077936149, 12 onglets) → corrigé en 0.2.1, à revalider ⏳ |
 | Gestion des graphes | 4 graphes « DPS — … », nœuds reliés | ⏳ |
-| Entrée en solo, puis à deux | sélection des personnages, apparition près des feux de camp | ⏳ |
+| Entrée en solo, puis à deux | tous les personnages sélectionnables | ❌ en 0.2.1 (Voyageur seulement) → corrigé en 0.2.2, à revalider ⏳ |
 | Terminal Préréglages → Cible standard | un mannequin apparaît à environ 20 m devant | ⏳ |
 | Terminal Monstres → Colosse + Version boss | Colosse plus grand, avec 10 fois plus de PV | ⏳ |
 | Terminal Boss et élites → Maguu Kenki | le boss apparaît, les dégâts sont comptés (HUD « mesure complète : 0 ») | ⏳ |

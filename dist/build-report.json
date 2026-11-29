@@ -1,7 +1,7 @@
 {
   "file": "DPS_Arena_Duo.gil",
-  "bytes": 894252,
-  "sha256": "df69d33fa4043fc6851ca5316a18a243a8242cd8339c7bf1735b43dfb2cc9250",
+  "bytes": 894238,
+  "sha256": "638627efa20c12ad084b6d902c53cfee2df8ba156dbd16a3c90684be9b19693b",
   "report": {
     "terminals": [
       1077936144,
@@ -399,6 +399,14 @@
     },
     {
       "name": "mode classique (champ 42 = 1)",
+      "ok": true
+    },
+    {
+      "name": "aucune restriction de personnages (tous les personnages autorisés)",
+      "ok": true
+    },
+    {
+      "name": "personnages déployables conservés (4 solo / 2 duo)",
       "ok": true
     },
     {
