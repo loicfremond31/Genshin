@@ -1,0 +1,525 @@
+{
+  "meta": {
+    "id": "dps-arena",
+    "number": 1,
+    "file": "01_DPS_Arena_Ultimate.gil",
+    "version": "0.3.0",
+    "status": "À tester dans l’éditeur",
+    "names": {
+      "fr": "Arène d’entraînement ultime",
+      "en": "DPS Arena Ultimate"
+    },
+    "mode": "classic",
+    "players": "1-4",
+    "graphs": {
+      "terminal": 1073741827,
+      "arena": 1073741828,
+      "enemy": 1073741829,
+      "character": 1073741830
+    }
+  },
+  "artisanLevel": 2,
+  "edition": "Lite",
+  "file": "01_DPS_Arena_Ultimate.gil",
+  "bytes": 946990,
+  "sha256": "378c8c04b2a33347651495970e0859377eb2c98966016ad623e04eb9b235480c",
+  "report": {
+    "edition": "Lite",
+    "terminals": [
+      1077936144,
+      1077936145,
+      1077936146,
+      1077936147,
+      1077936148,
+      1077936149,
+      1077936150,
+      1077936151,
+      1077936152,
+      1077936153,
+      1077936154,
+      1077936155,
+      1077936156,
+      1077936157,
+      1077936158
+    ],
+    "decor": [
+      1077936384,
+      1077936385,
+      1077936386,
+      1077936387,
+      1077936388,
+      1077936389,
+      1077936390,
+      1077936391,
+      1077936392,
+      1077936393,
+      1077936394,
+      1077936395,
+      1077936396,
+      1077936397,
+      1077936398,
+      1077936399,
+      1077936400,
+      1077936401,
+      1077936402,
+      1077936403,
+      1077936404
+    ],
+    "enemies": [
+      {
+        "guid": 1082130433,
+        "enemy": 0,
+        "resist": 0,
+        "boss": false,
+        "base": 30002002,
+        "name": "Mannequin d'entraînement (standard)"
+      },
+      {
+        "guid": 1082130434,
+        "enemy": 0,
+        "resist": 1,
+        "boss": false,
+        "base": 30002002,
+        "name": "Mannequin d'entraînement (sans résistance)"
+      },
+      {
+        "guid": 1082130435,
+        "enemy": 0,
+        "resist": 2,
+        "boss": false,
+        "base": 30002002,
+        "name": "Mannequin d'entraînement (forte résistance)"
+      },
+      {
+        "guid": 1082130436,
+        "enemy": 0,
+        "resist": 0,
+        "boss": true,
+        "base": 30002002,
+        "name": "Mannequin d'entraînement — BOSS (standard)"
+      },
+      {
+        "guid": 1082130437,
+        "enemy": 0,
+        "resist": 1,
+        "boss": true,
+        "base": 30002002,
+        "name": "Mannequin d'entraînement — BOSS (sans résistance)"
+      },
+      {
+        "guid": 1082130438,
+        "enemy": 0,
+        "resist": 2,
+        "boss": true,
+        "base": 30002002,
+        "name": "Mannequin d'entraînement — BOSS (forte résistance)"
+      },
+      {
+        "guid": 1082130439,
+        "enemy": 1,
+        "resist": 0,
+        "boss": false,
+        "base": 30002002,
+        "name": "Brutocollinus (standard)"
+      },
+      {
+        "guid": 1082130440,
+        "enemy": 1,
+        "resist": 1,
+        "boss": false,
+        "base": 30002002,
+        "name": "Brutocollinus (sans résistance)"
+      },
+      {
+        "guid": 1082130441,
+        "enemy": 1,
+        "resist": 2,
+        "boss": false,
+        "base": 30002002,
+        "name": "Brutocollinus (forte résistance)"
+      },
+      {
+        "guid": 1082130442,
+        "enemy": 1,
+        "resist": 0,
+        "boss": true,
+        "base": 30002002,
+        "name": "Brutocollinus — BOSS (standard)"
+      },
+      {
+        "guid": 1082130443,
+        "enemy": 1,
+        "resist": 1,
+        "boss": true,
+        "base": 30002002,
+        "name": "Brutocollinus — BOSS (sans résistance)"
+      },
+      {
+        "guid": 1082130444,
+        "enemy": 1,
+        "resist": 2,
+        "boss": true,
+        "base": 30002002,
+        "name": "Brutocollinus — BOSS (forte résistance)"
+      },
+      {
+        "guid": 1082130445,
+        "enemy": 2,
+        "resist": 0,
+        "boss": false,
+        "base": 30002003,
+        "name": "Brutocollinus bagarreur (standard)"
+      },
+      {
+        "guid": 1082130446,
+        "enemy": 2,
+        "resist": 1,
+        "boss": false,
+        "base": 30002003,
+        "name": "Brutocollinus bagarreur (sans résistance)"
+      },
+      {
+        "guid": 1082130447,
+        "enemy": 2,
+        "resist": 2,
+        "boss": false,
+        "base": 30002003,
+        "name": "Brutocollinus bagarreur (forte résistance)"
+      },
+      {
+        "guid": 1082130448,
+        "enemy": 2,
+        "resist": 0,
+        "boss": true,
+        "base": 30002003,
+        "name": "Brutocollinus bagarreur — BOSS (standard)"
+      },
+      {
+        "guid": 1082130449,
+        "enemy": 2,
+        "resist": 1,
+        "boss": true,
+        "base": 30002003,
+        "name": "Brutocollinus bagarreur — BOSS (sans résistance)"
+      },
+      {
+        "guid": 1082130450,
+        "enemy": 2,
+        "resist": 2,
+        "boss": true,
+        "base": 30002003,
+        "name": "Brutocollinus bagarreur — BOSS (forte résistance)"
+      },
+      {
+        "guid": 1082130451,
+        "enemy": 3,
+        "resist": 0,
+        "boss": false,
+        "base": 30003002,
+        "name": "Brutocollinus archer Pyro (standard)"
+      },
+      {
+        "guid": 1082130452,
+        "enemy": 3,
+        "resist": 1,
+        "boss": false,
+        "base": 30003002,
+        "name": "Brutocollinus archer Pyro (sans résistance)"
+      },
+      {
+        "guid": 1082130453,
+        "enemy": 3,
+        "resist": 2,
+        "boss": false,
+        "base": 30003002,
+        "name": "Brutocollinus archer Pyro (forte résistance)"
+      },
+      {
+        "guid": 1082130454,
+        "enemy": 3,
+        "resist": 0,
+        "boss": true,
+        "base": 30003002,
+        "name": "Brutocollinus archer Pyro — BOSS (standard)"
+      },
+      {
+        "guid": 1082130455,
+        "enemy": 3,
+        "resist": 1,
+        "boss": true,
+        "base": 30003002,
+        "name": "Brutocollinus archer Pyro — BOSS (sans résistance)"
+      },
+      {
+        "guid": 1082130456,
+        "enemy": 3,
+        "resist": 2,
+        "boss": true,
+        "base": 30003002,
+        "name": "Brutocollinus archer Pyro — BOSS (forte résistance)"
+      },
+      {
+        "guid": 1082130457,
+        "enemy": 4,
+        "resist": 0,
+        "boss": false,
+        "base": 30003006,
+        "name": "Mitachurl au bouclier de bois (standard)"
+      },
+      {
+        "guid": 1082130458,
+        "enemy": 4,
+        "resist": 1,
+        "boss": false,
+        "base": 30003006,
+        "name": "Mitachurl au bouclier de bois (sans résistance)"
+      },
+      {
+        "guid": 1082130459,
+        "enemy": 4,
+        "resist": 2,
+        "boss": false,
+        "base": 30003006,
+        "name": "Mitachurl au bouclier de bois (forte résistance)"
+      },
+      {
+        "guid": 1082130460,
+        "enemy": 4,
+        "resist": 0,
+        "boss": true,
+        "base": 30003006,
+        "name": "Mitachurl au bouclier de bois — BOSS (standard)"
+      },
+      {
+        "guid": 1082130461,
+        "enemy": 4,
+        "resist": 1,
+        "boss": true,
+        "base": 30003006,
+        "name": "Mitachurl au bouclier de bois — BOSS (sans résistance)"
+      },
+      {
+        "guid": 1082130462,
+        "enemy": 4,
+        "resist": 2,
+        "boss": true,
+        "base": 30003006,
+        "name": "Mitachurl au bouclier de bois — BOSS (forte résistance)"
+      },
+      {
+        "guid": 1082130463,
+        "enemy": 5,
+        "resist": 0,
+        "boss": false,
+        "base": 30001006,
+        "name": "Grand slime Hydro (standard)"
+      },
+      {
+        "guid": 1082130464,
+        "enemy": 5,
+        "resist": 1,
+        "boss": false,
+        "base": 30001006,
+        "name": "Grand slime Hydro (sans résistance)"
+      },
+      {
+        "guid": 1082130465,
+        "enemy": 5,
+        "resist": 2,
+        "boss": false,
+        "base": 30001006,
+        "name": "Grand slime Hydro (forte résistance)"
+      },
+      {
+        "guid": 1082130466,
+        "enemy": 5,
+        "resist": 0,
+        "boss": true,
+        "base": 30001006,
+        "name": "Grand slime Hydro — BOSS (standard)"
+      },
+      {
+        "guid": 1082130467,
+        "enemy": 5,
+        "resist": 1,
+        "boss": true,
+        "base": 30001006,
+        "name": "Grand slime Hydro — BOSS (sans résistance)"
+      },
+      {
+        "guid": 1082130468,
+        "enemy": 5,
+        "resist": 2,
+        "boss": true,
+        "base": 30001006,
+        "name": "Grand slime Hydro — BOSS (forte résistance)"
+      },
+      {
+        "guid": 1082130469,
+        "enemy": 6,
+        "resist": 0,
+        "boss": false,
+        "base": 30001012,
+        "name": "Colosse des ruines (standard)"
+      },
+      {
+        "guid": 1082130470,
+        "enemy": 6,
+        "resist": 1,
+        "boss": false,
+        "base": 30001012,
+        "name": "Colosse des ruines (sans résistance)"
+      },
+      {
+        "guid": 1082130471,
+        "enemy": 6,
+        "resist": 2,
+        "boss": false,
+        "base": 30001012,
+        "name": "Colosse des ruines (forte résistance)"
+      },
+      {
+        "guid": 1082130472,
+        "enemy": 6,
+        "resist": 0,
+        "boss": true,
+        "base": 30001012,
+        "name": "Colosse des ruines — BOSS (standard)"
+      },
+      {
+        "guid": 1082130473,
+        "enemy": 6,
+        "resist": 1,
+        "boss": true,
+        "base": 30001012,
+        "name": "Colosse des ruines — BOSS (sans résistance)"
+      },
+      {
+        "guid": 1082130474,
+        "enemy": 6,
+        "resist": 2,
+        "boss": true,
+        "base": 30001012,
+        "name": "Colosse des ruines — BOSS (forte résistance)"
+      }
+    ],
+    "hud": [],
+    "playerInstances": 9
+  },
+  "checks": [
+    {
+      "name": "ré-encodage identique",
+      "ok": true
+    },
+    {
+      "name": "décodage profond sans perte",
+      "ok": true
+    },
+    {
+      "name": "mode classique (champ 42)",
+      "ok": true
+    },
+    {
+      "name": "nom du niveau",
+      "ok": true,
+      "detail": "DPS Arena Ultimate Lite"
+    },
+    {
+      "name": "aucune restriction de personnages",
+      "ok": true
+    },
+    {
+      "name": "graphe terminal présent et non vide",
+      "ok": true,
+      "detail": "343 nœuds"
+    },
+    {
+      "name": "graphe arena présent et non vide",
+      "ok": true,
+      "detail": "1459 nœuds"
+    },
+    {
+      "name": "graphe enemy présent et non vide",
+      "ok": true,
+      "detail": "214 nœuds"
+    },
+    {
+      "name": "graphe character présent et non vide",
+      "ok": true,
+      "detail": "159 nœuds"
+    },
+    {
+      "name": "graphes ≤ 3000 nœuds",
+      "ok": true,
+      "detail": "max 1459"
+    },
+    {
+      "name": "GUID de modèles uniques",
+      "ok": true
+    },
+    {
+      "name": "GUID d’entités uniques",
+      "ok": true,
+      "detail": "48 entités / 45 modèles"
+    },
+    {
+      "name": "graphe principal monté sur l’entité de niveau",
+      "ok": true
+    },
+    {
+      "name": "terminaux avec graphe",
+      "ok": true,
+      "detail": "16"
+    },
+    {
+      "name": "aucune plaque de nom (texte personnalisé indisponible à ce niveau d’artisan)",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "≤ 10 onglets par entité",
+      "ok": true,
+      "detail": "max 9"
+    },
+    {
+      "name": "textes d’onglets sans chinois",
+      "ok": true,
+      "detail": "91 onglets"
+    },
+    {
+      "name": "préfabriqués d’ennemis avec graphe",
+      "ok": true,
+      "detail": "42"
+    },
+    {
+      "name": "graphe Personnage monté sur le modèle Personnage et son instance",
+      "ok": true
+    },
+    {
+      "name": "créature d’affichage 0x40800080 présente, sans graphe",
+      "ok": true
+    },
+    {
+      "name": "variables joueur déclarées",
+      "ok": true,
+      "detail": "63"
+    },
+    {
+      "name": "variables de niveau déclarées",
+      "ok": true,
+      "detail": "17"
+    },
+    {
+      "name": "noms de variables uniques",
+      "ok": true
+    },
+    {
+      "name": "GUID d’interface uniques",
+      "ok": true
+    },
+    {
+      "name": "aucun HUD texte (texte personnalisé indisponible à ce niveau d’artisan)",
+      "ok": true
+    }
+  ]
+}

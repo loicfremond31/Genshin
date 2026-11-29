@@ -5,8 +5,22 @@
     "outDir": "build/tsc",
     "allowImportingTsExtensions": true,
     "noEmit": true,
-    "typeRoots": ["./node_modules/genshin-ts/types", "./node_modules/@types"],
-    "types": ["gsts", "node"]
+    "typeRoots": [
+      "./node_modules/genshin-ts/types",
+      "./node_modules/@types"
+    ],
+    "types": [
+      "gsts",
+      "node"
+    ]
   },
-  "include": ["src/graphs", "src/config", "gsts.config.ts"]
+  "include": [
+    "framework",
+    "levels",
+    "tools",
+    "tests",
+    "templates",
+    "paradisia.config.ts",
+    "build/gsts"
+  ]
 }

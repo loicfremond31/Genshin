@@ -1,17 +1,24 @@
 {
-  "name": "dps-arena-duo",
-  "version": "0.1.0",
+  "name": "paradisia-framework",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "DPS Arena Duo — monde Paradisia (Miliastra Wonderland, mode classique) pour tester le DPS seul ou à deux",
+  "description": "Paradisia Framework — collection de niveaux Miliastra Wonderland (Genshin Impact) générés en .gil",
   "license": "MIT",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "build": "node --experimental-strip-types scripts/build.ts",
-    "test": "node --experimental-strip-types --test tests/*.test.ts",
-    "graphs": "gsts build"
+    "levels:list": "node --experimental-strip-types --no-warnings tools/cli.ts list",
+    "build:level": "node --experimental-strip-types --no-warnings tools/cli.ts build",
+    "build:all": "node --experimental-strip-types --no-warnings tools/cli.ts build-all",
+    "build": "node --experimental-strip-types --no-warnings tools/cli.ts build-all",
+    "validate": "node --experimental-strip-types --no-warnings tools/cli.ts validate",
+    "validate:all": "node --experimental-strip-types --no-warnings tools/cli.ts validate-all",
+    "compatibility": "node --experimental-strip-types --no-warnings tools/cli.ts compatibility",
+    "create:level": "node --experimental-strip-types --no-warnings tools/cli.ts create",
+    "inspect": "node --experimental-strip-types --no-warnings tools/inspect.ts",
+    "test": "node --experimental-strip-types --no-warnings --test tests/*.test.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",

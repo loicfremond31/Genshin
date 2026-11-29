@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { readContainer, writeContainer } from '../src/lib/container.ts'
-import { decode, encode, tryDeep, V } from '../src/lib/protowire.ts'
+import { readContainer, writeContainer } from '../framework/core/container.ts'
+import { decode, encode, tryDeep, V } from '../framework/core/protowire.ts'
 
 const VENDOR = new URL('../vendor/official/', import.meta.url).pathname
 

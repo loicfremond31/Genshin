@@ -1,0 +1,68 @@
+/**
+ * Guide imprimable (dist/GUIDE.md), généré depuis la configuration : pour chaque terminal, l'objet qui le
+ * représente et la liste de ses options dans l'ordre d'affichage. Il permet d'utiliser l'arène même si
+ * l'affichage de texte personnalisé n'est pas encore débloqué (niveau d'artisan).
+ */
+import { BUILTIN, ENEMIES, TERMINALS, WELCOME_MARKER } from './config.ts'
+
+export function renderGuide(): string {
+  const lines: string[] = []
+  lines.push('# DPS Arena Duo — Guide des terminaux')
+  lines.push('')
+  lines.push('À imprimer ou à garder ouvert à côté du jeu.')
+  lines.push('')
+  lines.push('**Pourquoi ce guide ?** Tant que votre niveau d’artisan (奇匠) n’a pas débloqué « l’affichage de texte')
+  lines.push('personnalisé » (niveau 3 d’après deux tutoriels officiels), les noms des terminaux et le texte des options')
+  lines.push('peuvent ne pas s’afficher. Les options fonctionnent quand même : chaque terminal est un **objet différent**,')
+  lines.push('et ses options apparaissent **toujours dans le même ordre** (de haut en bas) quand vous vous en approchez.')
+  lines.push('')
+  lines.push('## Disposition')
+  lines.push('')
+  lines.push('Les terminaux forment un arc de cercle du côté opposé à la zone de combat, dans l’ordre du tableau :')
+  lines.push(`le n° 1 (${TERMINALS[0].marker?.label.toLowerCase()}) à une extrémité, le n° ${TERMINALS.length} (${TERMINALS[TERMINALS.length - 1].marker?.label.toLowerCase()}) à l’autre.`)
+  lines.push(`Le ${WELCOME_MARKER.label.toLowerCase()} au milieu de l’arc est l’accueil.`)
+  lines.push('Les monstres apparaissent de l’autre côté, à une vingtaine de mètres.')
+  lines.push('')
+  lines.push('| N° | Objet | Terminal | Nombre d’options |')
+  lines.push('|--:|---|---|--:|')
+  TERMINALS.forEach((t, i) => lines.push(`| ${i + 1} | ${t.marker?.label ?? '—'} | ${t.name} | ${t.tabs.length} |`))
+  lines.push('')
+  lines.push('## Options de chaque terminal (dans l’ordre d’affichage)')
+  TERMINALS.forEach((t, i) => {
+    lines.push('')
+    lines.push(`### ${i + 1}. ${t.marker?.label ?? ''} — ${t.name}`)
+    lines.push('')
+    t.tabs.forEach((tab, k) => lines.push(`${k + 1}. ${tab.text}`))
+  })
+  lines.push('')
+  lines.push('## Numéros des monstres')
+  lines.push('')
+  lines.push('Le panneau de configuration du HUD affiche « Monstre n° X » :')
+  lines.push('')
+  ENEMIES.forEach((e, i) => lines.push(`- ${i + 1} : ${e.label} (mesure complète)`))
+  BUILTIN.forEach((c, i) => lines.push(`- ${ENEMIES.length + i + 1} : ${c.label}${c.boss ? ' (boss/élite)' : ''}`))
+  lines.push('')
+  lines.push('## Lire les DPS sans texte : le tableau des scores')
+  lines.push('')
+  lines.push('Le HUD est du texte personnalisé : sans le niveau d’artisan requis, il reste vide. Les DPS s’affichent donc aussi')
+  lines.push('en **chiffres de dégâts** (affichés par le jeu lui-même) au-dessus du **Tableau des scores** : un Brutocollinus')
+  lines.push('**allié** et immobile, à gauche de la zone de combat. Il ne faut pas le frapper (il est de votre faction).')
+  lines.push('')
+  lines.push('- **Pendant le test** : chaque seconde, un chiffre blanc = **DPS moyen de l’équipe** depuis le départ.')
+  lines.push('- **À la fin du test**, une séquence de 6 chiffres, un par seconde :')
+  lines.push('  1. chiffre **critique** (jaune) = **DPS de l’équipe** ;')
+  lines.push('  2. à 5. chiffres blancs = **DPS de J1, J2, J3, J4** (un joueur absent ou à 0 est sauté) ;')
+  lines.push('  6. chiffre **critique** = **dégâts totaux**.')
+  lines.push('- **Revoir la séquence** : table d’analyse en bois (Résultats), dernière option.')
+  lines.push('')
+  lines.push('Les chiffres sont arrondis à l’entier par l’affichage du jeu.')
+  lines.push('')
+  lines.push('## Démarrage rapide')
+  lines.push('')
+  lines.push('1. **Tambour** (Préréglages), option 1 : un mannequin immortel apparaît.')
+  lines.push('2. **Torche** (Modes de test), option 2 ou 3 : mode rotation ou illimité.')
+  lines.push('3. **Cloche** (Chronomètre), option 5 pour changer la durée, puis option 1 pour démarrer (compte à rebours de 3 s).')
+  lines.push('4. Attaquez. Pour recommencer : **Cloche**, option 3.')
+  lines.push('')
+  return lines.join('\n') + '\n'
+}
