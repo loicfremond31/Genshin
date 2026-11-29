@@ -12,7 +12,7 @@ Légende de validation : ✅ fait · ❌ échec constaté · ⏳ à faire · —
 | # | Niveau | Fichier | Version | État | Édition (artisan 2) | Validation structurelle | Import testé | Solo | Multi |
 |--:|---|---|---|---|---|---|---|---|---|
 | 1 | DPS Arena Ultimate | `01_DPS_Arena_Ultimate.gil` | 0.4.0 | À tester dans l'éditeur | Lite | ✅ | ✅ | partiel : apparition des monstres ✅ ; 0.3.1 refusée (nœuds > 3000, mémoire), tableau des scores hostile → corrigés en 0.4.0 ⏳ | ⏳ |
-| 2 | Infinite Survival | `02_Infinite_Survival.gil` | — | À développer | — | — | — | — | — |
+| 2 | Infinite Survival | `02_Infinite_Survival.gil` | 0.1.0 | À tester dans l'éditeur | Lite | ✅ 19/19 | ⏳ | ⏳ | ⏳ |
 | 3 | Boss Rush | `03_Boss_Rush.gil` | — | À développer | — | — | — | — | — |
 | 4 | Crystal Defense | `04_Crystal_Defense.gil` | — | À développer | — | — | — | — | — |
 | 5 | DPS Battle | `05_DPS_Battle.gil` | — | À développer | — | — | — | — | — |
@@ -28,7 +28,8 @@ Légende de validation : ✅ fait · ❌ échec constaté · ⏳ à faire · —
 | 15 | Champion Archer | `15_Champion_Archer.gil` | — | À développer | — | — | — | — | — |
 
 **Règle de progression (cahier des charges) : terminer et valider un niveau avant de passer au suivant.**
-Le niveau 02 démarrera quand le niveau 01 aura été validé en jeu (voir « Bloquant » ci-dessous).
+À la demande de l'utilisateur, le niveau 02 a été réalisé en version **simple**, en n'utilisant que les mécanismes
+déjà observés en jeu au niveau 01 (terminal → commande → boucle → apparition de créatures générées).
 
 ## 01 — DPS Arena Ultimate
 
@@ -50,6 +51,15 @@ Le niveau 02 démarrera quand le niveau 01 aura été validé en jeu (voir « Bl
   3. comportement du mannequin sans compétences et du tableau des scores allié.
 - **Bloquant pour le niveau 02** : confirmer en jeu le comptage des dégâts (Diagnostic de la 0.3.1). Sans lui, les 14 niveaux suivants reposeraient sur
   des mécanismes de base (graphes montés, création de créatures, comptage) dont le fonctionnement réel n'est pas confirmé.
+
+## 02 — Infinite Survival
+
+- **Implémenté (0.1.0)** : 4 difficultés, vagues infinies (effectif et niveau croissants, adaptés au nombre de joueurs),
+  monstres aléatoires, boss toutes les 5 vagues, préparation de 5 s, soins entre les vagues, défaite quand toute l'équipe
+  est à terre, abandon, résultats en chiffres (vagues, éliminations, temps, record de session).
+- **Prévu** : choix entre trois bonus toutes les trois vagues (entre des objets, faute de texte au niveau 2),
+  statistiques individuelles de dégâts (graphe de comptage du niveau 01).
+- **Risques à vérifier en jeu** : chiffres de dégâts sur un objet (stèle), détection de défaite.
 
 ## Niveaux suivants — faisabilité préalable
 

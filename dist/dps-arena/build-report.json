@@ -24,8 +24,8 @@
   "artisanLevel": 2,
   "edition": "Lite",
   "file": "01_DPS_Arena_Ultimate.gil",
-  "bytes": 944963,
-  "sha256": "824499cf1f707384da0fc6427ee84a9fe2cb819fca894fcbc3600930f58c6804",
+  "bytes": 941536,
+  "sha256": "0decf89cf0eab99253a29714ed9d73f7bb8201be0501e3bea1244e954cb0d557",
   "report": {
     "edition": "Lite",
     "terminals": [
@@ -452,7 +452,7 @@
     {
       "name": "graphe affichage présent et non vide",
       "ok": true,
-      "detail": "220 nœuds"
+      "detail": "198 nœuds"
     },
     {
       "name": "graphe enemy présent et non vide",

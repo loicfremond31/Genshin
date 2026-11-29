@@ -1,0 +1,237 @@
+{
+  "meta": {
+    "id": "infinite-survival",
+    "number": 2,
+    "file": "02_Infinite_Survival.gil",
+    "version": "0.1.0",
+    "status": "À tester dans l’éditeur",
+    "names": {
+      "fr": "Survie infinie",
+      "en": "Infinite Survival"
+    },
+    "mode": "classic",
+    "players": "1-4",
+    "graphs": {
+      "terminal": 1073741827,
+      "survie": 1073741828
+    }
+  },
+  "artisanLevel": 2,
+  "edition": "Lite",
+  "file": "02_Infinite_Survival.gil",
+  "bytes": 236202,
+  "sha256": "038d512656838bd4a31d57ef4a7fe2852f3eea81a58fb8405190dfce5e76789c",
+  "report": {
+    "edition": "Lite",
+    "decor": [
+      1077936384,
+      1077936385,
+      1077936386,
+      1077936387,
+      1077936388,
+      1077936389,
+      1077936390,
+      1077936391,
+      1077936392,
+      1077936393,
+      1077936394,
+      1077936395,
+      1077936396,
+      1077936397,
+      1077936398,
+      1077936399,
+      1077936400,
+      1077936401
+    ],
+    "board": [
+      1077936640
+    ],
+    "enemies": [
+      {
+        "guid": 1082130433,
+        "enemy": 0,
+        "resist": 0,
+        "boss": false,
+        "base": 30002002,
+        "name": "Brutocollinus (standard)"
+      },
+      {
+        "guid": 1082130434,
+        "enemy": 0,
+        "resist": 0,
+        "boss": true,
+        "base": 30002002,
+        "name": "Brutocollinus — BOSS (standard)"
+      },
+      {
+        "guid": 1082130435,
+        "enemy": 1,
+        "resist": 0,
+        "boss": false,
+        "base": 30002003,
+        "name": "Brutocollinus bagarreur (standard)"
+      },
+      {
+        "guid": 1082130436,
+        "enemy": 1,
+        "resist": 0,
+        "boss": true,
+        "base": 30002003,
+        "name": "Brutocollinus bagarreur — BOSS (standard)"
+      },
+      {
+        "guid": 1082130437,
+        "enemy": 2,
+        "resist": 0,
+        "boss": false,
+        "base": 30003002,
+        "name": "Brutocollinus archer Pyro (standard)"
+      },
+      {
+        "guid": 1082130438,
+        "enemy": 2,
+        "resist": 0,
+        "boss": true,
+        "base": 30003002,
+        "name": "Brutocollinus archer Pyro — BOSS (standard)"
+      },
+      {
+        "guid": 1082130439,
+        "enemy": 3,
+        "resist": 0,
+        "boss": false,
+        "base": 30003006,
+        "name": "Mitachurl au bouclier de bois (standard)"
+      },
+      {
+        "guid": 1082130440,
+        "enemy": 3,
+        "resist": 0,
+        "boss": true,
+        "base": 30003006,
+        "name": "Mitachurl au bouclier de bois — BOSS (standard)"
+      },
+      {
+        "guid": 1082130441,
+        "enemy": 4,
+        "resist": 0,
+        "boss": false,
+        "base": 30001006,
+        "name": "Grand slime Hydro (standard)"
+      },
+      {
+        "guid": 1082130442,
+        "enemy": 4,
+        "resist": 0,
+        "boss": true,
+        "base": 30001006,
+        "name": "Grand slime Hydro — BOSS (standard)"
+      },
+      {
+        "guid": 1082130443,
+        "enemy": 5,
+        "resist": 0,
+        "boss": false,
+        "base": 30001012,
+        "name": "Colosse des ruines (standard)"
+      },
+      {
+        "guid": 1082130444,
+        "enemy": 5,
+        "resist": 0,
+        "boss": true,
+        "base": 30001012,
+        "name": "Colosse des ruines — BOSS (standard)"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "ré-encodage identique",
+      "ok": true
+    },
+    {
+      "name": "décodage profond sans perte",
+      "ok": true
+    },
+    {
+      "name": "mode classique (champ 42)",
+      "ok": true
+    },
+    {
+      "name": "nom du niveau",
+      "ok": true,
+      "detail": "Infinite Survival Lite"
+    },
+    {
+      "name": "aucune restriction de personnages",
+      "ok": true
+    },
+    {
+      "name": "graphe terminal présent et non vide",
+      "ok": true,
+      "detail": "31 nœuds"
+    },
+    {
+      "name": "graphe survie présent et non vide",
+      "ok": true,
+      "detail": "406 nœuds"
+    },
+    {
+      "name": "graphes ≤ 3000 nœuds selon le décompte estimé de l'éditeur (×2.3)",
+      "ok": true,
+      "detail": "max 406 stockés ≈ 934 pour l'éditeur"
+    },
+    {
+      "name": "GUID de modèles uniques",
+      "ok": true
+    },
+    {
+      "name": "GUID d’entités uniques",
+      "ok": true,
+      "detail": "31 entités / 14 modèles"
+    },
+    {
+      "name": "graphe principal monté sur l’entité de niveau",
+      "ok": true
+    },
+    {
+      "name": "terminaux avec graphe",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "aucune plaque de nom (texte personnalisé indisponible à ce niveau d’artisan)",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "≤ 10 onglets par entité",
+      "ok": true,
+      "detail": "max 7"
+    },
+    {
+      "name": "textes d’onglets sans chinois",
+      "ok": true,
+      "detail": "7 onglets"
+    },
+    {
+      "name": "variables joueur déclarées",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "variables de niveau déclarées",
+      "ok": true,
+      "detail": "9"
+    },
+    {
+      "name": "noms de variables uniques",
+      "ok": true
+    },
+    {
+      "name": "GUID d’interface uniques",
+      "ok": true
+    }
+  ]
+}

@@ -6,20 +6,15 @@
  *   - variable de niveau « affichage » 1..6 : séquence de fin (DPS équipe, J1..J4, dégâts totaux) ;
  *   - « affichage » 11..14 : diagnostic (100 + état, 1000 + secondes, coups + 1, dégâts + 1).
  */
-import * as E from 'genshin-ts/definitions/enum'
 import { g } from 'genshin-ts/runtime/core'
 
+import { gstsServerPopupOn } from '../../../framework/interfaces/popup'
 import { GRAPH, SCOREBOARD } from '../config'
 
 const BOARD = SCOREBOARD.entity
 
 function gstsServerPopup(value: number, crit: boolean) {
-  const b = gsts.f.queryEntityByGuid(guid(BOARD))
-  if (value >= 1 && gsts.f.queryIfEntityIsOnTheField(b)) {
-    if (crit) gsts.f.hpLoss(b, value, false, false, false, E.DamagePopUpType.CritHitPopUp)
-    else gsts.f.hpLoss(b, value, false, false, false, E.DamagePopUpType.NormalPopUp)
-    gsts.f.recoverHpDirectly(b, b, value, true, 0, 0, list('str', []))
-  }
+  gstsServerPopupOn(gsts.f.queryEntityByGuid(guid(BOARD)), value, crit)
   return 0n
 }
 
